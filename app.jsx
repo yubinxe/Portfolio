@@ -19,9 +19,9 @@ function App() {
       <main>
         <IntroSequence />
         <HeroClassic />
+        <CategoryHub />
         <Signature />
         <MobileReel />
-        <EntryTracks />
         <Ledger />
         <CaseIndex />
         <About />
