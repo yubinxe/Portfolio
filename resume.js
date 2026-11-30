@@ -50,9 +50,16 @@
   }
 
   /* 숫자 — 화면에 들어오면 0 에서 실제 값까지(값은 HTML 에 이미 적혀 있다) */
+  /* 인쇄 · PDF 에는 언제나 최종 값(카운트업 중간 숫자가 찍히던 문제 — 77장이 73장으로) */
+  var printing = false;
+  function finalAll() { printing = true; [].forEach.call(document.querySelectorAll("[data-count]"), function (el) { el.textContent = el.getAttribute("data-count"); }); }
+  window.addEventListener("beforeprint", finalAll);
+  try { var mq = window.matchMedia("print"); if (mq.matches) printing = true; (mq.addEventListener ? mq.addEventListener("change", function (e) { if (e.matches) finalAll(); }) : mq.addListener(function (e) { if (e.matches) finalAll(); })); } catch (e) {}
   function count(el) {
     var end = +el.getAttribute("data-count"), t0 = 0, dur = 900 + end * 8;
+    if (printing) { el.textContent = String(end); return; }
     function step(t) {
+      if (printing) { el.textContent = String(end); return; }
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       el.textContent = String(Math.max(end === 1 ? 1 : 0, Math.round(end * e)));

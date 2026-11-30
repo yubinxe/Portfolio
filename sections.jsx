@@ -506,18 +506,20 @@ function HeroClassic() {
             <p className="font-ko hero-role"><b>부동산을 AI로 읽고, 컨설팅과 정책으로 잇는 실무자</b></p>
             <p className="font-ko hero-biz"><a href="#atelier"><span>개인사업</span>아뜰리에 AX 대표 — 독립 AX 컨설팅 스튜디오</a></p>
             <p className="font-ko hero-lead">복잡한 문제를 구조화하고,<br />기술로 실행합니다.</p>
-            <p className="font-ko hero-proof">청약 · 공공임대 추천 서비스와 감정평가 3D 실지조사를 직접 만들어 부동산 현장에서 시연했습니다. 법률 · 부동산 실무에서 다진 판단을 AI 전략 컨설팅과 정책 제안으로 잇습니다.</p>
           </div>
           <div className="hero-cta">
             <a href="#signature" className="btn hero-main">부동산 AI 2종 보기 <ArrowDown size={15} /></a>
             <a href="#ax-desk" className="btn btn--ghost">컨설팅 · 법률 AX</a>
             <a href="#policy" className="btn btn--ghost">정책 참여</a>
           </div>
-          <a href="story.html" className="hero-story font-ko">✳ 3분 이야기로 보기 <span aria-hidden="true">→</span></a>
+          <p className="hero-alt">
+            <a href="brief.html" data-mode-go="brief" className="hero-brief font-ko"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="currentColor" /><rect x="7" y="1" width="4" height="4" fill="currentColor" /><rect x="1" y="7" width="4" height="4" fill="currentColor" /><rect x="7" y="7" width="4" height="4" fill="currentColor" /></svg><b>한눈에 보기</b><small>간결 모드 · Executive Brief</small></a>
+            <a href="story.html" className="hero-story font-ko">✳ 3분 이야기로 보기 <span aria-hidden="true">→</span></a>
+          </p>
         </div>
 
         <button type="button" className="ix-replay font-ko" onClick={() => ykIntro.replay()}>▶ 인트로 다시 보기</button>
-        <a href="#glance" className="scroll-cue" aria-label="다음 내용으로">
+        <a href="#hub" className="scroll-cue" aria-label="다음 내용으로">
           <span className="font-sans">SCROLL</span>
           <i />
         </a>
@@ -647,6 +649,41 @@ function MobileReel() {
         ))}
       </ol>
       <p className="mreel__note font-ko">글이 긴 설명은 접었습니다 — 전체 글은 <button type="button" data-view-toggle="pc">PC 화면으로 보기</button></p>
+    </section>
+  );
+}
+
+/* V21 랜딩 = 카테고리만 — 첫 화면 바로 아래 여섯 분야(간결 모드 brief.html 과 같은 이름 · 같은 순서 · test/brief.test.mjs) */
+const HUB = [
+  { n: "01", t: "부동산 AI", d: "집캐치 · 감정평가사 필드워크", p: "한국경제 · 중앙일보 실명 보도", href: "#signature" },
+  { n: "02", t: "아뜰리에 AX", d: "개인사업 · 1인 AX 컨설팅 스튜디오", p: "대표 · 개인사업자", href: "#atelier" },
+  { n: "03", t: "법률 AI 전환", d: "법무법인 경국 · 정비사업 법률 AX 3종", p: "실제 수행 · 전사 온보딩", href: "#ax-desk" },
+  { n: "04", t: "정책 참여", d: "제안 · 발표 · 위원 활동", p: "국민 대토론회 자산분과 1위(팀)", href: "#policy" },
+  { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
+  { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" },
+];
+function CategoryHub() {
+  const ref = useReveal();
+  return (
+    <section id="hub" ref={ref} className="hub" aria-labelledby="hub-h">
+      <div className="wrap">
+        <header className="hub__head reveal">
+          <h2 id="hub-h" className="font-ko">한눈에 보는 여섯 분야</h2>
+          <a href="brief.html" data-mode-go="brief" className="hub__brief font-ko">간결 모드로 보기 <span aria-hidden="true">→</span></a>
+        </header>
+        <ol className="hub__grid reveal">
+          {HUB.map((c, i) => (
+            <li key={c.n} style={{ "--i": i }}>
+              <a href={c.href}>
+                <span className="hub__n font-serif">{c.n}</span>
+                <b className="font-ko">{c.t}</b>
+                <span className="hub__d font-ko">{c.d}</span>
+                <em className="font-ko">{c.p}</em>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
@@ -3546,4 +3583,4 @@ function SectionHead({ no, ko, en, lead }) {
   );
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
