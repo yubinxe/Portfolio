@@ -8,7 +8,7 @@
   var D = document, H = D.documentElement, W = window;
   var calm = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var t = function (s) { return W.ykI18n && W.ykI18n.t ? W.ykI18n.t(s) : s; };
-  var onBrief = /brief\.html$/.test(location.pathname);
+  var onBrief = /\/brief(\.html)?\/?$/.test(location.pathname); /* Vercel 은 확장자 없는 주소(/brief)로 연다 */
 
   /* ---------- 막(두 페이지 공통 모양 — brief 는 HTML 에 이미 있고, index 에는 여기서 만든다) ---------- */
   var css = D.createElement("style");
@@ -81,6 +81,8 @@
   }, true);
   /* 뒤로 가기로 돌아왔을 때 물러난 화면이 남지 않게 */
   W.addEventListener("pageshow", function () { H.classList.remove("ym-out"); });
+  /* 안전장치 — 어떤 경우에도 들어오기 막이 남지 않게 */
+  setTimeout(function () { H.classList.remove("ym-enter"); }, 3000);
 
   /* ---------- brief 도착 · 글자 크기 ---------- */
   if (onBrief) {
