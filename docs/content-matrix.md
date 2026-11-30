@@ -196,6 +196,19 @@
 | 고객 실적 · 성과 수치 · 후기 없음 · 경국은 고객 · 협력 기관 아님 | /about/ · /work/ 원칙 그대로 |
 | 화면 사진 images/atelier/home-1280.jpg · studio-1280.jpg | 2026-11-28 공식 사이트 캡처(Studio 는 가상 데이터 공개 시연) |
 
+## V21 (2026-11-30) — 간결 모드(brief.html · Executive Brief) · 랜딩 = 여섯 분야
+
+피드백 두 가지: ① 축약 단추 → 4050 · 정치 · 경제 · C-level 이 한눈에 보는 간결한 홈페이지(전환 애니메이션) ② 랜딩에 정보 과다 → 카테고리만.
+
+| 항목 | 근거 · 원칙 |
+|---|---|
+| 여섯 분야(부동산 AI · 아뜰리에 AX · 법률 AI 전환 · 정책 참여 · 실무 사례 · 현장 기록 · 보도) | index 각 섹션 기존 사실(V15 Signature · V20 Atelier · AX · Policy · cases-data 8편 · gallery). 이름 · 순서는 HUB = brief(test/brief.test.mjs) |
+| 지표 3종 · 77장 · 1위(팀) | Résumé 지표 그대로(resume.html data-count) |
+| 주요 이력 5줄 | Résumé · story V16 타임라인과 같음 |
+| 한국경제 인용 | 기사 원문 한 문장(2026. 11. 11) |
+| 랜딩 정리 | 첫 화면 증빙 문단 삭제(아래 여섯 분야 · 섹션에 같은 사실) · 목적별 입구(EntryTracks)를 여섯 분야로 대체 |
+| Résumé PDF 버그 | 카운트업 중간값(73)이 인쇄되던 문제 → resume.js 인쇄 시 최종 값 · build-resume-pdf 가 숫자 검사 |
+
 ## 2026-11-27 표현 정리 — 서초청년센터 1:1 피드백 반영
 
 | 쓰지 않음 | 대신 |

@@ -506,19 +506,21 @@ function HeroClassic() {
     React.createElement("div", { className: "hero-sub" }, /*#__PURE__*/
     React.createElement("p", { className: "font-ko hero-role" }, /*#__PURE__*/React.createElement("b", null, "\uBD80\uB3D9\uC0B0\uC744 AI\uB85C \uC77D\uACE0, \uCEE8\uC124\uD305\uACFC \uC815\uCC45\uC73C\uB85C \uC787\uB294 \uC2E4\uBB34\uC790")), /*#__PURE__*/
     React.createElement("p", { className: "font-ko hero-biz" }, /*#__PURE__*/React.createElement("a", { href: "#atelier" }, /*#__PURE__*/React.createElement("span", null, "\uAC1C\uC778\uC0AC\uC5C5"), "\uC544\uB730\uB9AC\uC5D0 AX \uB300\uD45C \u2014 \uB3C5\uB9BD AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624")), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-lead" }, "\uBCF5\uC7A1\uD55C \uBB38\uC81C\uB97C \uAD6C\uC870\uD654\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uAE30\uC220\uB85C \uC2E4\uD589\uD569\uB2C8\uB2E4."), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-proof" }, "\uCCAD\uC57D \xB7 \uACF5\uACF5\uC784\uB300 \uCD94\uCC9C \uC11C\uBE44\uC2A4\uC640 \uAC10\uC815\uD3C9\uAC00 3D \uC2E4\uC9C0\uC870\uC0AC\uB97C \uC9C1\uC811 \uB9CC\uB4E4\uC5B4 \uBD80\uB3D9\uC0B0 \uD604\uC7A5\uC5D0\uC11C \uC2DC\uC5F0\uD588\uC2B5\uB2C8\uB2E4. \uBC95\uB960 \xB7 \uBD80\uB3D9\uC0B0 \uC2E4\uBB34\uC5D0\uC11C \uB2E4\uC9C4 \uD310\uB2E8\uC744 AI \uC804\uB7B5 \uCEE8\uC124\uD305\uACFC \uC815\uCC45 \uC81C\uC548\uC73C\uB85C \uC787\uC2B5\uB2C8\uB2E4.")
+    React.createElement("p", { className: "font-ko hero-lead" }, "\uBCF5\uC7A1\uD55C \uBB38\uC81C\uB97C \uAD6C\uC870\uD654\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uAE30\uC220\uB85C \uC2E4\uD589\uD569\uB2C8\uB2E4.")
     ), /*#__PURE__*/
     React.createElement("div", { className: "hero-cta" }, /*#__PURE__*/
     React.createElement("a", { href: "#signature", className: "btn hero-main" }, "\uBD80\uB3D9\uC0B0 AI 2\uC885 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowDown, { size: 15 })), /*#__PURE__*/
     React.createElement("a", { href: "#ax-desk", className: "btn btn--ghost" }, "\uCEE8\uC124\uD305 \xB7 \uBC95\uB960 AX"), /*#__PURE__*/
     React.createElement("a", { href: "#policy", className: "btn btn--ghost" }, "\uC815\uCC45 \uCC38\uC5EC")
     ), /*#__PURE__*/
+    React.createElement("p", { className: "hero-alt" }, /*#__PURE__*/
+    React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hero-brief font-ko" }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 12 12", width: "14", height: "14", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("rect", { x: "1", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "1", y: "7", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "7", width: "4", height: "4", fill: "currentColor" })), /*#__PURE__*/React.createElement("b", null, "\uD55C\uB208\uC5D0 \uBCF4\uAE30"), /*#__PURE__*/React.createElement("small", null, "\uAC04\uACB0 \uBAA8\uB4DC \xB7 Executive Brief")), /*#__PURE__*/
     React.createElement("a", { href: "story.html", className: "hero-story font-ko" }, "\u2733 3\uBD84 \uC774\uC57C\uAE30\uB85C \uBCF4\uAE30 ", /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "\u2192"))
+    )
     ), /*#__PURE__*/
 
     React.createElement("button", { type: "button", className: "ix-replay font-ko", onClick: () => ykIntro.replay() }, "\u25B6 \uC778\uD2B8\uB85C \uB2E4\uC2DC \uBCF4\uAE30"), /*#__PURE__*/
-    React.createElement("a", { href: "#glance", className: "scroll-cue", "aria-label": "\uB2E4\uC74C \uB0B4\uC6A9\uC73C\uB85C" }, /*#__PURE__*/
+    React.createElement("a", { href: "#hub", className: "scroll-cue", "aria-label": "\uB2E4\uC74C \uB0B4\uC6A9\uC73C\uB85C" }, /*#__PURE__*/
     React.createElement("span", { className: "font-sans" }, "SCROLL"), /*#__PURE__*/
     React.createElement("i", null)
     )
@@ -648,6 +650,41 @@ function MobileReel() {
     )
     ), /*#__PURE__*/
     React.createElement("p", { className: "mreel__note font-ko" }, "\uAE00\uC774 \uAE34 \uC124\uBA85\uC740 \uC811\uC5C8\uC2B5\uB2C8\uB2E4 \u2014 \uC804\uCCB4 \uAE00\uC740 ", /*#__PURE__*/React.createElement("button", { type: "button", "data-view-toggle": "pc" }, "PC \uD654\uBA74\uC73C\uB85C \uBCF4\uAE30"))
+    ));
+
+}
+
+/* V21 랜딩 = 카테고리만 — 첫 화면 바로 아래 여섯 분야(간결 모드 brief.html 과 같은 이름 · 같은 순서 · test/brief.test.mjs) */
+const HUB = [
+{ n: "01", t: "부동산 AI", d: "집캐치 · 감정평가사 필드워크", p: "한국경제 · 중앙일보 실명 보도", href: "#signature" },
+{ n: "02", t: "아뜰리에 AX", d: "개인사업 · 1인 AX 컨설팅 스튜디오", p: "대표 · 개인사업자", href: "#atelier" },
+{ n: "03", t: "법률 AI 전환", d: "법무법인 경국 · 정비사업 법률 AX 3종", p: "실제 수행 · 공식 도입", href: "#ax-desk" },
+{ n: "04", t: "정책 참여", d: "제안 · 발표 · 위원 활동", p: "국민 대토론회 자산분과 1위(팀)", href: "#policy" },
+{ n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
+{ n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" }];
+
+function CategoryHub() {
+  const ref = useReveal();
+  return (/*#__PURE__*/
+    React.createElement("section", { id: "hub", ref: ref, className: "hub", "aria-labelledby": "hub-h" }, /*#__PURE__*/
+    React.createElement("div", { className: "wrap" }, /*#__PURE__*/
+    React.createElement("header", { className: "hub__head reveal" }, /*#__PURE__*/
+    React.createElement("h2", { id: "hub-h", className: "font-ko" }, "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC5EC\uC12F \uBD84\uC57C"), /*#__PURE__*/
+    React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hub__brief font-ko" }, "\uAC04\uACB0 \uBAA8\uB4DC\uB85C \uBCF4\uAE30 ", /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "\u2192"))
+    ), /*#__PURE__*/
+    React.createElement("ol", { className: "hub__grid reveal" },
+    HUB.map((c, i) => /*#__PURE__*/
+    React.createElement("li", { key: c.n, style: { "--i": i } }, /*#__PURE__*/
+    React.createElement("a", { href: c.href }, /*#__PURE__*/
+    React.createElement("span", { className: "hub__n font-serif" }, c.n), /*#__PURE__*/
+    React.createElement("b", { className: "font-ko" }, c.t), /*#__PURE__*/
+    React.createElement("span", { className: "hub__d font-ko" }, c.d), /*#__PURE__*/
+    React.createElement("em", { className: "font-ko" }, c.p)
+    )
+    )
+    )
+    )
+    )
     ));
 
 }
@@ -3547,4 +3584,4 @@ function SectionHead({ no, ko, en, lead }) {
 
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });

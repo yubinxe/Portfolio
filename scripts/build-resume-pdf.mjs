@@ -20,6 +20,10 @@ const page = await browser.newPage();
 await page.goto(pathToFileURL(path.join(ROOT, "resume.html")).href, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 await page.emulateMedia({ media: "print" });
+await page.waitForTimeout(400);
+/* 숫자 카운트업이 끝난 최종 값인지 확인 — 중간 값이 PDF 에 찍히면 실패 */
+const bad = await page.evaluate(() => [...document.querySelectorAll("[data-count]")].filter((el) => el.textContent.trim() !== el.getAttribute("data-count")).map((el) => el.textContent + "≠" + el.getAttribute("data-count")));
+if (bad.length) { console.error("카운트업 숫자가 최종 값이 아닙니다: " + bad.join(", ")); process.exit(1); }
 const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true, printBackground: true });
 await browser.close();
 const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
