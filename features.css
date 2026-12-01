@@ -893,3 +893,16 @@ header.hnav .hnav__util .yk-bgm__t{display:none}header.hnav .hnav__util .yk-bgm{
 #social-news .sn-grid figcaption{display:block;line-height:1.5}
 #social-news .sn-grid .photo-card__chip{display:inline-block;margin:0 0 4px;white-space:normal}
 @media (max-width:760px){#social-news .sn-grid{grid-template-columns:1fr 1fr;gap:10px}}
+/* V23 수상 · 선정 — 여섯 분야 아래 네 칸(월계관 · 연도 · 수여 명의 · 내용 · 단위) */
+.hub__honors{margin-top:26px;padding-top:20px;border-top:1px solid rgba(17,17,17,.12)}
+.hub__honors ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.hub__honors a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;height:100%;padding:16px 14px;color:var(--ink);text-decoration:none;background:linear-gradient(180deg,#FFFDF7,var(--paper));border:1px solid rgba(156,126,72,.35);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.hub__honors a:hover{transform:translateY(-3px);border-color:var(--gold-text);box-shadow:0 18px 32px -24px rgba(115,92,48,.6)}
+.hub__laurel{display:grid;place-items:center;width:40px;height:40px;font-style:normal;color:var(--gold-text);background:rgba(156,126,72,.1);border-radius:50%}
+.hub__honors a > span{display:grid;gap:2px}
+.hub__honors small{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--gold-text)}
+.hub__honors b{font-size:.98rem;font-weight:800;color:var(--navy)}
+.hub__honors a > span > span{font-size:.86rem;line-height:1.45}
+.hub__honors em{margin-top:4px;font-style:normal;font-size:.74rem;color:var(--ink-soft)}
+@media (max-width:1100px){.hub__honors ol{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hub__honors ol{gap:8px}.hub__honors a{grid-template-columns:1fr;padding:12px}.hub__laurel{width:32px;height:32px}.hub__honors b{font-size:.88rem}.hub__honors a > span > span{font-size:.8rem}}

@@ -9,7 +9,7 @@ test("i18n.js 가 head 맨 앞 · mode.js · brief.css", () => {
   assert.match(html, /mode\.js\?v=\d+/); assert.match(html, /brief\.css\?v=\d+/);
 });
 test("여섯 분야 — 랜딩 HUB 와 brief 가 같은 이름 · 같은 순서", () => {
-  const hub = [...jsx.slice(jsx.indexOf("const HUB = ["), jsx.indexOf("const NEWS = [")).matchAll(/t: "([^"]+)"/g)].map((m) => m[1]);
+  const hub = [...jsx.slice(jsx.indexOf("const HUB = ["), jsx.indexOf("const HONORS = [")).matchAll(/t: "([^"]+)"/g)].map((m) => m[1]);
   const br = [...html.matchAll(/<span class="bf-n">\d\d<\/span><h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
   assert.equal(hub.length, 6); assert.deepEqual(br, hub);
 });
