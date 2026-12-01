@@ -663,6 +663,12 @@ const HUB = [
 { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
 { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" }];
 
+/* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
+const NEWS = [
+{ k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
+{ k: "FOLLOW", t: "한성숙 국무총리와 인스타그램 맞팔로우", d: "인스타그램", img: "images/news/hss-follow.jpg", pos: "50% 100%", href: "gallery.html#social-news" },
+{ k: "PRESS", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" }];
+
 function CategoryHub() {
   const ref = useReveal();
   return (/*#__PURE__*/
@@ -680,6 +686,19 @@ function CategoryHub() {
     React.createElement("b", { className: "font-ko" }, c.t), /*#__PURE__*/
     React.createElement("span", { className: "hub__d font-ko" }, c.d), /*#__PURE__*/
     React.createElement("em", { className: "font-ko" }, c.p)
+    )
+    )
+    )
+    ), /*#__PURE__*/
+    React.createElement("div", { className: "hub__news reveal" }, /*#__PURE__*/
+    React.createElement("p", { className: "hub__news-k font-ko" }, "\uCD5C\uADFC \uC18C\uC2DD ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "News")), /*#__PURE__*/
+    React.createElement("ol", null,
+    NEWS.map((x) => /*#__PURE__*/
+    React.createElement("li", { key: x.k }, /*#__PURE__*/
+    React.createElement("a", { href: x.href }, /*#__PURE__*/
+    React.createElement("span", { className: "hub__news-img" }, /*#__PURE__*/React.createElement("img", { src: x.img, alt: "", loading: "lazy", decoding: "async", style: { objectPosition: x.pos } })), /*#__PURE__*/
+    React.createElement("span", { className: "hub__news-txt" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, x.k, " \xB7 ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, x.d)), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, x.t))
+    )
     )
     )
     )
@@ -3033,12 +3052,18 @@ function ArchiveCard({ e, onPlay, i }) {
 function ResearchArchive() {
   const [playing, setPlaying] = React.useState(null);
   const [f, setF] = React.useState("all");
+  /* V22 — 부가 작업(바이브코딩)은 접어 두고 분류만 보인다. 분류를 누르면 그 목록이 펼쳐진다 */
+  const [open, setOpen] = React.useState(false);
+  const panel = React.useRef(null);
+  const pick = (k) => {setF(k);setOpen(true);requestAnimationFrame(() => panel.current && panel.current.scrollIntoView({ behavior: "smooth", block: "nearest" }));};
   React.useEffect(() => {
-    /* 걸러진 상태에서 #ed-NN 으로 들어오면 전체로 되돌려 그 카드를 보이게 */
-    const go = () => {const h = location.hash.slice(1);if (/^ed-\d+$/.test(h) && ARCHIVE.some((e) => "ed-" + e.n === h)) setF("all");};
+    /* #ed-NN 으로 들어오면 펼치고 전체로 되돌려 그 카드를 보이게 */
+    const go = () => {const h = location.hash.slice(1);if (/^ed-\d+$/.test(h) && ARCHIVE.some((e) => "ed-" + e.n === h)) {setF("all");setOpen(true);setTimeout(() => {const el = document.getElementById(h);if (el) el.scrollIntoView({ block: "center" });}, 60);}};
+    go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
   }, []);
+  const count = (k) => k === "all" ? ARCHIVE.length : ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).length;
   const vframe = React.useRef(null);
   useStageDialog(!!playing, vframe, () => setPlaying(null));
   return (/*#__PURE__*/
@@ -3046,18 +3071,32 @@ function ResearchArchive() {
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "ra__head" }, /*#__PURE__*/
     React.createElement("p", { className: "ra__k font-ko" }, "\uC5F0\uAD6C \xB7 \uC2E4\uD5D8 \uAE30\uB85D ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Research Archive")), /*#__PURE__*/
-    React.createElement("h2", { id: "ra-title", className: "font-ko" }, "\uADF8 \uBC16\uC758 \uC791\uC5C5 ", /*#__PURE__*/React.createElement("em", { className: "font-serif" }, ARCHIVE.length)), /*#__PURE__*/
-    React.createElement("p", { className: "ra__sub font-ko" }, "\uD559\uC2B5 \uC2DC\uBBAC\uB808\uC774\uD130 \xB7 \uC0DD\uD65C \uC11C\uBE44\uC2A4 \xB7 \uC81C\uC548\uC11C \xB7 AI \uC601\uC0C1 \u2014 \uB124 \uAC00\uC9C0 \uB3C4\uAD6C \xB7 \uBC95\uB960 AX \uC640 \uC131\uACA9\uC774 \uB2EC\uB77C \uB530\uB85C \uBAA8\uC558\uC2B5\uB2C8\uB2E4.")
+    React.createElement("h2", { id: "ra-title", className: "font-ko" }, "\uADF8 \uBC16\uC758 \uBC14\uC774\uBE0C\uCF54\uB529 \uC791\uC5C5 ", /*#__PURE__*/React.createElement("em", { className: "font-serif" }, ARCHIVE.length)), /*#__PURE__*/
+    React.createElement("p", { className: "ra__sub font-ko" }, "AI\uC640 \uD568\uAED8 \uC9C1\uC811 \uB9CC\uB4E0 \uBD80\uAC00 \uC791\uC5C5\uC785\uB2C8\uB2E4. \uBD84\uB958\uB97C \uB204\uB974\uBA74 \uBAA9\uB85D\uC774 \uC5F4\uB9BD\uB2C8\uB2E4.")
     ), /*#__PURE__*/
+    React.createElement("ol", { className: "ra__cats font-ko", "aria-label": "\uC791\uC5C5 \uBD84\uB958 \u2014 \uB20C\uB7EC\uC11C \uBAA9\uB85D \uBCF4\uAE30" },
+    ARCHIVE_FILTER.filter(([k]) => k !== "all").map(([k, t]) => /*#__PURE__*/
+    React.createElement("li", { key: k }, /*#__PURE__*/
+    React.createElement("button", { type: "button", "aria-expanded": open && f === k, "aria-controls": "ra-panel", onClick: () => open && f === k ? setOpen(false) : pick(k) }, /*#__PURE__*/
+    React.createElement("b", null, t), /*#__PURE__*/React.createElement("span", { className: "font-sans" }, count(k)), /*#__PURE__*/
+    React.createElement("small", null, ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).map((e) => (ARCHIVE_KIND[e.n] || [])[0]).join(" · ")), /*#__PURE__*/
+    React.createElement("i", { "aria-hidden": "true" }, open && f === k ? "−" : "+")
+    )
+    )
+    )
+    ), /*#__PURE__*/
+    React.createElement("p", { className: "ra__all" }, /*#__PURE__*/React.createElement("button", { type: "button", className: "font-ko", "aria-expanded": open, "aria-controls": "ra-panel", onClick: () => open ? setOpen(false) : pick("all") }, open ? "목록 접기 −" : "전체 " + ARCHIVE.length + "건 목록 펼치기 +")), /*#__PURE__*/
+    React.createElement("div", { id: "ra-panel", ref: panel, className: "ra__panel", hidden: !open }, /*#__PURE__*/
     React.createElement("div", { className: "rc__filter font-ko", role: "group", "aria-label": "\uC791\uC5C5 \uBD84\uB958" },
     ARCHIVE_FILTER.map(([k, t]) => /*#__PURE__*/
     React.createElement("button", { key: k, type: "button", "aria-pressed": f === k, onClick: () => setF(k) },
-    t, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, k === "all" ? ARCHIVE.length : ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).length)
+    t, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, count(k))
     )
     )
     ), /*#__PURE__*/
     React.createElement("ol", { className: "rc__grid", key: f },
     ARCHIVE.filter((e) => f === "all" || (ARCHIVE_KIND[e.n] || [])[1] === f).map((e, i) => /*#__PURE__*/React.createElement(ArchiveCard, { key: e.n, e: e, i: i, onPlay: setPlaying }))
+    )
     )
     ),
     playing && ReactDOM.createPortal(/*#__PURE__*/

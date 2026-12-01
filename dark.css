@@ -138,3 +138,5 @@ html.yk-dark .hero-classic .hero-biz a{background:rgba(255,255,255,.06);border-c
 /* V21 여섯 분야 · 간결 모드 단추 */
 html.yk-dark .hub__grid a{background:#1A2130;border-color:rgba(236,230,218,.12)}
 html.yk-dark .hero-classic .hero-brief{background:rgba(255,255,255,.06);border-color:rgba(236,230,218,.24)}
+html.yk-dark .ra__cats button{background:#1A2130;border-color:rgba(236,230,218,.12)}html.yk-dark .ra__cats button[aria-expanded="true"]{background:#202838}
+html.yk-dark .hub__news a{background:#1A2130;border-color:rgba(236,230,218,.12)}

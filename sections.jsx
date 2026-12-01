@@ -662,6 +662,12 @@ const HUB = [
   { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
   { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" },
 ];
+/* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
+const NEWS = [
+  { k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
+  { k: "FOLLOW", t: "한성숙 국무총리와 인스타그램 맞팔로우", d: "인스타그램", img: "images/news/hss-follow.jpg", pos: "50% 100%", href: "gallery.html#social-news" },
+  { k: "PRESS", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
+];
 function CategoryHub() {
   const ref = useReveal();
   return (
@@ -683,6 +689,19 @@ function CategoryHub() {
             </li>
           ))}
         </ol>
+        <div className="hub__news reveal">
+          <p className="hub__news-k font-ko">최근 소식 <span className="font-sans" lang="en">News</span></p>
+          <ol>
+            {NEWS.map((x) => (
+              <li key={x.k}>
+                <a href={x.href}>
+                  <span className="hub__news-img"><img src={x.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: x.pos }} /></span>
+                  <span className="hub__news-txt"><small className="font-sans">{x.k} · <span className="font-ko">{x.d}</span></small><b className="font-ko">{x.t}</b></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -3032,12 +3051,18 @@ function ArchiveCard({ e, onPlay, i }) {
 function ResearchArchive() {
   const [playing, setPlaying] = React.useState(null);
   const [f, setF] = React.useState("all");
+  /* V22 — 부가 작업(바이브코딩)은 접어 두고 분류만 보인다. 분류를 누르면 그 목록이 펼쳐진다 */
+  const [open, setOpen] = React.useState(false);
+  const panel = React.useRef(null);
+  const pick = (k) => { setF(k); setOpen(true); requestAnimationFrame(() => panel.current && panel.current.scrollIntoView({ behavior: "smooth", block: "nearest" })); };
   React.useEffect(() => {
-    /* 걸러진 상태에서 #ed-NN 으로 들어오면 전체로 되돌려 그 카드를 보이게 */
-    const go = () => { const h = location.hash.slice(1); if (/^ed-\d+$/.test(h) && ARCHIVE.some((e) => "ed-" + e.n === h)) setF("all"); };
+    /* #ed-NN 으로 들어오면 펼치고 전체로 되돌려 그 카드를 보이게 */
+    const go = () => { const h = location.hash.slice(1); if (/^ed-\d+$/.test(h) && ARCHIVE.some((e) => "ed-" + e.n === h)) { setF("all"); setOpen(true); setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView({ block: "center" }); }, 60); } };
+    go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
   }, []);
+  const count = (k) => k === "all" ? ARCHIVE.length : ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).length;
   const vframe = React.useRef(null);
   useStageDialog(!!playing, vframe, () => setPlaying(null));
   return (
@@ -3045,19 +3070,33 @@ function ResearchArchive() {
       <div className="wrap">
         <header className="ra__head">
           <p className="ra__k font-ko">연구 · 실험 기록 <span className="font-sans" lang="en">Research Archive</span></p>
-          <h2 id="ra-title" className="font-ko">그 밖의 작업 <em className="font-serif">{ARCHIVE.length}</em></h2>
-          <p className="ra__sub font-ko">학습 시뮬레이터 · 생활 서비스 · 제안서 · AI 영상 — 네 가지 도구 · 법률 AX 와 성격이 달라 따로 모았습니다.</p>
+          <h2 id="ra-title" className="font-ko">그 밖의 바이브코딩 작업 <em className="font-serif">{ARCHIVE.length}</em></h2>
+          <p className="ra__sub font-ko">AI와 함께 직접 만든 부가 작업입니다. 분류를 누르면 목록이 열립니다.</p>
         </header>
+        <ol className="ra__cats font-ko" aria-label="작업 분류 — 눌러서 목록 보기">
+          {ARCHIVE_FILTER.filter(([k]) => k !== "all").map(([k, t]) => (
+            <li key={k}>
+              <button type="button" aria-expanded={open && f === k} aria-controls="ra-panel" onClick={() => (open && f === k ? setOpen(false) : pick(k))}>
+                <b>{t}</b><span className="font-sans">{count(k)}</span>
+                <small>{ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).map((e) => (ARCHIVE_KIND[e.n] || [])[0]).join(" · ")}</small>
+                <i aria-hidden="true">{open && f === k ? "−" : "+"}</i>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className="ra__all"><button type="button" className="font-ko" aria-expanded={open} aria-controls="ra-panel" onClick={() => (open ? setOpen(false) : pick("all"))}>{open ? "목록 접기 −" : "전체 " + ARCHIVE.length + "건 목록 펼치기 +"}</button></p>
+        <div id="ra-panel" ref={panel} className="ra__panel" hidden={!open}>
         <div className="rc__filter font-ko" role="group" aria-label="작업 분류">
           {ARCHIVE_FILTER.map(([k, t]) => (
             <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>
-              {t}<small className="font-sans">{k === "all" ? ARCHIVE.length : ARCHIVE.filter((e) => (ARCHIVE_KIND[e.n] || [])[1] === k).length}</small>
+              {t}<small className="font-sans">{count(k)}</small>
             </button>
           ))}
         </div>
         <ol className="rc__grid" key={f}>
           {ARCHIVE.filter((e) => f === "all" || (ARCHIVE_KIND[e.n] || [])[1] === f).map((e, i) => <ArchiveCard key={e.n} e={e} i={i} onPlay={setPlaying} />)}
         </ol>
+        </div>
       </div>
       {playing && ReactDOM.createPortal(
         <div className="vlightbox" onClick={() => setPlaying(null)} role="dialog" aria-modal="true" aria-label={playing.title.replace("\n", " · ")}>
