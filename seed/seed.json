@@ -558,6 +558,21 @@
         "Verified": true
       },
       {
+        "Id": "honors",
+        "Category": "궤적",
+        "Title": "수상 · 선정 4건",
+        "Body": "· 2026. 9 국민통합위원회 국민 대토론회 — 자산분과 참여 팀 중 1위(팀 제안 · 발표)\n· 2023. 12 제2군단장 상장 — 강원열린군대 스타트업 프로그램 2위(팀 Home_Ally)\n· 2023 육군훈련소장 상장 — 육군훈련소 최우수 분대(분대 단위)\n· 2022. 7 육군정보통신학교장 상장 — 학업성적 · 희생정신 우수(개인)\n팀 · 분대 단위 수상은 그대로 밝히며, 상장 원본은 갤러리에서 볼 수 있습니다.",
+        "Tags": "1위, award, honors, 상 받은, 상장, 수상, 수상 경력, 수상 내역, 어워드, 입상, 표창",
+        "PrimaryLabel": "상장 원본 보기",
+        "PrimaryHref": "gallery.html#credentials",
+        "SecondaryLabel": "수상 · 선정 한눈에",
+        "SecondaryHref": "index.html#hub",
+        "SecondaryInferred": false,
+        "Anchor": "credentials",
+        "Source": "kb.js@2026.11.20a",
+        "Verified": true
+      },
+      {
         "Id": "lec-01",
         "Category": "강의",
         "Title": "강의 01 — AI 기초 개념: 무엇이 되고 무엇이 안 되는가",
@@ -1623,5 +1638,5 @@
       }
     ]
   },
-  "hash": "d7d2e7e478cd933f"
+  "hash": "985a4c7f6715f649"
 }

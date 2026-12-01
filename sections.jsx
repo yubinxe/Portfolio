@@ -662,6 +662,14 @@ const HUB = [
   { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
   { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" },
 ];
+/* V23 수상 · 선정 — 사이트에 이미 있는 상장 · 선정만(TRAJECTORY honor · 갤러리 상장 원본). 팀 · 분대 단위는 그대로 밝힌다 */
+const HONORS = [
+  { y: "2026. 9", by: "국민통합위원회 · 국민 대토론회", t: "자산분과 참여 팀 중 1위", k: "선정 · 팀 제안 · 발표", href: "gallery.html#national-debate" },
+  { y: "2023. 12", by: "제2군단장 상장", t: "강원열린군대 스타트업 프로그램 2위", k: "상장 · 팀 Home_Ally", href: "gallery.html#cred-award-2023" },
+  { y: "2023", by: "육군훈련소장 상장", t: "육군훈련소 최우수 분대", k: "상장 · 분대 단위", href: "gallery.html#cred-army-training-2023" },
+  { y: "2022. 7", by: "육군정보통신학교장 상장", t: "학업성적 · 희생정신 우수", k: "상장 · 개인", href: "gallery.html#cred-award-2022" },
+];
+const LAUREL = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
   { k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
@@ -689,6 +697,19 @@ function CategoryHub() {
             </li>
           ))}
         </ol>
+        <div className="hub__honors reveal">
+          <p className="hub__news-k font-ko">수상 · 선정 <span className="font-sans" lang="en">Honors</span></p>
+          <ol>
+            {HONORS.map((h) => (
+              <li key={h.t}>
+                <a href={h.href}>
+                  <i className="hub__laurel">{LAUREL}</i>
+                  <span><small className="font-sans">{h.y}</small><b className="font-ko">{h.by}</b><span className="font-ko">{h.t}</span><em className="font-ko">{h.k}</em></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div className="hub__news reveal">
           <p className="hub__news-k font-ko">최근 소식 <span className="font-sans" lang="en">News</span></p>
           <ol>
@@ -1354,7 +1375,7 @@ const TRAJ_GROUPS = [
   { key: "edu", en: "AI · Data & Technical Education", ko: "AI · 데이터 · 기술 전문교육", open: true,
     order: ["tl-myongji", "tl-fintech", "tl-claude-rag", "tl-snu-aied", "tl-krema", "tl-krema-intern", "tl-konkuk", "tl-ssafy", "tl-osz-tiem"] },
   { key: "public", en: "Leadership & Public", ko: "리더십 · 대외활동", open: false },
-  { key: "honor", en: "Honors", ko: "수상 · 표창", open: false },
+  { key: "honor", en: "Honors", ko: "수상 · 표창", open: true },
 ];
 
 /* 연혁은 항상 최신순 — "Now" 가 맨 위 */

@@ -217,3 +217,13 @@
 | 한성숙 국무총리와 인스타그램 맞팔로우 | 사용자 제공 han.seongsook 팔로잉 목록 캡처(yubinxe 행) + 사용자 진술(맞팔). 직함은 갤러리 기존 표기(youth-day ‘한성숙 국무총리’)와 같음 |
 | 캡처 처리 | 상태 표시줄 · 하단 입력창 · 다른 계정(이름 · 사진) 잘라냄, 재인코딩으로 메타데이터 제거(images/news/) · ‘지지 · 추천 아님’ 병기 |
 | 바이브코딩 부가 작업 10 | 기존 ARCHIVE · ARCHIVE_KIND 그대로 — 기본은 분류 3칸만, 눌러야 목록 |
+
+## V23 (2026-12-01) — 수상 · 선정 강조
+
+| 항목 | 근거 |
+|---|---|
+| 2026. 9 국민 대토론회 자산분과 참여 팀 중 1위(선정 · 팀) | TRAJECTORY tl-national-debate · gallery #national-debate |
+| 2023. 12 제2군단장 상장 — 강원열린군대 스타트업 프로그램 2위(팀 Home_Ally) | tl-army-startup · gallery #cred-award-2023(상장 원본) |
+| 2023 육군훈련소장 상장 — 최우수 분대(분대 단위) | tl-army-training · gallery #cred-army-training-2023 |
+| 2022. 7 육군정보통신학교장 상장(개인) | tl-army-signal · gallery #cred-award-2022 |
+| 원칙 | 새 수상 없음 — 기존 기록만 앞으로. 팀 · 분대 단위 그대로 표기. 11.11 협회 국토부 장관 표창은 본인 수상이 아니므로 싣지 않음 |
