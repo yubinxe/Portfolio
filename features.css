@@ -856,3 +856,40 @@ header.hnav .hnav__util .yk-bgm__t{display:none}header.hnav .hnav__util .yk-bgm{
 @media (prefers-reduced-motion:reduce){.hub .reveal.in li{animation:none}}
 /* V21 머리띠 — ‘한눈에’ 단추가 들어와 이름 밑 영문 부제가 첫 메뉴와 맞닿음 → 부제 없이 이름만(랜딩 정보 줄이기) */
 @media (min-width:1181px){header.hnav .hnav__name small{display:none}}
+/* V22 바이브코딩 부가 작업 — 분류만 보이고 눌러야 목록이 열린다 */
+.ra__cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.ra__cats button{position:relative;display:grid;gap:4px;width:100%;height:100%;padding:18px 44px 16px 18px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid rgba(17,17,17,.1);border-top:3px solid var(--navy);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.ra__cats button:hover{transform:translateY(-3px);box-shadow:0 20px 36px -26px rgba(19,40,75,.5)}
+.ra__cats button[aria-expanded="true"]{border-top-color:var(--gold-text);background:#FFFDF8}
+.ra__cats b{font-size:1.06rem;font-weight:800;color:var(--navy)}
+.ra__cats span{position:absolute;right:16px;top:14px;font-size:1.3rem;font-weight:600;color:var(--gold-text)}
+.ra__cats small{font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
+.ra__cats i{position:absolute;right:16px;bottom:12px;font-style:normal;font-size:1.1rem;font-weight:700;color:var(--navy)}
+.ra__all{margin:14px 0 0}
+.ra__all button{display:inline-flex;align-items:center;min-height:40px;padding:0;font-size:.88rem;font-weight:700;color:var(--gold-text);background:none;border:0;border-bottom:1px solid rgba(115,92,48,.4);cursor:pointer}
+.ra__panel[hidden]{display:none}
+.ra__panel{animation:raOpen .45s var(--ease) both}
+@keyframes raOpen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.ra__cats{grid-template-columns:1fr;gap:8px}.ra__cats button{padding:14px 44px 14px 14px}.ra__cats small{display:block!important}}
+@media (prefers-reduced-motion:reduce){.ra__panel{animation:none}}
+/* V22 최근 소식 — gallery #social-news 3장(세로 2 · 가로 1) */
+.sn-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px;align-items:start;margin-top:18px}
+.sn-grid .g-card img{display:block;width:100%;height:auto}
+@media (max-width:760px){.sn-grid{grid-template-columns:1fr 1fr}.sn-grid #g-hss-follow{grid-column:1/-1}}
+.hub__news{margin-top:26px;padding-top:20px;border-top:1px solid rgba(17,17,17,.12)}
+.hub__news-k{margin:0 0 12px;font-size:.92rem;font-weight:800;color:var(--navy)}.hub__news-k span{margin-left:6px;font-size:.7rem;letter-spacing:.18em;color:var(--gold-text)}
+.hub__news ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.hub__news a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;height:100%;padding:10px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid rgba(17,17,17,.1);transition:border-color .3s,transform .3s var(--ease)}
+.hub__news a:hover{border-color:var(--gold-text);transform:translateY(-2px)}
+.hub__news-img{display:block;width:84px;height:84px;overflow:hidden;background:#111}
+.hub__news-img img{display:block;width:100%;height:100%;object-fit:cover}
+.hub__news-txt{display:grid;gap:3px}
+.hub__news small{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--gold-text)}.hub__news small span{letter-spacing:0;font-weight:600}
+.hub__news b{font-size:.88rem;line-height:1.45;font-weight:700}
+@media (max-width:900px){.hub__news ol{grid-template-columns:1fr}}
+@media (max-width:560px){.hub__news a{grid-template-columns:64px minmax(0,1fr)}.hub__news-img{width:64px;height:64px}.hub__news b{font-size:.84rem}}
+/* 소식 캡처는 잘라 보이지 않게 원본 비율 그대로 · 캡션은 줄바꿈 */
+#social-news .sn-grid .g-card img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;filter:none!important}
+#social-news .sn-grid figcaption{display:block;line-height:1.5}
+#social-news .sn-grid .photo-card__chip{display:inline-block;margin:0 0 4px;white-space:normal}
+@media (max-width:760px){#social-news .sn-grid{grid-template-columns:1fr 1fr;gap:10px}}

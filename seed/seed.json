@@ -903,6 +903,21 @@
         "Verified": true
       },
       {
+        "Id": "social-news",
+        "Category": "대외활동",
+        "Title": "최근 소식 — 하정우 부위원장 스토리 공유 · 한성숙 국무총리 맞팔로우",
+        "Body": "하정우 국가인공지능전략위원회 상근부위원장이 김유빈 님의 11월 14일 민주청년지도자 양성과정 특강 후기 게시물(함께 찍은 사진과 후기 글, 특강 장면)을 본인 인스타그램 스토리로 공유했습니다. 또 한성숙 국무총리와 인스타그램에서 서로 팔로우하고 있습니다.\n갤러리 ‘최근 소식’에 인스타그램 화면 캡처가 있으며, 다른 계정 정보는 잘라냈습니다. 공유와 팔로우는 개인 SNS 활동이며 지지나 추천을 뜻하지 않습니다.",
+        "Tags": "regram, 공유했, 국무총리, 리그램, 리그램했, 맞팔, 맞팔로우, 소식, 스토리 공유, 스토리로 공유, 최근 소식, 팔로우, 하정우 리그램, 하정우 부위원장, 한성숙, 한성숙 총리",
+        "PrimaryLabel": "최근 소식 보기",
+        "PrimaryHref": "gallery.html#social-news",
+        "SecondaryLabel": "11. 14 현장 사진",
+        "SecondaryHref": "gallery.html#dyl-1114",
+        "SecondaryInferred": false,
+        "Anchor": "social-news",
+        "Source": "kb.js@2026.11.20a",
+        "Verified": true
+      },
+      {
         "Id": "thesis",
         "Category": "인물",
         "Title": "일의 명제 — 기술은 실행에, 판단은 방향에",
@@ -1608,5 +1623,5 @@
       }
     ]
   },
-  "hash": "291249e5613a7306"
+  "hash": "d7d2e7e478cd933f"
 }
