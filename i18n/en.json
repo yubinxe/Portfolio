@@ -582,7 +582,7 @@
 "실무 경력": "Work experience",
 "AI · 데이터 · 기술 전문교육": "AI · data · tech training",
 "리더십 · 대외활동": "Leadership · external activities",
-"법무법인 경국 전략기획실 — 사원 (2026. 6 – 재직 중)": "Gyunggook Law Firm Strategy Office — Associate (2026. 6 – present)",
+"법무법인 경국 전략기획실 — 사원 (2026. 6 – 11)": "Gyunggook Law Firm Strategy Office — Associate (Jun – Nov 2026)",
 "법률 AI 전환을 기획·구축 — 법령·규제 변화 관제 · 정비사업 총회결의 위험 검토 · 공사도급계약 변경 위험 분석 시스템을 만들고, 송무 담당자들과 역할 분담(반복 대조는 프로그램, 판단은 담당자)을 함께 정해 상급자 검수를 거쳐 공식 도입(전 구성원 사용). 정비사업 공공입찰·용역비 데이터 정기 수집·정형화(단가 비교 기준선), 광명시흥 3기 신도시 보상자료 분석(발표자료 77장), 급여명세서 자동 발송 · 고객 메일 분류, 송무 지원(소장 편집 · 전자공탁 · 법원 외근)과 법률 콘텐츠 제작.": "Planned and built the legal AI transformation — created the regulatory change monitoring, redevelopment assembly-resolution risk review and construction-contract change risk analysis systems, agreed a division of roles with the litigation staff (programs cross-check, staff judge), and after senior review they were officially adopted (used by all staff). Regularly collected and normalized redevelopment public-bid and service-fee data (unit-price baseline), analyzed Gwangmyeong-Siheung 3rd new-town compensation files (77 slides), automated payslip delivery · client-email triage, supported litigation (editing complaints · e-deposits · court errands) and produced legal content.",
 "실무 사례집 보기": "View case studies",
 "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십 (2022. 10. 4 ~ 11. 21)": "Internship, Technical Training Department, Vattenfall Wärme Berlin AG, Germany (2022. 10. 4 – 11. 21)",
@@ -2338,7 +2338,7 @@
 "같은 날": "Same day",
 "서울파이낸스": "Seoul Finance",
 "보도": "coverage",
-"2026. 06 – 재직 중": "2026. 06 – present",
+"2026. 06 – 11": "2026. 06 – 11",
 "법무법인 경국": "Gyunggook Law Firm",
 "전략기획실 · 사원 ·": "Strategy Office · Associate ·",
 "정비사업 공공입찰 · 용역비 데이터 정기 수집 · 정형화로 단가 비교 기준선 마련": "Regularly collected and normalized redevelopment public-bid · service-fee data to set a unit-price baseline",
@@ -3542,7 +3542,7 @@
 "가": "A",
 "가+": "A+",
 "전체 홈페이지": "Full portfolio",
-"전략기획실 · 2026. 6 –": "Strategy Office · June 2026 –",
+"전략기획실 · 2026. 6 – 11": "Strategy Office · Jun – Nov 2026",
 "대표 · 개인사업자 · 2026 –": "Founder · sole proprietorship · 2026 –",
 "국민 대토론회 자산분과(팀)": "National Deliberation, asset track (team)",
 "Résumé PDF 받기": "Download résumé (PDF)",
@@ -3644,5 +3644,7 @@
 "공식 도입": "Official adoption",
 "고위험 법률 · 부동산 업무의 AI 판단 검증 절차를 설계합니다.": "I design verification procedures for AI-assisted judgement in high-risk legal and real-estate work.",
 "정비사업 법률 AX 3종 구축 — 송무팀과 역할 분담 후 공식 도입(전 구성원 사용)": "Built 3 redevelopment legal AX systems — roles agreed with the litigation team; officially adopted (used by all staff)",
-"정비사업 공공입찰 · 용역비 단가 기준선 마련, 광명시흥 3기 신도시 보상자료 분석": "Built a public-bid · service-fee unit-price baseline for redevelopment; analyzed Gwangmyeong-Siheung 3rd new-town compensation files"
+"정비사업 공공입찰 · 용역비 단가 기준선 마련, 광명시흥 3기 신도시 보상자료 분석": "Built a public-bid · service-fee unit-price baseline for redevelopment; analyzed Gwangmyeong-Siheung 3rd new-town compensation files",
+"CONTRACT": "CONTRACT",
+"2026. 6 – 11": "Jun – Nov 2026"
 }
