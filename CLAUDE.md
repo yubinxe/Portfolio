@@ -41,10 +41,11 @@
 - `npm test` — 148건 모두 통과해야 커밋(ax-lab 은 `cd ax-lab && npm test` 36건 별도)
 
 ## 캐시 버전 (파일 바꾸면 4페이지 모두 올리기)
-`styles.css?v=42` · `features.css?v=43` · `dist/sections.js?v=79` · `bgm.js?v=1`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=2`(index · brief) · `brief.css?v=3` · `dist/app.js?v=16` · `chatbot.js?v=20` · `mnav.js?v=16` · `dark.css?v=6`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=4` · `city.js?v=3`(지연 로드 · AX_ASSETS) · `city.css?v=11`(index 전용) · `intro.css?v=6`(index 전용) · `kb.js?v=20261203b` · `i18n.js?v=14`(사전 `i18n-en.js?v=12` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=3` · `story.js?v=1` · resume: `resume.css?v=4` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=5` · `polish.js?v=7`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=2` · `cases-data.js?v=2` · `cases-render.js?v=1` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=4` · `dist/legal-ax.js?v=2` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=3` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
+`styles.css?v=42` · `features.css?v=43` · `dist/sections.js?v=80` · `bgm.js?v=1`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=2`(index · brief) · `brief.css?v=3` · `dist/app.js?v=16` · `chatbot.js?v=20` · `mnav.js?v=16` · `dark.css?v=6`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=4` · `city.js?v=3`(지연 로드 · AX_ASSETS) · `city.css?v=11`(index 전용) · `intro.css?v=6`(index 전용) · `kb.js?v=20261203c` · `i18n.js?v=15`(사전 `i18n-en.js?v=13` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=3` · `story.js?v=1` · resume: `resume.css?v=4` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=5` · `polish.js?v=7`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=2` · `cases-data.js?v=2` · `cases-render.js?v=1` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=4` · `dist/legal-ax.js?v=2` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=3` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
 
 ## 규칙
-- 요청 = 바로 병합·배포. PR 만들고 대기 금지. 답변 짧게.
+- 요청 = 바로 병합·배포. PR 만들고 대기 금지. 답변 짧게. **병합 여부를 사용자에게 묻지 않는다** — 테스트 통과 · 충돌 해결 뒤 PR 을 초안 해제하고 즉시 병합(2026-12-03 사용자 재지시: ‘두 번 지시하게 하지 말 것’).
+- 경국 계약 종료(2026. 11. 30): 경국 기간 표기는 ‘2026. 6 – 11’ — ‘재직 중’ · ‘현재’ · ‘Now’ 금지
 - API 키 커밋 금지. kb.js 는 사이트 본문에 있는 사실만.
 - 실적·직함·수치 지어내지 않기. 강의는 "제안 커리큘럼"(출강 이력 없음).
 - 강의 문의 = 개인 메일 yubin120866@gmail.com (회사 메일 아님).
