@@ -1176,13 +1176,13 @@
         "Id": "tl-seocho",
         "Category": "궤적",
         "Title": "2026 — 서초청년네트워크 9기 운영위원회 부위원장 (현재)",
-        "Body": "서초구 청년 정책 거버넌스의 운영위원회 부위원장으로서 분과 의제 설정과 위원회 운영을 총괄하고, 현장의 목소리를 제도로 잇는 민관 협력을 주도하고 있습니다.",
-        "Tags": "거버넌스, 부위원장, 서초, 운영위원회, 청년네트워크, 현재",
+        "Body": "제9기 서초청년네트워크 발대식(2026. 9. 9)에서 전성수 서초구청장에게 위촉장을 받았습니다(임기 2027. 6. 30까지). 서초구 청년 정책 거버넌스의 운영위원회 부위원장으로서 분과 의제 설정과 위원회 운영을 총괄하고, 현장의 목소리를 제도로 잇는 민관 협력을 주도하고 있습니다.",
+        "Tags": "거버넌스, 발대식, 부위원장, 서초, 서초구청장, 운영위원회, 위촉, 위촉장, 청년네트워크, 현재",
         "PrimaryLabel": "궤적에서 보기",
         "PrimaryHref": "index.html#tl-seocho",
-        "SecondaryLabel": "궤적 보기",
-        "SecondaryHref": "index.html#trajectory",
-        "SecondaryInferred": true,
+        "SecondaryLabel": "위촉식 사진",
+        "SecondaryHref": "gallery.html#seocho-youth",
+        "SecondaryInferred": false,
         "Anchor": "tl-seocho",
         "Source": "kb.js@2026.11.20a",
         "Verified": true
@@ -1638,5 +1638,5 @@
       }
     ]
   },
-  "hash": "985a4c7f6715f649"
+  "hash": "57202786c8dbbba0"
 }

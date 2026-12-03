@@ -906,3 +906,7 @@ header.hnav .hnav__util .yk-bgm__t{display:none}header.hnav .hnav__util .yk-bgm{
 .hub__honors em{margin-top:4px;font-style:normal;font-size:.74rem;color:var(--ink-soft)}
 @media (max-width:1100px){.hub__honors ol{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.hub__honors ol{gap:8px}.hub__honors a{grid-template-columns:1fr;padding:12px}.hub__laurel{width:32px;height:32px}.hub__honors b{font-size:.88rem}.hub__honors a > span > span{font-size:.8rem}}
+/* V24 사진 확장 — 대토론회 4번째 사진(현수막) · 폰에서는 조영학 보좌관 사진을 한 줄 전체로 */
+.nd-photos { grid-template-columns: 1.1fr .72fr 1.3fr .72fr; }
+.nd-photos #g-debate-banner img { object-position: 50% 45%; }
+@media (max-width: 900px) { .nd-photos { grid-template-columns: 1fr 1fr; } .nd-photos #g-debate-cho { grid-column: 1 / -1; order: 5; } .nd-photos #g-debate-cho a { aspect-ratio: 4 / 3; } }
