@@ -3006,6 +3006,7 @@ const GROWTH = [
 
 function GrowthPath() {
   return (/*#__PURE__*/
+    React.createElement(React.Fragment, null, /*#__PURE__*/
     React.createElement("ol", { className: "grow reveal" },
     GROWTH.map((g, i) => /*#__PURE__*/
     React.createElement("li", { key: g.en, className: g.aim ? "grow__aim" : "", "data-tlx": "step", style: { "--i": i } }, /*#__PURE__*/
@@ -3017,6 +3018,8 @@ function GrowthPath() {
     )
     )
     )
+    ), /*#__PURE__*/
+    React.createElement("p", { className: "grow-axis font-ko", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("span", null, "\uBC30\uC6B0\uB294 \uB2E8\uACC4"), /*#__PURE__*/React.createElement("span", null, "\uB2E4\uB8E8\uB294 \uBB38\uC81C\uC758 \uD06C\uAE30 \u2192"))
     ));
 
 }

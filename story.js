@@ -89,12 +89,12 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     cv.style.width = w + "px"; cv.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (small) { cx = w * 0.5; cy = h * 0.3; size = Math.min(w * 0.86, h * 0.5); alphaK = 0.55; }
+    if (small) { cx = w * 0.5; cy = h * 0.3; size = Math.min(w * 0.86, h * 0.5); alphaK = 0.62; }
     else { cx = w * 0.7; cy = h * 0.5; size = Math.min(w * 0.4, h * 0.72); alphaK = 1; }
-    var want = small ? 900 : 1600;
+    var want = small ? 1500 : 2600; /* V25 — 모양(아이콘)이 또렷하게: 입자 수 · 크기 · 밝기 ↑, 흩어짐 ↓ */
     if (want !== N) {
       N = want; P = [];
-      for (var i = 0; i < N; i++) P.push({ x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, tx: 0, ty: 0, r: Math.random() < 0.12 ? 1.6 : 1, gold: Math.random() < 0.72, ph: Math.random() * 6.28 });
+      for (var i = 0; i < N; i++) P.push({ x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, tx: 0, ty: 0, r: Math.random() < 0.16 ? 1.9 : 1.25, gold: Math.random() < 0.78, ph: Math.random() * 6.28 });
       stars = [];
       for (var k = 0; k < (small ? 90 : 200); k++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + 0.2, ph: Math.random() * 6.28 });
     }
@@ -105,7 +105,7 @@
     var pts = sample(name), n = pts.length / 2;
     for (var i = 0; i < N; i++) {
       var j = (Math.random() * n | 0) * 2, p = P[i];
-      p.ox = pts[j] + (Math.random() - 0.5) * 0.012; p.oy = pts[j + 1] + (Math.random() - 0.5) * 0.012;
+      p.ox = pts[j] + (Math.random() - 0.5) * 0.007; p.oy = pts[j + 1] + (Math.random() - 0.5) * 0.007;
       p.tx = cx + p.ox * size; p.ty = cy + p.oy * size;
       if (!keep) { p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; }
     }
@@ -134,10 +134,11 @@
         p.vx = (p.vx + ax * dt) * 0.9; p.vy = (p.vy + ay * dt) * 0.9;
         p.x += p.vx * dt; p.y += p.vy * dt;
       }
-      var tw = still ? 0.8 : 0.62 + 0.38 * Math.sin(sec * 2 + p.ph);
-      ctx.globalAlpha = tw * alphaK * (p.gold ? 0.95 : 0.7);
-      ctx.fillStyle = p.gold ? "#D9C08E" : "#F4EEE2";
-      ctx.fillRect(p.x, p.y, p.r * 1.4, p.r * 1.4);
+      var tw = still ? 0.92 : 0.8 + 0.2 * Math.sin(sec * 2 + p.ph);
+      if (p.r > 1.5) { ctx.globalAlpha = 0.16 * alphaK; ctx.fillStyle = "#E8CF98"; ctx.fillRect(p.x - 2, p.y - 2, p.r * 1.5 + 4, p.r * 1.5 + 4); }
+      ctx.globalAlpha = tw * alphaK * (p.gold ? 1 : 0.82);
+      ctx.fillStyle = p.gold ? "#E6CB92" : "#FAF5EA";
+      ctx.fillRect(p.x, p.y, p.r * 1.5, p.r * 1.5);
     }
     ctx.globalAlpha = 1;
   }

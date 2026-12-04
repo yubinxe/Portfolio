@@ -121,3 +121,27 @@ html.yk-dark body>header.st-top{background:linear-gradient(180deg,rgba(11,26,51,
 @media (max-width:360px){.st-brand b{display:none}.st-brand__mark{font-size:1.3rem}}
 /* V19 폰 — 머리띠 이름 글자 없이 표식 · 단추만 */
 @media (max-width:760px){.st-brand b,.st-brand small{display:none}.st-brand__mark{font-size:1.35rem}}
+
+/* V25 — 투자자 시선: 전 → 후 두 줄 + 큰 숫자 세 칸(측정 조건은 작게 그대로) · 작은 라벨 한 단계 크게 */
+.st-k{font-size:.8rem;letter-spacing:.22em}
+.st-p{font-size:1.06rem;color:#E7E0D2}
+.st-ba{display:grid;gap:0;margin:26px 0 0;border:1px solid rgba(217,192,142,.28);border-radius:10px;overflow:hidden;background:rgba(10,18,36,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.st-ba__row{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:14px;margin:0;padding:14px 18px;font-size:.98rem;line-height:1.55;color:rgba(244,238,226,.7)}
+.st-ba__row+.st-ba__row{border-top:1px solid rgba(217,192,142,.18)}
+.st-ba__row--a{color:#FBF7EE;background:linear-gradient(90deg,rgba(217,192,142,.16),rgba(217,192,142,0) 70%)}
+.st-ba__k{font:700 .7rem/1 Inter,"Pretendard Variable",sans-serif;letter-spacing:.2em;color:rgba(244,238,226,.5)}
+.st-ba__row--a .st-ba__k{color:var(--gd)}
+.st-ba__row:not(.st-ba__row--a) span:last-child{text-decoration:line-through;text-decoration-color:rgba(244,238,226,.28);text-decoration-thickness:1px}
+.st-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.st-kpi li{display:grid;align-content:start;gap:6px;padding:16px 14px 14px;border-top:2px solid var(--gd);background:rgba(244,238,226,.045)}
+.st-kpi b{font:500 clamp(2rem,3.4vw,2.9rem)/1 "Cormorant Garamond",serif;letter-spacing:-.01em;color:#F4E3BC;font-variant-numeric:lining-nums tabular-nums}
+.st-kpi b small{font-size:.5em;margin-left:2px;color:var(--gd)}
+.st-kpi span{font-size:.88rem;font-weight:600;line-height:1.4;color:#F4EEE2;word-break:keep-all}
+.st-kpi em{font-style:normal;font-size:.72rem;line-height:1.45;color:rgba(244,238,226,.58);word-break:keep-all}
+.st-scene.is-in .st-kpi li{animation:stKpi .9s cubic-bezier(.16,1,.3,1) both}
+.st-scene.is-in .st-kpi li:nth-child(2){animation-delay:.12s}.st-scene.is-in .st-kpi li:nth-child(3){animation-delay:.24s}
+@keyframes stKpi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.st-ba__row{grid-template-columns:64px 1fr;padding:12px 14px;font-size:.92rem}.st-kpi{gap:6px}.st-kpi li{padding:12px 10px}.st-kpi span{font-size:.78rem}.st-kpi em{display:none}}
+@media (prefers-reduced-motion:reduce){.st-scene.is-in .st-kpi li{animation:none}}
+.st-top .yk-lang::before{background:var(--gd)!important}.st-top .yk-lang span.is-on{color:#0B1A33;background:transparent}
+@supports not selector(:has(a)){.st-top .yk-lang span.is-on{background:var(--gd)}}

@@ -3005,6 +3005,7 @@ const GROWTH = [
 ];
 function GrowthPath() {
   return (
+    <>
     <ol className="grow reveal">
       {GROWTH.map((g, i) => (
         <li key={g.en} className={g.aim ? "grow__aim" : ""} data-tlx="step" style={{ "--i": i }}>
@@ -3017,6 +3018,8 @@ function GrowthPath() {
         </li>
       ))}
     </ol>
+    <p className="grow-axis font-ko" aria-hidden="true"><span>배우는 단계</span><span>다루는 문제의 크기 →</span></p>
+    </>
   );
 }
 
