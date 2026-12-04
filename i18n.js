@@ -73,6 +73,14 @@
     "@media (min-width:1181px) and (max-width:1300px){.hnav__name small{display:none}}" +
     "@media (max-width:560px){body > header .sticker{display:none!important}html.yk-en body > header nav > .btn{letter-spacing:.04em!important;padding:0 .7em!important;font-size:.72rem!important}}@media (max-width:430px){html.yk-en body > header nav > .btn{display:none!important}}" +
     ".yk-theme span{min-width:26px}.yk-theme svg{display:block;width:12px;height:12px}" +
+    /* V25 — 토글 = 미끄러지는 손잡이(한쪽 알약이 옆으로 흘러감) · 글자 · 아이콘 한 단계 크게 · 같은 곡선(.65,0,.35,1) */
+    ".yk-lang{position:relative;height:32px;font-size:12px;letter-spacing:.1em;isolation:isolate;transition:border-color .4s,box-shadow .4s}" +
+    ".yk-lang span{position:relative;z-index:1;flex:1 1 0;min-width:30px;height:26px;padding:0 7px;transition:color .5s cubic-bezier(.65,0,.35,1)}" +
+    ".yk-theme svg{width:14px;height:14px}.yk-lang:hover{box-shadow:0 4px 14px -8px rgba(19,40,75,.55)}" +
+    "@supports selector(:has(a)){.yk-lang::before{content:'';position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#13284B;box-shadow:0 2px 8px -2px rgba(19,40,75,.5);transition:transform .55s cubic-bezier(.65,0,.35,1),background .4s}" +
+    ".yk-lang:has(span:last-child.is-on)::before{transform:translateX(100%)}.yk-lang span.is-on{background:transparent}" +
+    "html.yk-dark .yk-lang::before{background:#E6DECD}html.yk-dark .yk-lang:has(span) span.is-on{background:transparent}}" +
+    "@media (prefers-reduced-motion:reduce){.yk-lang::before,.yk-lang span{transition:none}}" +
     /* dark.css 가 오기 전 한순간도 흰 바탕이 보이지 않게 — 바탕 · 글자만 먼저 */
     "html.yk-dark,html.yk-dark body{background:#0A0F1A;color:#E8E2D6;color-scheme:dark}" +
     ".mnav__theme{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:inherit;font-size:.9rem;font-weight:700;border:1px solid #13284B;color:#13284B;background:transparent;cursor:pointer}.mnav__theme svg{width:14px;height:14px}.mnav__theme[aria-pressed=true]{background:#13284B;color:#F7F4EE}" +
@@ -90,7 +98,7 @@
       function fin() { if (done) return; done = true; H.classList.add("yk-en-done"); res(); }
       setTimeout(fin, 4000); /* 안전장치 — 사전이 늦어도 화면은 보인다 */
       var s = D.createElement("script");
-      s.src = base + "i18n-en.js?v=13";
+      s.src = base + "i18n-en.js?v=14";
       s.onload = function () { DICT = W.YK_EN || null; whenDom(function () { whenApp(function () { if (DICT) { run(D); watch(); } fin(); }); }); };
       s.onerror = fin;
       (D.head || H).appendChild(s);

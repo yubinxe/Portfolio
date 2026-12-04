@@ -654,9 +654,9 @@ header.hnav .hnav__actions{display:inline-flex;align-items:center;gap:10px;flex:
 @media (min-width:1181px) and (max-width:1279px){html.yk-en header .nav-desktop{display:none!important}html.yk-en header.hnav .mnav-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border:1px solid var(--navy);background:transparent;color:var(--navy);font-size:.76rem;font-weight:700;cursor:pointer}html.yk-en header.hnav .mnav-btn__bars,html.yk-en header.hnav .mnav-btn__bars::before{display:block;width:14px;height:1.5px;background:currentColor;position:relative}html.yk-en header.hnav .mnav-btn__bars{margin-top:-5px}html.yk-en header.hnav .mnav-btn__bars::before{content:"";position:absolute;top:5px;left:0}}
 @media (min-width:1181px) and (max-width:1366px){header.hnav .nav-desktop{gap:clamp(9px,1vw,14px)!important;font-size:.84rem}}
 /* 설정 캡슐 */
-.hnav__util{display:inline-flex;align-items:center;height:36px;padding:0 3px;border:1px solid rgba(19,40,75,.2);border-radius:999px;background:rgba(255,255,255,.62)}
+.hnav__util{display:inline-flex;align-items:center;height:40px;padding:0 3px;border:1px solid rgba(19,40,75,.2);border-radius:999px;background:rgba(255,255,255,.62)}
 .hnav__util:empty{display:none}
-.hnav__util .yk-lang{height:28px;margin:0;border:0;background:transparent;padding:1px}
+.hnav__util .yk-lang{height:32px;margin:0;border:0;background:transparent;padding:2px}
 .hnav__util .yk-lang:hover{border:0}
 .hnav__util .yk-theme{position:relative;margin-right:7px}
 .hnav__util .yk-theme::after{content:"";position:absolute;right:-4px;top:6px;bottom:6px;width:1px;background:rgba(19,40,75,.2)}
@@ -910,3 +910,40 @@ header.hnav .hnav__util .yk-bgm__t{display:none}header.hnav .hnav__util .yk-bgm{
 .nd-photos { grid-template-columns: 1.1fr .72fr 1.3fr .72fr; }
 .nd-photos #g-debate-banner img { object-position: 50% 45%; }
 @media (max-width: 900px) { .nd-photos { grid-template-columns: 1fr 1fr; } .nd-photos #g-debate-cho { grid-column: 1 / -1; order: 5; } .nd-photos #g-debate-cho a { aspect-ratio: 4 / 3; } }
+/* V25 성장 경로 = 오르는 계단 그래프(막대 높이 = 다루는 문제의 복잡도) · 글 전체 노출 · 위의 바이브코딩 머리는 압축 */
+#trajectory .grow{gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,44px)}
+#trajectory .grow li a{border-top:0;padding:0!important;gap:10px}
+#trajectory .grow li a::before{content:"";display:block;height:calc(36px + var(--i) * 26px);margin-top:calc(104px - var(--i) * 26px);border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--v5-navy) 0%,#2A4677 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms),filter .4s}
+#trajectory .grow__aim a::before{background:repeating-linear-gradient(135deg,rgba(200,162,83,.22) 0 6px,rgba(200,162,83,.08) 6px 12px)!important;outline:1.5px dashed var(--v5-gold);outline-offset:-1.5px}
+#trajectory .grow li a:hover::before{filter:brightness(1.18)}
+#trajectory .grow li a::after{top:auto;bottom:auto;right:-14px;margin-top:0;font-size:1.1rem;transform:translateY(calc(104px - var(--i) * 26px))}
+#trajectory .grow b{font-size:clamp(2rem,3vw,2.6rem);font-weight:500;margin-top:4px}
+#trajectory .grow h3 .font-ko{font-size:clamp(1.08rem,1.35vw,1.24rem);line-height:1.3;letter-spacing:-.01em}
+#trajectory .grow h3 em{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+#trajectory .grow p{font-size:.92rem;line-height:1.7;color:var(--ink)}
+#trajectory .grow{border-bottom:1px solid rgba(19,40,75,.18);padding-bottom:22px}
+.grow-axis{display:flex;justify-content:space-between;margin:10px 0 0;font:700 .72rem/1 Inter,Pretendard,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text)}
+html:not(.tlx) #trajectory .grow li a::before,.tlx .grow li.is-in a::before{transform:none}
+.tlx .grow li:not(.is-in) a::before{transform:scaleY(.15)}
+@media (max-width:900px){
+  #trajectory .grow li a::before{height:8px;margin-top:0;width:calc(32% + var(--i) * 17%);border-radius:0 3px 3px 0;transform-origin:left}
+  .tlx .grow li:not(.is-in) a::before{transform:scaleX(.15)}
+  #trajectory .grow li a::after{transform:none}
+  #trajectory .grow{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){#trajectory .grow li a::before{transition:none;transform:none!important}}
+.ra{padding:clamp(36px,5vw,64px) 0 clamp(36px,5vw,60px)}
+.ra__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.ra__head h2{font-size:clamp(1.25rem,2vw,1.6rem)!important}
+.ra__head .ra__sub{font-size:.86rem}
+.ra__cats{margin-top:14px}
+.ra__cats button{padding:12px 40px 12px 16px}
+.ra__cats small{display:none}
+@media (min-width:761px){.ra__cats small{display:none}}
+/* V25 글자 — 한 단계 또렷하게: 보조 글자 진하게 · 제목은 줄 균형 · 문단은 고아 단어 없이 · 작은 라벨 최소 12px */
+:root{--ink-soft:#2E3646}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.eyebrow{font-size:max(12px,.75rem)}
+.photo-card__chip{font-size:max(11px,.7rem)}

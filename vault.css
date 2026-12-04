@@ -234,3 +234,38 @@ body{margin:0;font-family:"Pretendard Variable","Pretendard",system-ui,sans-seri
 @media (max-width:600px){
   .lv-monoliths,.lv-oaths,.lv-gal-nav{grid-template-columns:1fr}
 }
+
+/* V25 — English-first gallery · Korean originals as a quiet second line · larger, higher-contrast controls */
+.lv-display,.lv-h2,.lv-h3,.lv-gate__h{font-family:"Cormorant Garamond","Nanum Myeongjo",serif;font-weight:600;letter-spacing:-.012em;font-feature-settings:"kern","liga","onum"}
+.lv-hero h1.lv-display{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:1.02;font-weight:500;letter-spacing:-.02em}
+.lv-hero h1.lv-display em{font-family:"Cormorant Garamond",serif;font-size:.36em;letter-spacing:.04em;margin-top:18px;line-height:1.4}
+.lv-salon__head .lv-h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.06;font-weight:500}
+.lv-salon__head .lv-h2 small{display:block;margin-top:8px;font:600 12px/1.4 Pretendard,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.lv-salon__sub{font-size:16.5px;line-height:1.7}
+.lv-exhibit .lv-h3{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.12;margin:8px 0 6px}
+.lv-act .lv-h3{font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.2}
+.lv-exhibit__en{margin:2px 0 10px;font-size:12.5px;color:#735C30;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lv-ko{display:block;margin-top:8px;font:500 12px/1.5 Pretendard,system-ui,sans-serif;letter-spacing:0;opacity:.55}
+.lv-tbl .lv-ko{margin-top:2px;font-size:11px}
+.lv-gate__h{margin:0 0 10px;font-size:clamp(2.2rem,5vw,3rem);line-height:1;color:#141E3A;font-weight:500}
+.lv-gate__lead{margin:0 0 20px;font-size:14.5px;line-height:1.65;color:#3A4050}
+.lv-back{color:#141E3A;text-decoration:none;border-bottom:1px solid rgba(20,30,58,.3);padding-bottom:1px;transition:border-color .3s}
+.lv-back:hover{border-color:#141E3A}
+.lv-track{padding:22px}
+.lv-track h3{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;letter-spacing:.01em}
+.lv-track__who{margin-bottom:10px;color:#E8CA82}
+.lv-track__body{margin:0;font-size:14px;line-height:1.7;color:rgba(244,239,230,.88)}
+.lv-track__body strong{display:inline-block;min-width:84px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#E8CA82}
+.lv-hero__lead,.lv-exhibit__desc,.lv-act p,.lv-oath p{font-size:15.5px;line-height:1.75}
+.lv-nav__salons a{font-size:13.5px;letter-spacing:.04em}
+.lv-pill{min-height:40px;font-size:13px}
+.ykv-mode-tab{min-height:44px;font-size:14px!important;letter-spacing:.02em;transition:background .45s cubic-bezier(.2,.7,.2,1),color .45s,box-shadow .45s}
+.ykv-key{height:56px;font-size:20px!important;transition:background .3s,border-color .3s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.lv-gal-btn,.lv-row,.lv-pipe-step,.lv-chip{transition:background .45s cubic-bezier(.2,.7,.2,1),color .45s,border-color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.lv-gal-btn:hover,.lv-row:hover,.lv-pipe-step:hover{transform:translateY(-1px)}
+.lv-gal-btn small{font-size:11px;letter-spacing:.16em}
+.lv-gal-btn b{font-family:"Cormorant Garamond",serif;font-size:1.15rem;font-weight:600}
+#lv-exhibit>*{animation:lv-rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lv-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#lv-exhibit>*{animation:none}}
+html.yk-en .lv-ko{display:none}

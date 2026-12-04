@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>GALERIE PRIVÉE · GYUNGGOOK — 김유빈 실무 아카이브</title>
+<title>Galerie Privée · Yubin Kim — Private Field Archive</title>
 <link rel="icon" href="favicon.ico?v=4" sizes="48x48" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
 <link rel="stylesheet" href="admin-vault.css?v=4" />
-<link rel="stylesheet" href="vault.css?v=2" />
+<link rel="stylesheet" href="vault.css?v=3" />
 </head>
 <body>
 <div class="lv-curtain" id="lv-curtain" aria-hidden="true">
@@ -30,7 +30,7 @@
 (function () {
   "use strict";
   var SESS_KEY = "yk.admin.v2";
-  var VAULT_URL = "vault-data.enc.json?v=4";
+  var VAULT_URL = "vault-data.enc.json?v=5";
   var root = document.getElementById("lv-root");
   var data = null;
 
@@ -39,6 +39,9 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  /* English first — the encrypted payload carries an `en` layer; Korean originals stay as a quiet second line */
+  function E(sec, i, k, obj) { var e = data && data.en && data.en[sec] && data.en[sec][i]; return e && e[k] != null ? e[k] : obj[k]; }
+  function ko(s) { return s ? '<span class="lv-ko" lang="ko">' + esc(s) + '</span>' : ""; }
   function b64ToBytes(b64) {
     var bin = atob(b64), arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -70,24 +73,24 @@
         '<div class="lv-gate__card">' +
           '<div class="lv-gate__frame"></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#735C30">' +
-            '<span>MUSÉE PRIVÉ · GYUNGGOOK</span><a href="index.html" style="color:#141E3A;text-decoration:none">← 공개 포트폴리오</a>' +
+            '<span>MUSÉE PRIVÉ · GYUNGGOOK</span><a href="index.html" class="lv-back">← Public portfolio</a>' +
           '</div>' +
-          '<h1 class="font-myeongjo" style="margin:0 0 8px;font-size:24px;color:#141E3A">비공개 실무 아카이브 입장</h1>' +
-          '<p style="margin:0 0 18px;font-size:13px;line-height:1.65;color:#4B5162">대외적으로는 비공개 처리된 법무법인 경국(Gyunggook) 전략기획실 작업물 · 22만 건 데이터 백본 · 현장 연대기 전시관입니다.</p>' +
+          '<h1 class="lv-gate__h">Private Archive</h1>' +
+          '<p class="lv-gate__lead">Strategy &amp; Planning work at Law Firm Gyunggook, a 220,000-file data backbone and a field chronicle — kept private, encrypted end to end.</p>' +
           '<div class="ykv-mode-tabs">' +
-            '<button type="button" class="ykv-mode-tab is-on" data-m="pin">간편 PIN (4자리)</button>' +
-            '<button type="button" class="ykv-mode-tab" data-m="pw">ID / PW 로그인</button>' +
+            '<button type="button" class="ykv-mode-tab is-on" data-m="pin">Quick PIN · 4 digits</button>' +
+            '<button type="button" class="ykv-mode-tab" data-m="pw">ID &amp; password</button>' +
           '</div>' +
           '<div id="ykv-pane-pin" class="ykv-pin-wrap">' +
             '<div class="ykv-pin-dots"><div class="ykv-pin-dot is-active"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div></div>' +
-            '<div class="ykv-keypad">' + [1,2,3,4,5,6,7,8,9,"초기화",0,"⌫"].map(function (k) {
+            '<div class="ykv-keypad">' + [1,2,3,4,5,6,7,8,9,"Clear",0,"⌫"].map(function (k) {
               return '<button type="button" class="ykv-key' + (typeof k === "string" ? " ykv-key--util" : "") + '" data-k="' + k + '">' + k + '</button>';
             }).join("") + '</div>' +
           '</div>' +
           '<form id="ykv-pane-pw" class="ykv-form" hidden>' +
-            '<div class="ykv-field"><label>관리자 ID</label><input id="ykv-id" type="text" placeholder="Admin ID" /></div>' +
-            '<div class="ykv-field"><label>비밀번호</label><input id="ykv-pw" type="password" placeholder="Password" /></div>' +
-            '<button type="submit" class="ykv-submit">전시관 입장</button>' +
+            '<div class="ykv-field"><label>Admin ID</label><input id="ykv-id" type="text" placeholder="Admin ID" /></div>' +
+            '<div class="ykv-field"><label>Password</label><input id="ykv-pw" type="password" placeholder="Password" /></div>' +
+            '<button type="submit" class="ykv-submit">Enter the gallery</button>' +
           '</form>' +
           '<div class="ykv-err" id="ykv-err"></div>' +
         '</div>' +
@@ -110,7 +113,7 @@
         setTimeout(function () { renderExhibition(); setTimeout(function () { cur.classList.remove("is-show"); }, 350); }, 720);
       } catch (e) {
         busy = false;
-        errEl.textContent = method === "pin" ? "PIN 번호가 일치하지 않습니다." : "ID 또는 비밀번호가 일치하지 않습니다.";
+        errEl.textContent = method === "pin" ? "That PIN doesn’t match." : "ID or password doesn’t match.";
         if (method === "pin") { root.querySelector("#ykv-pane-pin").classList.add("is-shake"); setTimeout(function () { root.querySelector("#ykv-pane-pin").classList.remove("is-shake"); pin = ""; updateDots(); }, 400); }
       }
     }
@@ -126,7 +129,7 @@
     root.querySelectorAll(".ykv-key").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.k;
-        if (k === "초기화") { pin = ""; errEl.textContent = ""; updateDots(); }
+        if (k === "Clear") { pin = ""; errEl.textContent = ""; updateDots(); }
         else if (k === "⌫") { pin = pin.slice(0, -1); updateDots(); }
         else pushDigit(k);
       });
@@ -148,24 +151,24 @@
 
     root.innerHTML =
       '<header class="lv-nav">' +
-        '<div class="lv-nav__brand"><span class="lv-nav__crest">G</span><div class="lv-nav__title"><b>Galerie Privée · Gyunggook</b><small>2026. 06 – 11 실무 아카이브 (Authenticated)</small></div></div>' +
-        '<nav class="lv-nav__salons"><a href="#salon-0">서문 · 원칙</a><a href="#salon-1">I. 시스템 명작관</a><a href="#salon-2">II. 데이터 해부실</a><a href="#salon-3">III. 현장의 연대기</a><a href="#salon-4">IV. 상업화 아틀리에</a></nav>' +
-        '<div class="lv-nav__acts"><a class="lv-pill" href="index.html">← 공개 포트폴리오</a><button type="button" class="lv-pill lv-pill--gold" id="lv-lock">즉시 잠금 · 공개 전환</button></div>' +
+        '<div class="lv-nav__brand"><span class="lv-nav__crest">G</span><div class="lv-nav__title"><b>Galerie Privée · Gyunggook</b><small>Field archive · 2026. 06 – 11 · Authenticated</small></div></div>' +
+        '<nav class="lv-nav__salons"><a href="#salon-0">Preface</a><a href="#salon-1">I. Systems</a><a href="#salon-2">II. Data</a><a href="#salon-3">III. Chronicle</a><a href="#salon-4">IV. Atelier</a></nav>' +
+        '<div class="lv-nav__acts"><a class="lv-pill" href="index.html">← Public portfolio</a><button type="button" class="lv-pill lv-pill--gold" id="lv-lock">Lock now</button></div>' +
       '</header>' +
 
       '<section id="salon-0" class="lv-hero">' +
         '<div class="lv-wrap">' +
           '<p class="lv-eyebrow">Musée Privé · Law Firm Gyunggook Archive</p>' +
-          '<h1 class="font-myeongjo">보이지 않는 현장에서 깎아 올린<br/>실무와 기술의 전당<em>Galerie Privée de Yubin Kim — 피와 땀, 그리고 검증의 기록</em></h1>' +
-          '<p class="lv-hero__lead">' + esc(data.meta.securityNote) + '</p>' +
+          '<h1 class="lv-display">Built where no one was watching.<em>Galerie Privée de Yubin Kim — a record of work, and of verification.</em></h1>' +
+          '<p class="lv-hero__lead">' + esc((data.en && data.en.securityNote) || data.meta.securityNote) + '</p>' +
           '<div class="lv-monoliths">' +
-            data.monoliths.map(function (m) {
-              return '<article class="lv-mono"><div class="lv-mono__n">' + esc(m.fig) + '</div><div class="lv-mono__u">' + esc(m.unit) + '</div><div class="lv-mono__l">' + esc(m.label) + '</div><div class="lv-mono__s">' + esc(m.sub) + '</div></article>';
+            data.monoliths.map(function (m, i) {
+              return '<article class="lv-mono"><div class="lv-mono__n">' + esc(m.fig) + '</div><div class="lv-mono__u">' + esc(m.unit) + '</div><div class="lv-mono__l">' + esc(E("monoliths", i, "label", m)) + '</div><div class="lv-mono__s">' + esc(E("monoliths", i, "sub", m)) + '</div></article>';
             }).join("") +
           '</div>' +
           '<div class="lv-oaths">' +
-            data.principles.map(function (p) {
-              return '<div class="lv-oath"><b>PRINCIPLE ' + esc(p.no) + '</b><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p></div>';
+            data.principles.map(function (p, i) {
+              return '<div class="lv-oath"><b>PRINCIPLE ' + esc(p.no) + '</b><h3>' + esc(E("principles", i, "title", p)) + '</h3><p>' + esc(E("principles", i, "desc", p)) + '</p>' + ko(p.title) + '</div>';
             }).join("") +
           '</div>' +
         '</div>' +
@@ -173,7 +176,7 @@
 
       '<section id="salon-1" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon I · La Grande Galerie des Systèmes</p><h2 class="font-myeongjo">법무법인 경국(Gyunggook) 전사 구축 아키텍처</h2><p class="lv-salon__sub">단순 프롬프트가 아니라, 현장의 저항을 설득하고 상급자 검수를 넘어 전 구성원 일상으로 편입시킨 실제 시스템 5작(作)입니다.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon I · La Grande Galerie des Systèmes</p><h2 class="lv-h2">Five systems, built inside Gyunggook.</h2><p class="lv-salon__sub">Not prompts — real systems that won over field resistance, passed senior review and became part of everyone’s day.</p></header>' +
           '<div class="lv-gal-nav" id="lv-gal-nav"></div>' +
           '<div class="lv-exhibit" id="lv-exhibit"></div>' +
         '</div>' +
@@ -181,12 +184,12 @@
 
       '<section id="salon-2" class="lv-salon lv-salon--obsidian">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon II · Cabinet des Données</p><h2 class="font-myeongjo">222,486건 비정형 법률 데이터의 해부와 병목 실증</h2><p class="lv-salon__sub">외부 클라우드 업로드 없이 1.18TB NAS를 스트리밍 분석해 도출한 한국형 Legal·부동산 AX의 실제 데이터 지형도입니다.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon II · Cabinet des Données</p><h2 class="lv-h2">222,486 unstructured legal files, dissected.</h2><p class="lv-salon__sub">A 1.18 TB NAS streamed and analysed with no cloud upload — the real data terrain of Korean legal and real-estate AX.</p></header>' +
           '<div class="lv-data-grid" id="lv-data-grid"></div>' +
-          '<div class="lv-panel" style="margin-top:24px"><h3>사내 공유폴더 도메인별 인덱싱 분포 (Gyunggook \\\\SERVER)</h3>' +
-            '<table class="lv-tbl"><thead><tr><th>도메인</th><th>전체 파일</th><th>용량(GB)</th><th>본문 추출 완료</th><th>미추출(OCR 대상)</th><th>Trigram 청크</th></tr></thead><tbody>' +
-              data.shares.map(function (sh) {
-                return '<tr><td><b>' + esc(sh.domain) + '</b></td><td>' + sh.totalFiles.toLocaleString() + '</td><td>' + sh.totalGb + '</td><td>' + sh.extractedFiles.toLocaleString() + '</td><td>' + sh.pendingFiles.toLocaleString() + '</td><td>' + sh.chunks.toLocaleString() + '</td></tr>';
+          '<div class="lv-panel" style="margin-top:24px"><h3>Indexing by shared-folder domain (Gyunggook \\\\SERVER)</h3>' +
+            '<table class="lv-tbl"><thead><tr><th>Domain</th><th>Files</th><th>GB</th><th>Text extracted</th><th>Pending (OCR)</th><th>Trigram chunks</th></tr></thead><tbody>' +
+              data.shares.map(function (sh, i) {
+                return '<tr><td><b>' + esc(E("shares", i, "domain", sh)) + '</b>' + ko(sh.domain) + '</td><td>' + sh.totalFiles.toLocaleString() + '</td><td>' + sh.totalGb + '</td><td>' + sh.extractedFiles.toLocaleString() + '</td><td>' + sh.pendingFiles.toLocaleString() + '</td><td>' + sh.chunks.toLocaleString() + '</td></tr>';
               }).join("") +
             '</tbody></table>' +
           '</div>' +
@@ -195,10 +198,10 @@
 
       '<section id="salon-3" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon III · Salle de Terrain</p><h2 class="font-myeongjo">2026년 6월부터 11월까지 — 현장 실무에서 시작한 기록</h2><p class="lv-salon__sub">검찰·법원·주민센터 외근과 서면 편집에서 출발해, 광명시흥 보상자료 분석 · 집캐치 박람회 시연 · 법률 AX 공식 도입으로 이어진 기록입니다.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon III · Salle de Terrain</p><h2 class="lv-h2">June to November, 2026 — it started in the field.</h2><p class="lv-salon__sub">From court and registry errands and brief editing, to the Gwangmyeong-Siheung compensation analysis, the ZipCatch expo demos and firm-wide legal AX.</p></header>' +
           '<div class="lv-chronicles">' +
-            data.chronicles.map(function (c) {
-              return '<article class="lv-act"><div class="lv-act__period">' + esc(c.period) + '</div><div class="lv-act__act">' + esc(c.act) + '</div><h3 class="font-myeongjo">' + esc(c.headline) + '</h3><p>' + esc(c.story) + '</p><div class="lv-badges">' + c.artifacts.map(function (a) { return '<span class="lv-badge">' + esc(a) + '</span>'; }).join("") + '</div></article>';
+            data.chronicles.map(function (c, i) {
+              return '<article class="lv-act"><div class="lv-act__period">' + esc(E("chronicles", i, "period", c)) + '</div><div class="lv-act__act">' + esc(E("chronicles", i, "act", c)) + '</div><h3 class="lv-h3">' + esc(E("chronicles", i, "headline", c)) + '</h3><p>' + esc(E("chronicles", i, "story", c)) + '</p><div class="lv-badges">' + E("chronicles", i, "artifacts", c).map(function (a) { return '<span class="lv-badge">' + esc(a) + '</span>'; }).join("") + '</div>' + ko(c.headline) + '</article>';
             }).join("") +
           '</div>' +
         '</div>' +
@@ -206,10 +209,10 @@
 
       '<section id="salon-4" class="lv-salon lv-salon--obsidian">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon IV · Atelier Commercial</p><h2 class="font-myeongjo">상업화 3대 트랙 &amp; 통합 RAG 코퍼스 (' + data.kpis.corpusDocs + '건 · ' + data.kpis.corpusChars.toLocaleString() + '자)</h2><p class="lv-salon__sub">법무법인 경국 검증 아키텍처 × 집캐치(ZipCatch) × Blog-PR-HQ 4시간 자율 발행 코퍼스가 하나의 수익·데이터 플라이휠로 결합됩니다.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon IV · Atelier Commercial</p><h2 class="lv-h2">Three commercial tracks &amp; one RAG corpus <small>' + data.kpis.corpusDocs + ' docs · ' + data.kpis.corpusChars.toLocaleString() + ' chars</small></h2><p class="lv-salon__sub">Gyunggook’s verified architecture × ZipCatch × a corpus auto-published every four hours — one revenue and data flywheel.</p></header>' +
           '<div class="lv-rag-grid" style="margin-bottom:24px">' +
-            data.commercialTracks.map(function (tr) {
-              return '<div class="lv-panel" style="padding:20px"><h3>' + esc(tr.track) + '</h3><p class="lv-panel__sub" style="margin-bottom:8px;color:#E8CA82">' + esc(tr.target_buyers) + '</p><p style="margin:0;font-size:13px;line-height:1.65;color:rgba(244,239,230,.84)"><strong>핵심 자산:</strong> ' + esc(tr.core_asset) + '<br/><strong>수익 모델:</strong> ' + esc(tr.hook) + '</p></div>';
+            data.commercialTracks.map(function (tr, i) {
+              return '<div class="lv-panel lv-track"><h3>' + esc(tr.track.replace(/_/g, " ")) + '</h3><p class="lv-panel__sub lv-track__who">' + esc(E("commercialTracks", i, "target_buyers", tr)) + '</p><p class="lv-track__body"><strong>Core asset</strong> ' + esc(E("commercialTracks", i, "core_asset", tr)) + '<br/><strong>Model</strong> ' + esc(E("commercialTracks", i, "hook", tr)) + '</p></div>';
             }).join("") +
           '</div>' +
           '<div class="lv-panel" id="lv-rag-panel"></div>' +
@@ -222,19 +225,19 @@
       var gal = root.querySelector("#lv-gal-nav"), ex = root.querySelector("#lv-exhibit");
       var s = data.internalSystems[sysIdx];
       gal.innerHTML = data.internalSystems.map(function (x, i) {
-        return '<button type="button" class="lv-gal-btn' + (i === sysIdx ? " is-on" : "") + '" data-s="' + i + '"><small>' + esc(x.code) + '</small><b>' + esc(x.title) + '</b></button>';
+        return '<button type="button" class="lv-gal-btn' + (i === sysIdx ? " is-on" : "") + '" data-s="' + i + '" aria-pressed="' + (i === sysIdx) + '"><small>' + esc(x.code) + '</small><b>' + esc(x.subtitle) + '</b></button>';
       }).join("");
       ex.innerHTML =
         '<div>' +
-          '<div class="lv-exhibit__meta">' + esc(s.code) + ' · ' + esc(s.status) + '</div>' +
-          '<h3 class="font-myeongjo">' + esc(s.title) + '</h3>' +
-          '<p style="margin:-6px 0 14px;font-size:12.5px;color:#735C30;font-weight:700">' + esc(s.en) + '</p>' +
-          '<p class="lv-exhibit__desc">' + esc(s.narrative) + '</p>' +
-          '<div class="lv-badges">' + s.metrics.map(function (m) { return '<span class="lv-badge">' + esc(m) + '</span>'; }).join("") + '</div>' +
+          '<div class="lv-exhibit__meta">' + esc(s.code) + ' · ' + esc(E("internalSystems", sysIdx, "status", s)) + '</div>' +
+          '<h3 class="lv-h3">' + esc(E("internalSystems", sysIdx, "title", s)) + '</h3>' +
+          '<p class="lv-exhibit__en">' + esc(s.en) + '</p>' + ko(s.title) +
+          '<p class="lv-exhibit__desc">' + esc(E("internalSystems", sysIdx, "narrative", s)) + '</p>' +
+          '<div class="lv-badges">' + E("internalSystems", sysIdx, "metrics", s).map(function (m) { return '<span class="lv-badge">' + esc(m) + '</span>'; }).join("") + '</div>' +
         '</div>' +
         '<div class="lv-pipe">' +
-          '<div class="lv-exhibit__meta" style="margin-bottom:2px">ARCHITECTURAL PIPELINE (단계 클릭 시 강조)</div>' +
-          s.pipeline.map(function (st, i) {
+          '<div class="lv-exhibit__meta" style="margin-bottom:2px">Architectural pipeline · tap a step</div>' +
+          E("internalSystems", sysIdx, "pipeline", s).map(function (st, i) {
             return '<div class="lv-pipe-step' + (i === stepIdx ? " is-on" : "") + '" data-st="' + i + '">' + esc(st) + '</div>';
           }).join("") +
         '</div>';
@@ -248,25 +251,25 @@
       var offset = circ * (1 - (fmt.coveragePct / 100));
       dg.innerHTML =
         '<div class="lv-panel">' +
-          '<h3>포맷별 추출률 아스트롤라베 &amp; 병목 진단</h3><p class="lv-panel__sub">왼쪽 링은 선택 포맷의 본문 파싱 커버리지 · 클릭해 해법 열람</p>' +
+          '<h3>Extraction coverage by format</h3><p class="lv-panel__sub">The ring shows text-parsing coverage for the selected format · tap a row for the fix</p>' +
           '<div class="lv-astrolabe">' +
             '<div class="lv-donut" style="position:relative;display:grid;place-items:center">' +
               '<svg viewBox="0 0 120 120"><circle class="lv-donut__bg" cx="60" cy="60" r="52"/><circle class="lv-donut__fg" cx="60" cy="60" r="52" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/></svg>' +
               '<div style="position:absolute;text-align:center"><b class="font-serif" style="font-size:28px;color:#E8CA82">' + fmt.coveragePct + '%</b><div style="font-size:10px;letter-spacing:.1em;opacity:.75">' + esc(fmt.ext) + '</div></div>' +
             '</div>' +
             '<div>' + data.formatBottlenecks.map(function (f, i) {
-              return '<div class="lv-row' + (i === fmtIdx ? " is-on" : "") + '" data-f="' + i + '"><span><strong>' + esc(f.ext) + '</strong> <small style="opacity:.7">(' + f.total.toLocaleString() + '건)</small></span><span style="color:#E8CA82;font-weight:700">' + f.coveragePct + '%</span><div class="lv-row__bar"><i style="width:' + Math.max(4, f.coveragePct) + '%"></i></div></div>';
+              return '<div class="lv-row' + (i === fmtIdx ? " is-on" : "") + '" data-f="' + i + '"><span><strong>' + esc(f.ext) + '</strong> <small style="opacity:.7">(' + f.total.toLocaleString() + ' files)</small></span><span style="color:#E8CA82;font-weight:700">' + f.coveragePct + '%</span><div class="lv-row__bar"><i style="width:' + Math.max(4, f.coveragePct) + '%"></i></div></div>';
             }).join("") + '</div>' +
           '</div>' +
-          '<div class="lv-placard"><strong>' + esc(fmt.label) + ' · ' + fmt.gb + ' GB</strong><br/>' + esc(fmt.insight) + '</div>' +
+          '<div class="lv-placard"><strong>' + esc(E("formatBottlenecks", fmtIdx, "label", fmt)) + ' · ' + fmt.gb + ' GB</strong><br/>' + esc(E("formatBottlenecks", fmtIdx, "insight", fmt)) + '</div>' +
         '</div>' +
         '<div class="lv-panel">' +
-          '<h3>법률·정비사업 워크플로 수요 스펙트럼</h3><p class="lv-panel__sub">22만 건 NAS 메타·FTS5 빈도순 실증 데이터 · 클릭 시 실무 해법 표시</p>' +
+          '<h3>Workflow demand spectrum</h3><p class="lv-panel__sub">Measured frequency across 220k NAS files (metadata · FTS5) · tap a row for the engineering note</p>' +
           data.workflowSignals.map(function (w, i) {
             var pct = Math.round((w.hits / maxWf) * 100);
-            return '<div class="lv-row' + (i === wfIdx ? " is-on" : "") + '" data-w="' + i + '"><span><strong>' + esc(w.label) + '</strong></span><span style="color:#E8CA82;font-weight:800">' + w.hits.toLocaleString() + '건</span><div class="lv-row__bar"><i style="width:' + pct + '%"></i></div></div>';
+            return '<div class="lv-row' + (i === wfIdx ? " is-on" : "") + '" data-w="' + i + '"><span><strong>' + esc(E("workflowSignals", i, "label", w)) + '</strong></span><span style="color:#E8CA82;font-weight:800">' + w.hits.toLocaleString() + '</span><div class="lv-row__bar"><i style="width:' + pct + '%"></i></div></div>';
           }).join("") +
-          '<div class="lv-placard"><strong>' + esc(wf.label) + '</strong><br/>' + esc(wf.engineeringNote) + '</div>' +
+          '<div class="lv-placard"><strong>' + esc(E("workflowSignals", wfIdx, "label", wf)) + '</strong><br/>' + esc(E("workflowSignals", wfIdx, "engineeringNote", wf)) + '</div>' +
         '</div>';
       dg.querySelectorAll("[data-f]").forEach(function (el) { el.addEventListener("click", function () { fmtIdx = Number(el.dataset.f); drawSalon2(); }); });
       dg.querySelectorAll("[data-w]").forEach(function (el) { el.addEventListener("click", function () { wfIdx = Number(el.dataset.w); drawSalon2(); }); });
@@ -279,10 +282,10 @@
         return (domFilter === "ALL" || it.domain === domFilter) && (!qText || (it.title + " " + it.excerpt + " " + (it.tags || []).join(" ")).toLowerCase().indexOf(qText.toLowerCase()) > -1);
       });
       rp.innerHTML =
-        '<h3>통합 상업용 RAG 지식베이스 실시간 탐색 (' + filtered.length + '건)</h3>' +
-        '<p class="lv-panel__sub">4시간 자율 발행 루틴과 연동되어 축적되는 공개 칼럼·집캐치 스펙 지식 검색 엔진</p>' +
-        '<input class="lv-search" id="lv-q" type="search" placeholder="키워드 검색 (신통기획, 기본법, 집캐치, 퀀트, 서초)..." value="' + esc(qText) + '" />' +
-        '<div class="lv-chips">' + doms.map(function (dm) { return '<button type="button" class="lv-chip' + (dm === domFilter ? " is-on" : "") + '" data-dm="' + dm + '">' + dm + '</button>'; }).join("") + '</div>' +
+        '<h3>Live search · commercial RAG knowledge base <small>' + filtered.length + ' results</small></h3>' +
+        '<p class="lv-panel__sub">Public columns and ZipCatch specs, accumulated by the four-hour auto-publishing routine · articles stay in their original Korean</p>' +
+        '<input class="lv-search" id="lv-q" type="search" placeholder="Search — e.g. 신통기획, 기본법, 집캐치, 서초" aria-label="Search the knowledge base" value="' + esc(qText) + '" />' +
+        '<div class="lv-chips">' + doms.map(function (dm) { return '<button type="button" class="lv-chip' + (dm === domFilter ? " is-on" : "") + '" data-dm="' + dm + '">' + dm.replace(/_/g, " ") + '</button>'; }).join("") + '</div>' +
         '<div class="lv-rag-grid">' + filtered.slice(0, 10).map(function (it) {
           return '<article class="lv-rag-card"><div style="font-size:11px;color:#C8A253;font-weight:700">' + esc(it.domain) + ' · ' + esc(it.platform) + '</div><h4>' + esc(it.title) + '</h4><p>' + esc(it.excerpt) + '…</p></article>';
         }).join("") + '</div>';
@@ -297,7 +300,7 @@
     var saved = sessionStorage.getItem(SESS_KEY);
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (parsed && parsed.d && parsed.d.meta && parsed.d.meta.version === "2026.11-louvre-v2" && Date.now() - parsed.t < 1000 * 60 * 60 * 6) {
+      if (parsed && parsed.d && parsed.d.meta && parsed.d.meta.version === "2026.12-louvre-v3" && Date.now() - parsed.t < 1000 * 60 * 60 * 6) {
         data = parsed.d;
       } else {
         sessionStorage.removeItem(SESS_KEY);

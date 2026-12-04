@@ -10,13 +10,13 @@
   /* ---------- 1) 장면 전환 막 ---------- */
   var cur = D.createElement("div");
   cur.className = "pl-curtain"; cur.setAttribute("aria-hidden", "true");
-  cur.innerHTML = "<b>Yubin Kim</b><i></i>";
+  cur.innerHTML = "<b>Yubin Kim</b><small>Real estate · AI · Policy</small><i></i>";
   D.body.appendChild(cur);
   function lift() {
     if (!H.classList.contains("pl-enter")) return;
     cur.classList.add("is-out");
     H.classList.remove("pl-enter");
-    setTimeout(function () { cur.classList.remove("is-out"); }, 900);
+    setTimeout(function () { cur.classList.remove("is-out"); }, 1100);
   }
   try { sessionStorage.removeItem(KEY); } catch (e) {}
 
@@ -106,7 +106,7 @@
   W.addEventListener("keydown", function (e) { if (e.key === "Escape" && win) closeWin(); });
 
   /* ---------- 0-2) 글이 긴 문단은 두 줄만(누르면 펼침) · 서브 페이지 끝 ‘다음 장’ ---------- */
-  var CLAMP = [[".tl-body > p", 1], [".grow p", 2], [".pol__what", 2], [".diary__item .tl-feature__body > p.font-ko", 2], [".tl-feature__body > p.font-ko", 2],
+  var CLAMP = [[".tl-body > p", 1], [".pol__what", 2], [".diary__item .tl-feature__body > p.font-ko", 2], [".tl-feature__body > p.font-ko", 2],
     [".lec-track__desc", 2], [".glance__d", 2], [".sh__lead", 2], [".g-sec__lead", 3], [".cv-sec__lead", 3]];
   function clampAll() {
     CLAMP.forEach(function (c) {
@@ -176,7 +176,7 @@
       e.stopImmediatePropagation();
       try { sessionStorage.setItem(KEY, "1"); } catch (err) {}
       cur.classList.add("is-in");
-      setTimeout(function () { location.href = url.href; }, 520);
+      setTimeout(function () { location.href = url.href; }, 640);
     }, true);
   }
   if (calm) return;
