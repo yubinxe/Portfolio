@@ -6,7 +6,7 @@
  * 폭 목록은 scripts/build-images.mjs 산출물과 일치해야 한다(test/images.test.mjs 가 검증). */
 const OPT = {
   "hero-gangnam": [480, 800, 1200, 1600], "footer-seoul": [480, 800, 1200, 1600],
-  "profile-yubin": [480, 800, 896], "ssafy-presentation": [480, 800, 1016],
+  "profile-yubin": [480, 800, 896], "profile-main": [480, 800, 1086], "ssafy-presentation": [480, 800, 1016],
   "youth-day-yonhap": [480, 800, 860], "youth-day-selfie": [480, 800, 1200], "youth-day-mbc-02": [480, 800, 1200],
   "youth-day-venue": [480, 800, 1200], "youth-day-dialogue": [480, 800, 900],
   "moef-group": [480, 800, 1200, 1600], "moef-nameplate": [480, 675], "moef-tour": [480, 800, 1200, 1600], "moef-talk": [480, 800, 1200, 1600],
@@ -3248,8 +3248,8 @@ const ABOUT_SCAN = [
 ];
 const STORY_LINES = ["조직에서 반복되는 문제를 찾고,", "기술로 풀 수 있는 부분을", "시스템으로 옮깁니다."];
 const STORY_SHOTS = [
-  { name: "profile-yubin", src: "images/profile-yubin-450.jpg?v=1", srcSet: "images/profile-yubin-450.jpg?v=1 450w, images/profile-yubin.jpg?v=1 896w",
-    alt: "김유빈 — 법무법인 경국 공식 프로필", chip: "Profile", cap: "김유빈 · Yubin Kim — 법무법인 경국" },
+  { name: "profile-main", src: "images/profile-main-450.jpg", srcSet: "images/profile-main-450.jpg 450w, images/profile-main-700.jpg 700w, images/profile-main.jpg 1086w",
+    alt: "김유빈 공식 프로필 사진", chip: "Profile", cap: "김유빈 · Yubin Kim" },
   { name: "ssafy-presentation", src: "images/ssafy-presentation-700.jpg", srcSet: "images/ssafy-presentation-500.jpg 500w, images/ssafy-presentation-700.jpg 700w, images/ssafy-presentation.jpg 1016w",
     alt: "김유빈 활동 기록 — 삼성청년SW·AI아카데미(SSAFY) 13기 프로젝트 발표", chip: "SSAFY 13기", cap: "프로젝트 아키텍처 발표" },
   { name: "youth-day-selfie", src: "images/youth-day-selfie-600.jpg", pos: "30% 50%",
