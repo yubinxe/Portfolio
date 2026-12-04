@@ -19,6 +19,7 @@ export const IMAGES = [
   ["hero-gangnam.jpg", "hero-gangnam"],
   ["footer-seoul.jpg", "footer-seoul"],
   ["profile-yubin.jpg", "profile-yubin"],
+  ["profile-main.jpg", "profile-main"],
   ["ssafy-presentation.jpg", "ssafy-presentation"],
   ["youth-day-venue.jpg", "youth-day-venue"],
   ["youth-day-dialogue.jpg", "youth-day-dialogue"],
