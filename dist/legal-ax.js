@@ -66,7 +66,7 @@ function App() {
   return (/*#__PURE__*/
     React.createElement("div", { className: "lx" }, /*#__PURE__*/
     React.createElement("header", { className: "lx-top" }, /*#__PURE__*/
-    React.createElement("a", { className: "lx-back", href: "index.html#ax-desk" }, "\u2190 \uAE40\uC720\uBE48 \uD3EC\uD2B8\uD3F4\uB9AC\uC624 \xB7 \uACBD\uAD6D AX"), /*#__PURE__*/
+    React.createElement("a", { className: "lx-back", href: "index.html#ax-desk" }, "\u2190 \uAE40\uC720\uBE48 \uD3EC\uD2B8\uD3F4\uB9AC\uC624 \xB7 \uBC95\uB960 AX"), /*#__PURE__*/
     React.createElement("p", { className: "lx-top__state" }, /*#__PURE__*/React.createElement("b", null, "B"), " \uAC1C\uC778 \uAD6C\uD604 \xB7 \uACF5\uAC1C \uC2DC\uC5F0")
     ), /*#__PURE__*/
     React.createElement("p", { className: "lx-notice", role: "note" }, D.notice, " \uC2E4\uC81C \uC758\uB8B0\uC778 \uC815\uBCF4\uB97C \uC785\uB825\uD558\uC9C0 \uB9C8\uC138\uC694."), /*#__PURE__*/
@@ -120,7 +120,7 @@ function App() {
     React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uCC98\uB9AC \uBC29\uC2DD"), " \uC774 \uC2DC\uC5F0\uC5D0\uB294 AI \uBAA8\uB378 \uD638\uCD9C\uC774 \uC5C6\uC2B5\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("b", { className: "lx-method__rule" }, "\uADDC\uCE59 \uAE30\uBC18 \uBD84\uC11D"), "\uC740 \uC815\uB82C \xB7 \uD0C0\uC784\uB77C\uC778 \xB7 \uBB38\uC790 \uBE44\uAD50 \xB7 \uC815\uD574\uC9C4 \uADDC\uCE59\uC758 \uCDA9\uC871 \uC5EC\uBD80\uB9CC, ", /*#__PURE__*/React.createElement("b", { className: "lx-method__retrieval" }, "\uBB38\uC11C \uAC80\uC0C9 \xB7 \uADFC\uAC70 \uD0D0\uC0C9"), "\uC740 \uC774 \uD654\uBA74\uC5D0 \uC0C9\uC778\uB41C \uC608\uC2DC\uC790\uB8CC\uB9CC \uB2E4\uB8F9\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uC800\uC7A5"), " \uAC80\uD1A0 \uC0C1\uD0DC\uC640 \uBA54\uBAA8\uB294 \uC774 \uBE0C\uB77C\uC6B0\uC800 \uD0ED(sessionStorage)\uC5D0\uB9CC \uB0A8\uACE0 \uD0ED\uC744 \uB2EB\uC73C\uBA74 \uC0AD\uC81C\uB429\uB2C8\uB2E4. \uC11C\uBC84\uB85C \uBCF4\uB0B4\uC9C0 \uC54A\uC73C\uBA70, \uD30C\uC77C \uC5C5\uB85C\uB4DC \xB7 \uC678\uBD80 \uC81C\uCD9C \xB7 \uBA54\uC77C \uBC1C\uC1A1 \uAE30\uB2A5\uC740 \uC5C6\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uBC95\uB839"), " \uC608\uC2DC \uC6D0\uBB38\uC740 \uC791\uC131 \uC2DC\uC810 \uD14D\uC2A4\uD2B8\uC785\uB2C8\uB2E4. \uC778\uC6A9 \uC804\uC5D0\uB294 \uBC18\uB4DC\uC2DC \uAD6D\uAC00\uBC95\uB839\uC815\uBCF4\uC13C\uD130 \uC6D0\uBB38\uC744 \uD655\uC778\uD558\uC138\uC694. \uD310\uB840 \uBC88\uD638\uC640 \uD310\uC2DC\uC0AC\uD56D\uC740 \uB9CC\uB4E4\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
-    React.createElement("p", { className: "lx-foot__by" }, "\uC124\uACC4 \xB7 \uAD6C\uD604 \uAE40\uC720\uBE48 \u2014 \uBC95\uBB34\uBC95\uC778 \uACBD\uAD6D\uC758 \uC0AC\uB0B4 \uC2DC\uC2A4\uD15C\uC744 \uACF5\uAC1C\uD55C \uAC83\uC774 \uC544\uB2D9\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("a", { href: "index.html#ax-desk" }, "\uD3EC\uD2B8\uD3F4\uB9AC\uC624\uB85C \uB3CC\uC544\uAC00\uAE30"))
+    React.createElement("p", { className: "lx-foot__by" }, "\uC124\uACC4 \xB7 \uAD6C\uD604 \uAE40\uC720\uBE48 \u2014 \uBC95\uBB34\uBC95\uC778\uC758 \uC0AC\uB0B4 \uC2DC\uC2A4\uD15C\uC744 \uACF5\uAC1C\uD55C \uAC83\uC774 \uC544\uB2D9\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("a", { href: "index.html#ax-desk" }, "\uD3EC\uD2B8\uD3F4\uB9AC\uC624\uB85C \uB3CC\uC544\uAC00\uAE30"))
     )
     ));
 

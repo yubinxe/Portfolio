@@ -1,4 +1,4 @@
-/* V6.1 — 사진형 첫 화면 복구 · 건축 모형은 경국 AX 섹션에서만 · 법률 AX 6대 시스템(경국 실무 3 + 개인 공개 시연 3) */
+/* V6.1 — 사진형 첫 화면 복구 · 건축 모형은 법률 AX 섹션에서만 · 법률 AX 6대 시스템(법무법인 실무 3 + 개인 공개 시연 3) */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ test("첫 화면은 사진형 Hero — 건축 캔버스 없음, CTA 세 개가 �
   for (const id of ["signature", "trial-brief", "tools", "ax-desk", "policy", "contact"]) assert.ok(new RegExp(`id="${id}"`).test(jsx), "앵커 없음 " + id);
 });
 
-test("건축 모형은 경국 AX 장면(reg · build · comp)만 — 히어로 · 네 제품 · 법률 AX 상세에는 없다", () => {
+test("건축 모형은 법률 AX 장면(reg · build · comp)만 — 히어로 · 네 제품 · 법률 AX 상세에는 없다", () => {
   const scenes = [...city.matchAll(/SCENES(?:\.(\w+)|\["([\w-]+)"\])\s*=/g)].map((m) => m[1] || m[2]).sort();
   assert.deepEqual(scenes, ["build", "comp", "reg"]);
   assert.ok(!/City\.mount/.test(jsx.replace(/function useScene[\s\S]*?\n}\n/, "")), "useScene 밖에서 City.mount");
@@ -30,7 +30,7 @@ test("건축 모형은 경국 AX 장면(reg · build · comp)만 — 히어로 �
   assert.ok(!/city\.js|City\./.test(read("legal-ax.html") + read("legal-ax.jsx")), "법률 AX 상세에 건물 애니메이션");
 });
 
-test("AX 6대 시스템 — A(경국 실무 · 사내 구축) 3 + B(개인 공개 시연) 3, 소속과 상태를 섞지 않는다", () => {
+test("AX 6대 시스템 — A(법무법인 실무 · 사내 구축) 3 + B(개인 공개 시연) 3, 소속과 상태를 섞지 않는다", () => {
   const block = jsx.slice(jsx.indexOf("const AX_SYSTEMS = ["), jsx.indexOf("const AX_STATUS_KO"));
   const items = block.split(/\n  \{ id: /).slice(1);
   assert.equal(items.length, 6);
@@ -43,8 +43,8 @@ test("AX 6대 시스템 — A(경국 실무 · 사내 구축) 3 + B(개인 공�
     assert.ok(m && ["evidence", "research", "matter"].includes(m[1]) && m[2] === "civil", "깊은 링크 " + s.slice(0, 20));
   }
   for (const k of ["koreanTitle", "englishName", "problem", "solution", "interaction", "evidence", "number"]) assert.equal((block.match(new RegExp(k + ":", "g")) || []).length, 6, k);
-  assert.ok(!/경국 전사 도입|경국 도입 AX 6종/.test(jsx), "B 를 경국 도입으로 표현");
-  assert.ok(jsx.includes("경국에서 도입 · 운영한 시스템이 아닙니다"));
+  assert.ok(!/법무법인 전사 도입|법무법인 도입 AX 6종/.test(jsx), "B 를 법무법인 도입으로 표현");
+  assert.ok(jsx.includes("법무법인에서 도입 · 운영한 시스템이 아닙니다"));
   /* 상세 시연의 해시 규칙(task · field)과 맞는지 */
   const lax = read("legal-ax.jsx");
   for (const t of ["evidence", "research", "matter", "contract"]) assert.ok(lax.includes(`k: "${t}"`), t);

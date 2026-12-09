@@ -26,7 +26,7 @@ const block = () => {
 test("#root 안에 이력·프로젝트·강의 본문이 HTML 로 들어 있다", () => {
   const text = block().replace(/<[^>]+>/g, " ");
   assert.ok((text.match(/[가-힣]/g) || []).length > 3000, "한글 본문이 너무 적습니다");
-  for (const kw of ["김유빈", "법무법인 경국", "서초청년네트워크", "감정평가사 필드워크", "국민 대토론회"]) {
+  for (const kw of ["김유빈", "법무법인", "서초청년네트워크", "감정평가사 필드워크", "국민 대토론회"]) {
     assert.ok(text.includes(kw), "프리렌더 본문에 " + kw + " 누락");
   }
   assert.ok(/<h1[\s>]/.test(block()), "프리렌더에 h1 이 없습니다");

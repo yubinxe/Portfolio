@@ -19,7 +19,7 @@ test("강의 페이지: 12개 과정마다 해당 courseId 로 챗봇 신청서�
 test("개인 강의 문의가 회사 메일로 자동 연결되지 않는다", () => {
   for (const f of ["lecture.html", "career.html", "sections.jsx"]) {
     const h = read(f);
-    assert.ok(!/mailto:ybkim@gyunggook\.com\?subject=%5B%EA%B0%95%EC%9D%98/.test(h), f + " 에 회사 메일 강의 문의 링크");
+    assert.ok(!/mailto:ybkim@lawfirm\.com\?subject=%5B%EA%B0%95%EC%9D%98/.test(h), f + " 에 회사 메일 강의 문의 링크");
   }
 });
 

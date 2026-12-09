@@ -175,7 +175,17 @@
   var DEMO_T = { bid: "작동 시연 — 가상 데이터 분석", comp: "보상 절차도 — 공개 법령 기반 설명 화면", timeline: "수행 단계 — 실제 수행과 제안 구분", batch: "처리 흐름 시연 — 가상 배치", law: "작동 시연 — 가상 조문 비교", quorum: "작동 시연 — 정족수 시뮬레이션", contract: "작동 시연 — 가상 계약 비교 · 승인" };
   function list(items) { return "<ul class=\"cs-list\">" + items.map(function (x) { return Array.isArray(x) ? "<li>" + badge(x[0]) + " " + esc(x[1]) + "</li>" : "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
   function block(n, t, body) { return '<div class="cs-b"><p class="cs-b__n"><span>' + String(n).padStart(2, "0") + "</span>" + t + "</p>" + body + "</div>"; }
+  /* V29 — 법무법인 실무(actual)는 세부 비공개: 제목 · 한 줄 · 메일 요청만. 공개 시연(demo)만 전체 서술 */
+  var ASK = "mailto:yubin120866@gmail.com?subject=" + encodeURIComponent("[실무 사례 상세 요청] 김유빈 포트폴리오") + "&body=" + encodeURIComponent("소속 · 성함:\n관심 있는 사례:\n요청 목적:\n");
+  function renderPrivate(c) {
+    return '<article class="cs-case cs-case--private reveal-x" id="' + c.id + '" aria-labelledby="' + c.id + '-t">' +
+      '<header class="cs-case__h"><p class="cs-case__k">' + badge(c.kind) + ' <span class="cs-tag">세부 비공개</span></p>' +
+      '<h2 id="' + c.id + '-t">' + esc(c.ko) + '</h2><p class="cs-case__en" lang="en">' + esc(c.en) + '</p><p class="cs-case__s">' + esc(c.summary) + "</p></header>" +
+      '<div class="cs-private"><p><b>법무법인 재직 중 수행한 실무입니다.</b> 수행 배경 · 역할 · 구조 · 결과는 공개하지 않습니다. 자세한 내역은 메일로 요청해 주시면 회신드리겠습니다.</p>' +
+      '<a class="cs-btn" href="' + ASK + '">상세 요청하기 →</a></div></article>';
+  }
   function renderCase(c) {
+    if (c.kind === "actual" || c.kind === "actual-partial") return renderPrivate(c);
     var demo = demoFor(c);
     return '<article class="cs-case reveal-x" id="' + c.id + '" aria-labelledby="' + c.id + '-t">' +
       '<header class="cs-case__h"><p class="cs-case__k">' + badge(c.kind) + (c.system ? ' <span class="cs-tag">법률 AX 01–03 · 사내 구축</span>' : "") + "</p>" +

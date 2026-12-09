@@ -65,7 +65,7 @@ function App() {
   return (
     <div className="lx">
       <header className="lx-top">
-        <a className="lx-back" href="index.html#ax-desk">← 김유빈 포트폴리오 · 경국 AX</a>
+        <a className="lx-back" href="index.html#ax-desk">← 김유빈 포트폴리오 · 법률 AX</a>
         <p className="lx-top__state"><b>B</b> 개인 구현 · 공개 시연</p>
       </header>
       <p className="lx-notice" role="note">{D.notice} 실제 의뢰인 정보를 입력하지 마세요.</p>
@@ -119,7 +119,7 @@ function App() {
         <p><b>처리 방식</b> 이 시연에는 AI 모델 호출이 없습니다. <b className="lx-method__rule">규칙 기반 분석</b>은 정렬 · 타임라인 · 문자 비교 · 정해진 규칙의 충족 여부만, <b className="lx-method__retrieval">문서 검색 · 근거 탐색</b>은 이 화면에 색인된 예시자료만 다룹니다.</p>
         <p><b>저장</b> 검토 상태와 메모는 이 브라우저 탭(sessionStorage)에만 남고 탭을 닫으면 삭제됩니다. 서버로 보내지 않으며, 파일 업로드 · 외부 제출 · 메일 발송 기능은 없습니다.</p>
         <p><b>법령</b> 예시 원문은 작성 시점 텍스트입니다. 인용 전에는 반드시 국가법령정보센터 원문을 확인하세요. 판례 번호와 판시사항은 만들지 않았습니다.</p>
-        <p className="lx-foot__by">설계 · 구현 김유빈 — 법무법인 경국의 사내 시스템을 공개한 것이 아닙니다. <a href="index.html#ax-desk">포트폴리오로 돌아가기</a></p>
+        <p className="lx-foot__by">설계 · 구현 김유빈 — 법무법인의 사내 시스템을 공개한 것이 아닙니다. <a href="index.html#ax-desk">포트폴리오로 돌아가기</a></p>
       </footer>
     </div>
   );

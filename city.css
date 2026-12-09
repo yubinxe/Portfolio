@@ -1,5 +1,5 @@
 /* city.css — index.html 전용 섹션 스타일
- * V6.1: 사진형 첫 화면 · 경국 AX 6대 시스템(건축 모형은 여기에서만) · 네 가지 도구(제품 화면) · 연구 기록.
+ * V6.1: 사진형 첫 화면 · 법률 AX 6대 시스템(건축 모형은 여기에서만) · 네 가지 도구(제품 화면) · 연구 기록.
  * 타이포 역할 — 영문 대제목 Cormorant Garamond · 한글 서사 한 줄 Nanum Myeongjo · 한글 본문/UI Pretendard · 영문 라벨 Inter
  * 모서리 0 · 선 1px · 간격 8의 배수. 그림(캔버스)은 city.js — 여기서는 스크롤 프레임마다 바뀌는 값을 쓰지 않는다 */
 :root{
@@ -346,7 +346,7 @@ html.axs-lock,html.axs-lock body{overflow:hidden}
 }
 @media (max-height:760px) and (min-width:600px) and (orientation:landscape){.hero-classic .hero-scene__sticky{padding-top:86px;padding-bottom:60px}.hero-classic .hero-name{font-size:clamp(2.8rem,16vh,7.5rem)}.hero-classic .hero-kicker{display:none}}
 
-/* ============================================================ V6.1 — 경국 AX 6대 시스템 */
+/* ============================================================ V6.1 — 법률 AX 6대 시스템 */
 .axc__count{margin:28px 0 0;font-size:.92rem;line-height:1.6;color:var(--v5-on-soft)}
 .axc__count b{margin-right:6px;font-size:1.02rem;color:#F8F3E8}
 .axc__count span{display:block;font-size:.78rem;color:var(--v5-slate)}
@@ -641,7 +641,7 @@ html.axs-lock,html.axs-lock body{overflow:hidden}
   .ax-fic{top:auto;bottom:8px;left:8px;right:8px;font-size:.68rem}
 }
 
-/* ============================================================ 대표 프로젝트 — Gyunggook Trial Brief */
+/* ============================================================ 대표 프로젝트 — Trial Brief */
 .axc__tb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:32px;padding:clamp(18px,2.4vw,28px);background:rgba(239,232,216,.05);border:1px solid rgba(220,192,138,.45);scroll-margin-top:80px}
 .axc__tb-shot{position:relative;display:block;max-height:560px;overflow:hidden;background:#fff;border:1px solid rgba(239,232,216,.3);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .axc__tb-shot img{display:block;width:100%;height:auto}

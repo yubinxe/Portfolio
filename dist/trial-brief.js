@@ -1,5 +1,5 @@
 /* 자동 생성 파일 — 수정하지 마세요. 원본: trial-brief.jsx · 갱신: npm run build */
-/* trial-brief.jsx — Gyunggook Trial Brief · 기일 전 1페이지 사건 브리핑 (개인 구현 시제품)
+/* trial-brief.jsx — Trial Brief · 기일 전 1페이지 사건 브리핑 (개인 구현 시제품)
  * 데이터: trial-brief-data.js(가상 사건 3건) · 규칙: trial-brief-domain.js(순수 함수) · 상태: 이 탭의 sessionStorage 에만.
  * AI 모델을 부르지 않는다 — 추출 · 검수는 규칙 기반, 쟁점 정리는 담당자 입력. 외부 전송 · 업로드 없음.
  * 화면 둘: A 사건 준비 작업화면(등록 → 추출 → 검수 → 쟁점 · 증거 → 기일 준비 → 검토 · 승인) · B 1페이지 브리핑(A4 인쇄 · PDF) */
@@ -49,8 +49,8 @@ function App() {
   return (/*#__PURE__*/
     React.createElement("div", { className: "tb" }, /*#__PURE__*/
     React.createElement("header", { className: "tb-top" }, /*#__PURE__*/
-    React.createElement("a", { className: "tb-back", href: "index.html#trial-brief" }, "\u2190 \uAE40\uC720\uBE48 \uD3EC\uD2B8\uD3F4\uB9AC\uC624 \xB7 \uACBD\uAD6D AX"), /*#__PURE__*/
-    React.createElement("p", { className: "tb-brand" }, /*#__PURE__*/React.createElement("b", { lang: "en" }, "Gyunggook Trial Brief"), /*#__PURE__*/React.createElement("span", null, "\uAE30\uC77C \uC804 1\uD398\uC774\uC9C0 \uC0AC\uAC74 \uBE0C\uB9AC\uD551")), /*#__PURE__*/
+    React.createElement("a", { className: "tb-back", href: "index.html#trial-brief" }, "\u2190 \uAE40\uC720\uBE48 \uD3EC\uD2B8\uD3F4\uB9AC\uC624 \xB7 \uBC95\uB960 AX"), /*#__PURE__*/
+    React.createElement("p", { className: "tb-brand" }, /*#__PURE__*/React.createElement("b", { lang: "en" }, "Trial Brief"), /*#__PURE__*/React.createElement("span", null, "\uAE30\uC77C \uC804 1\uD398\uC774\uC9C0 \uC0AC\uAC74 \uBE0C\uB9AC\uD551")), /*#__PURE__*/
     React.createElement("label", { className: "tb-role" }, "\uC5ED\uD560(\uC2DC\uC5F0)", /*#__PURE__*/
     React.createElement("select", { value: role, onChange: (e) => setRole(e.target.value) }, T.ROLES.map((r) => /*#__PURE__*/React.createElement("option", { key: r.key, value: r.key }, r.ko)))
     )
@@ -209,7 +209,7 @@ function QA({ c, st, act, can, openSrc, Q }) {
   const sorted = Q.slice().sort((a, b) => a.sev === b.sev ? 0 : a.sev === "high" ? -1 : 1);
   return (/*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
-    React.createElement("h2", null, "3 \xB7 \uC815\uD569\uC131 \uAC80\uC218 ", /*#__PURE__*/React.createElement("small", { lang: "en" }, "Gyunggook Legal Document QA")), /*#__PURE__*/
+    React.createElement("h2", null, "3 \xB7 \uC815\uD569\uC131 \uAC80\uC218 ", /*#__PURE__*/React.createElement("small", { lang: "en" }, "Legal Document QA")), /*#__PURE__*/
     React.createElement("p", { className: "tb-rules" }, "\uADDC\uCE59 R1 \uB0A0\uC9DC \uBD88\uC77C\uCE58 \xB7 R2 \uAE08\uC561 \uBD88\uC77C\uCE58 \xB7 R3 \uB2F9\uC0AC\uC790 \uD45C\uC2DC \xB7 R4 \uC99D\uAC70 \uB204\uB77D \xB7 R5 \uC99D\uAC70 \uBBF8\uC81C\uCD9C \xB7 R6 \uADFC\uAC70 \uBBF8\uC5F0\uACB0 \xB7 R7 \uAE30\uD55C \xB7 R8 \uC2B9\uC778 \uD6C4 \uBCC0\uACBD. \u2018\uBD88\uC77C\uCE58\u2019\uB294 \uC5B4\uB290 \uCABD\uC774 \uC633\uC740\uC9C0 \uC815\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 \u2014 \uC8FC\uC7A5 \uCC28\uC774\uC778\uC9C0 \uAE30\uC7AC \uC624\uB958\uC778\uC9C0\uB294 \uB2F4\uB2F9\uC790\uAC00 \uD655\uC778\uD569\uB2C8\uB2E4."),
     sorted.length === 0 && /*#__PURE__*/React.createElement("p", { className: "tb-empty" }, "\uAC80\uC218 \uD56D\uBAA9\uC774 \uC5C6\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("ul", { className: "tb-qa" }, sorted.map((f) => {
@@ -348,7 +348,7 @@ function Brief({ c, st, openSrc }) {
     ), /*#__PURE__*/
     React.createElement("article", { className: "tb-sheet", "aria-label": "1\uD398\uC774\uC9C0 \uC0AC\uAC74 \uBE0C\uB9AC\uD551" }, /*#__PURE__*/
     React.createElement("header", { className: "sh-h" }, /*#__PURE__*/
-    React.createElement("p", { className: "sh-brand" }, /*#__PURE__*/React.createElement("b", { lang: "en" }, "GYUNGGOOK TRIAL BRIEF"), " \uAE30\uC77C \uC804 \uC0AC\uAC74 \uBE0C\uB9AC\uD551 ", /*#__PURE__*/React.createElement("span", null, "\uAC00\uC0C1 \uC0AC\uAC74 \xB7 \uC2DC\uC5F0\uC6A9 \u2014 \uC2E4\uC81C \uC0AC\uAC74 \uC544\uB2D8")), /*#__PURE__*/
+    React.createElement("p", { className: "sh-brand" }, /*#__PURE__*/React.createElement("b", { lang: "en" }, "TRIAL BRIEF"), " \uAE30\uC77C \uC804 \uC0AC\uAC74 \uBE0C\uB9AC\uD551 ", /*#__PURE__*/React.createElement("span", null, "\uAC00\uC0C1 \uC0AC\uAC74 \xB7 \uC2DC\uC5F0\uC6A9 \u2014 \uC2E4\uC81C \uC0AC\uAC74 \uC544\uB2D8")), /*#__PURE__*/
     React.createElement("p", { className: "sh-stamp sh-stamp--" + B.status }, T.BRIEF[B.status])
     ), /*#__PURE__*/
 
@@ -413,7 +413,7 @@ function Brief({ c, st, openSrc }) {
 const CASE = [
 ["01", "문제 정의", "변론기일 전에는 소장 · 답변서 · 준비서면 · 변론조서 · 증거를 다시 펼쳐 쟁점 · 증거 · 재판부 석명 · 제출기한을 확인해야 합니다. 정보가 여러 서면에 흩어져 있고, 서면마다 날짜 · 금액 · 당사자 표기가 어긋나거나 인용한 증거가 목록에 없는 경우를 사람이 직접 찾아야 합니다."],
 ["02", "개선 목표", "기일 전에 볼 정보를 A4 한 장에 우선순위대로 모으고, 문서 간 불일치 · 누락을 규칙으로 먼저 표시하며, 출처가 없는 내용은 확정하지 않고, 승인 뒤 자료가 바뀌면 다시 검토하게 하는 것."],
-["03", "담당 역할", "개인 프로젝트로 단독 수행 — 업무 흐름 분석, 데이터 구조(사건 · 기일 · 당사자 · 쟁점 · 증거 · 문서 · 할 일 · 검토 상태 · 감사기록) 설계, 검수 규칙 8종 설계, 화면 구현, 가상 사건자료 작성, 자동화 테스트 작성. 법무법인 경국의 공식 프로젝트가 아니며 실제 사건자료를 쓰지 않았습니다."],
+["03", "담당 역할", "개인 프로젝트로 단독 수행 — 업무 흐름 분석, 데이터 구조(사건 · 기일 · 당사자 · 쟁점 · 증거 · 문서 · 할 일 · 검토 상태 · 감사기록) 설계, 검수 규칙 8종 설계, 화면 구현, 가상 사건자료 작성, 자동화 테스트 작성. 법무법인의 공식 프로젝트가 아니며 실제 사건자료를 쓰지 않았습니다."],
 ["04", "실행 내용", "문서 등록 → 날짜 · 금액 · 당사자 · 증거번호 추출(문서 · 쪽 · 문단 위치 기록) → 정합성 검수(R1–R8) → 쟁점별 증거 연결 · 확정 → 기일 준비 할 일 · 기한 관리 → 역할별 권한(작성 · 승인 · 열람)과 변호사 승인 → A4 1장 브리핑 · PDF 출력. 모든 변경은 감사기록에 남습니다."],
 ["05", "검증 및 성과", "시제품 검증 결과(실무 도입 효과 아님) — 가상 민사사건 3건에 넣어 둔 문서 불일치 · 누락 15건을 모두 검출하고 그 밖의 항목은 표시하지 않음(테스트 자료 기준), 세 사건 모두 A4 1장 PDF로 출력, 사건 선택부터 PDF 출력까지의 흐름을 Chromium · WebKit 자동 테스트로 확인. 작성 시간 단축 · 정확도 같은 실무 지표는 측정하지 않았습니다."],
 ["06", "확장 가능성", "사건 유형별 템플릿(행정 · 가사 · 형사)으로 칸과 용어를 바꿔 확장하고, 승인된 내부 환경에서는 사건관리 시스템 연동과 출처 연결을 전제로 한 선택적 요약(LLM)을 붙일 수 있습니다. 같은 구조는 여신 심사 서류 · 계약 검토 · 감사 대응처럼 여러 문서를 대조해 한 장으로 보고하는 업무에 쓸 수 있습니다."]];
@@ -421,7 +421,7 @@ const CASE = [
 function CaseStudy() {
   return (/*#__PURE__*/
     React.createElement("section", { id: "tb-case", className: "tb-case", "aria-labelledby": "tb-case-h" }, /*#__PURE__*/
-    React.createElement("h2", { id: "tb-case-h" }, "\uD504\uB85C\uC81D\uD2B8 \uAC1C\uC694 ", /*#__PURE__*/React.createElement("small", null, "Gyunggook Trial Brief \xB7 \uBC95\uB960 AX \xB7 \uC5C5\uBB34\uD601\uC2E0 \xB7 \uC81C\uD488\uAE30\uD68D")), /*#__PURE__*/
+    React.createElement("h2", { id: "tb-case-h" }, "\uD504\uB85C\uC81D\uD2B8 \uAC1C\uC694 ", /*#__PURE__*/React.createElement("small", null, "Trial Brief \xB7 \uBC95\uB960 AX \xB7 \uC5C5\uBB34\uD601\uC2E0 \xB7 \uC81C\uD488\uAE30\uD68D")), /*#__PURE__*/
     React.createElement("p", { className: "tb-case__lead" }, /*#__PURE__*/React.createElement("b", null, "\uC7AC\uD310 \uC900\uBE44 \uC5C5\uBB34\uB97C \uD55C \uC7A5\uC758 \uBE0C\uB9AC\uD551\uC73C\uB85C \uAD6C\uC870\uD654"), " \u2014 \uC0AC\uAC74\uAE30\uB85D\uACFC \uAE30\uC77C \uC900\uBE44\uC0AC\uD56D\uC744 \uC5F0\uACB0\uD574 \uBCC0\uD638\uC0AC\uAC00 \uD575\uC2EC \uC7C1\uC810 \xB7 \uC99D\uAC70 \xB7 \uBBF8\uACB0 \uACFC\uC81C\uB97C \uBE60\uB974\uAC8C \uD655\uC778\uD560 \uC218 \uC788\uB294 1\uD398\uC774\uC9C0 \uBE0C\uB9AC\uD551 \uC2DC\uC2A4\uD15C\uC744 \uC124\uACC4 \xB7 \uAD6C\uD604\uD55C \uAC1C\uC778 \uD504\uB85C\uC81D\uD2B8\uC785\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("ol", null, CASE.map(([n, t, d]) => /*#__PURE__*/React.createElement("li", { key: n }, /*#__PURE__*/React.createElement("b", null, n, " ", t), /*#__PURE__*/React.createElement("p", null, d))))
     ));

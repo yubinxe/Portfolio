@@ -33,7 +33,7 @@ export function Shell({ app, title, question, children, right }: { app: AppId; t
       {children}
       <footer className="ax-foot">
         <b>공개 시연 · 결정론적 검증 엔진 · 가상 벤치마크 데이터.</b> 화면의 수치는 이 페이지가 내장한 가상 데이터로 지금 계산한 값이며, 실무 도입 · 시간 단축 효과는 측정하지 않았습니다.
-        김유빈 개인 구현 — 법무법인 경국(Gyunggook) 도입 시스템이 아닙니다. 소스 · 테스트: 포트폴리오 저장소 <span className="kbd">ax-lab/</span>
+        김유빈 개인 구현 — 법무법인(the law firm) 도입 시스템이 아닙니다. 소스 · 테스트: 포트폴리오 저장소 <span className="kbd">ax-lab/</span>
       </footer>
     </div>
   );

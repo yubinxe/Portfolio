@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="i18n.js?v=18"></script>
+<script src="i18n.js?v=19"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Galerie Privée · Yubin Kim — Private Field Archive</title>
@@ -18,7 +18,7 @@
 <body>
 <div class="lv-curtain" id="lv-curtain" aria-hidden="true">
   <div class="lv-curtain__in">
-    <b>GALERIE PRIVÉE · GYUNGGOOK</b>
+    <b>GALERIE PRIVÉE</b>
     <span style="font-size:12px;letter-spacing:.2em;opacity:.8">AES-256-GCM VERIFIED · ARCHIVE UNLOCKED</span>
     <div class="lv-curtain__line"></div>
   </div>
@@ -73,10 +73,10 @@
         '<div class="lv-gate__card">' +
           '<div class="lv-gate__frame"></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#735C30">' +
-            '<span>MUSÉE PRIVÉ · GYUNGGOOK</span><a href="index.html" class="lv-back">← Public portfolio</a>' +
+            '<span>MUSÉE PRIVÉ</span><a href="index.html" class="lv-back">← Public portfolio</a>' +
           '</div>' +
           '<h1 class="lv-gate__h">Private Archive</h1>' +
-          '<p class="lv-gate__lead">Strategy &amp; Planning work at Law Firm Gyunggook, a 220,000-file data backbone and a field chronicle — kept private, encrypted end to end.</p>' +
+          '<p class="lv-gate__lead">Strategy &amp; Planning work at a law firm, a 220,000-file data backbone and a field chronicle — kept private, encrypted end to end.</p>' +
           '<div class="ykv-mode-tabs">' +
             '<button type="button" class="ykv-mode-tab is-on" data-m="pin">Quick PIN · 4 digits</button>' +
             '<button type="button" class="ykv-mode-tab" data-m="pw">ID &amp; password</button>' +
@@ -151,14 +151,14 @@
 
     root.innerHTML =
       '<header class="lv-nav">' +
-        '<div class="lv-nav__brand"><span class="lv-nav__crest">G</span><div class="lv-nav__title"><b>Galerie Privée · Gyunggook</b><small>Field archive · 2026. 06 – 11 · Authenticated</small></div></div>' +
+        '<div class="lv-nav__brand"><span class="lv-nav__crest">Y</span><div class="lv-nav__title"><b>Galerie Privée</b><small>Field archive · 2026. 06 – 11 · Authenticated</small></div></div>' +
         '<nav class="lv-nav__salons"><a href="#salon-0">Preface</a><a href="#salon-1">I. Systems</a><a href="#salon-2">II. Data</a><a href="#salon-3">III. Chronicle</a><a href="#salon-4">IV. Atelier</a></nav>' +
         '<div class="lv-nav__acts"><a class="lv-pill" href="index.html">← Public portfolio</a><button type="button" class="lv-pill lv-pill--gold" id="lv-lock">Lock now</button></div>' +
       '</header>' +
 
       '<section id="salon-0" class="lv-hero">' +
         '<div class="lv-wrap">' +
-          '<p class="lv-eyebrow">Musée Privé · Law Firm Gyunggook Archive</p>' +
+          '<p class="lv-eyebrow">Musée Privé · Law firm Archive</p>' +
           '<h1 class="lv-display">Built where no one was watching.<em>Galerie Privée de Yubin Kim — a record of work, and of verification.</em></h1>' +
           '<p class="lv-hero__lead">' + esc((data.en && data.en.securityNote) || data.meta.securityNote) + '</p>' +
           '<div class="lv-monoliths">' +
@@ -176,7 +176,7 @@
 
       '<section id="salon-1" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon I · La Grande Galerie des Systèmes</p><h2 class="lv-h2">Five systems, built inside Gyunggook.</h2><p class="lv-salon__sub">Not prompts — real systems that won over field resistance, passed senior review and became part of everyone’s day.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon I · La Grande Galerie des Systèmes</p><h2 class="lv-h2">Five systems, built inside a law firm.</h2><p class="lv-salon__sub">Not prompts — real systems that won over field resistance, passed senior review and became part of everyone’s day.</p></header>' +
           '<div class="lv-gal-nav" id="lv-gal-nav"></div>' +
           '<div class="lv-exhibit" id="lv-exhibit"></div>' +
         '</div>' +
@@ -186,7 +186,7 @@
         '<div class="lv-wrap">' +
           '<header class="lv-salon__head"><p class="lv-eyebrow">Salon II · Cabinet des Données</p><h2 class="lv-h2">222,486 unstructured legal files, dissected.</h2><p class="lv-salon__sub">A 1.18 TB NAS streamed and analysed with no cloud upload — the real data terrain of Korean legal and real-estate AX.</p></header>' +
           '<div class="lv-data-grid" id="lv-data-grid"></div>' +
-          '<div class="lv-panel" style="margin-top:24px"><h3>Indexing by shared-folder domain (Gyunggook \\\\SERVER)</h3>' +
+          '<div class="lv-panel" style="margin-top:24px"><h3>Indexing by shared-folder domain (\\\\SERVER)</h3>' +
             '<table class="lv-tbl"><thead><tr><th>Domain</th><th>Files</th><th>GB</th><th>Text extracted</th><th>Pending (OCR)</th><th>Trigram chunks</th></tr></thead><tbody>' +
               data.shares.map(function (sh, i) {
                 return '<tr><td><b>' + esc(E("shares", i, "domain", sh)) + '</b>' + ko(sh.domain) + '</td><td>' + sh.totalFiles.toLocaleString() + '</td><td>' + sh.totalGb + '</td><td>' + sh.extractedFiles.toLocaleString() + '</td><td>' + sh.pendingFiles.toLocaleString() + '</td><td>' + sh.chunks.toLocaleString() + '</td></tr>';
@@ -209,7 +209,7 @@
 
       '<section id="salon-4" class="lv-salon lv-salon--obsidian">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon IV · Atelier Commercial</p><h2 class="lv-h2">Three commercial tracks &amp; one RAG corpus <small>' + data.kpis.corpusDocs + ' docs · ' + data.kpis.corpusChars.toLocaleString() + ' chars</small></h2><p class="lv-salon__sub">Gyunggook’s verified architecture × ZipCatch × a corpus auto-published every four hours — one revenue and data flywheel.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow">Salon IV · Atelier Commercial</p><h2 class="lv-h2">Three commercial tracks &amp; one RAG corpus <small>' + data.kpis.corpusDocs + ' docs · ' + data.kpis.corpusChars.toLocaleString() + ' chars</small></h2><p class="lv-salon__sub">A verified in-house architecture × ZipCatch × a corpus auto-published every four hours — one revenue and data flywheel.</p></header>' +
           '<div class="lv-rag-grid" style="margin-bottom:24px">' +
             data.commercialTracks.map(function (tr, i) {
               return '<div class="lv-panel lv-track"><h3>' + esc(tr.track.replace(/_/g, " ")) + '</h3><p class="lv-panel__sub lv-track__who">' + esc(E("commercialTracks", i, "target_buyers", tr)) + '</p><p class="lv-track__body"><strong>Core asset</strong> ' + esc(E("commercialTracks", i, "core_asset", tr)) + '<br/><strong>Model</strong> ' + esc(E("commercialTracks", i, "hook", tr)) + '</p></div>';
