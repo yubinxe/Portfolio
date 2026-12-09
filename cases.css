@@ -176,3 +176,6 @@ button,select,input,textarea{font:inherit;color:inherit}
   .cs-nav{flex-wrap:nowrap;gap:6px;margin-left:auto}.cs-nav > a{display:none}
 }
 @media (max-width:760px){.cs input:not([type=checkbox]):not([type=radio]):not([type=range]),.cs select,.cs textarea{font-size:16px}}
+/* V29 실무 사례 비공개 카드 */
+.cs-case--private .cs-private{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:18px;padding:18px 20px;border:1px dashed rgba(19,40,75,.35);background:rgba(19,40,75,.035)}
+.cs-case--private .cs-private p{flex:1 1 360px;margin:0;font-size:.95rem;line-height:1.7}

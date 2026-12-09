@@ -565,7 +565,7 @@ const GLANCE = [
   { n: "01", ko: "문제를 정의합니다", en: "Problem Framing", href: "#ax-compensation",
     d: "업무 흐름 · 제약 · 제도 · 이해관계를 먼저 읽습니다.", ev: "광명시흥 3기 신도시 보상자료를 절차와 쟁점으로 구조화(발표자료 77장)" },
   { n: "02", ko: "실행 가능한 시스템을 만듭니다", en: "AX Implementation", href: "#ax-desk",
-    d: "정의한 문제를 자동화와 제품으로 옮깁니다.", ev: "경국 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 직접 만든 도구 4가지" },
+    d: "정의한 문제를 자동화와 제품으로 옮깁니다.", ev: "법률 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 직접 만든 도구 4가지" },
   { n: "03", ko: "판단과 제도로 연결합니다", en: "Human & Institutional Decisions", href: "#policy",
     d: "결과를 판단하는 사람이 이해하도록 만들고, 정책 논의의 자리에 나갑니다.", ev: "변호사 검토로 끝나는 AX 구조 · 국민 대토론회 정책 제안 발표 · 청년 정책 거버넌스" },
 ];
@@ -600,7 +600,7 @@ function CaseIndex() {
         <header className="cx__head reveal">
           <p className="cx__k font-ko">주요 실무 사례 <span className="font-sans" lang="en">Case Studies</span></p>
           <h2 id="cx-title" className="cx__t font-myeongjo">법률 실무를 이해하고,<br />업무체계를 다시 설계하다.</h2>
-          <p className="cx__s font-ko">법무법인 경국 전략기획실의 법률 AI 전환 · 프로세스 개선 · 시스템 구현</p>
+          <p className="cx__s font-ko">법무법인 전략기획실의 법률 AI 전환 · 프로세스 개선 · 시스템 구현</p>
         </header>
         <p className="cx__chips reveal font-ko">{CASE_CAPS.map(([ko]) => <span key={ko}>{ko}</span>)}</p>
         <ol className="cx__list reveal">
@@ -620,7 +620,7 @@ function CaseIndex() {
             ))}
           </ol>
         </div>
-        <p className="cx__foot font-ko"><span className="cx__kind cx__kind--actual">실제 수행</span> 경국에서 직접 수행(자료 비공개) <span className="cx__kind cx__kind--demo">공개 시연</span> 가상 데이터 시연 <span className="cx__kind cx__kind--future">향후 확장</span> 미구현 — 세부 맥락은 사례집에서.</p>
+        <p className="cx__foot font-ko"><span className="cx__kind cx__kind--actual">실제 수행</span> 법무법인에서 직접 수행(자료 비공개) <span className="cx__kind cx__kind--demo">공개 시연</span> 가상 데이터 시연 <span className="cx__kind cx__kind--future">향후 확장</span> 미구현 — 세부 맥락은 사례집에서.</p>
         <p className="cx__cta"><a className="btn" href="cases.html">실무 사례집 전체 보기 <ArrowUpRight size={14} /></a></p>
       </div>
     </section>
@@ -657,7 +657,7 @@ function MobileReel() {
 const HUB = [
   { n: "01", t: "부동산 AI", d: "집캐치 · 감정평가사 필드워크", p: "한국경제 · 중앙일보 실명 보도", href: "#signature" },
   { n: "02", t: "아뜰리에 AX", d: "개인사업 · 1인 AX 컨설팅 스튜디오", p: "대표 · 개인사업자", href: "#atelier" },
-  { n: "03", t: "법률 AI 전환", d: "법무법인 경국 · 정비사업 법률 AX 3종", p: "실제 수행 · 공식 도입", href: "#ax-desk" },
+  { n: "03", t: "법률 AI 전환", d: "법무법인 · 정비사업 법률 AX 3종", p: "실제 수행 · 공식 도입", href: "#ax-desk" },
   { n: "04", t: "정책 참여", d: "제안 · 발표 · 위원 활동", p: "국민 대토론회 자산분과 1위(팀)", href: "#policy" },
   { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
   { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" },
@@ -835,7 +835,7 @@ const HEX = [
   { id: "dom-01", ko: "AI 전략 · 문제정의", short: "AI 전략", en: "AI Strategy & Problem Framing", href: "cases.html#gwangmyeong",
     line: "무엇을 먼저 하고, 무엇을 AI에 맡길지 정합니다",
     wins: [["광명시흥 공익사업 보상자료 77장 구조화", "actual"], ["고객 메일 ‘급함’ 우선순위 기준 설계", "actual"]],
-    badges: ["법무법인 경국 전략기획실", "명지대 AI 데이터 매니지먼트 그랜드마스터"] },
+    badges: ["법무법인 전략기획실", "명지대 AI 데이터 매니지먼트 그랜드마스터"] },
   { id: "dom-02", ko: "AX 실행 · 업무자동화", short: "AX 실행", en: "AX Implementation", href: "#ax-desk",
     line: "반복되는 판단의 앞단을 시스템으로 옮깁니다",
     wins: [["정비사업 AX 3종 · 급여명세서 자동 발송 — 사내 운영", "actual"], ["범용 AX 3종(C-1 ~ C-3) 구현 · 가상 벤치마크 검증", "demo"]],
@@ -846,7 +846,7 @@ const HEX = [
     badges: ["공공데이터 API", "서울 핀테크 아카데미 14기"] },
   { id: "dom-06", ko: "법률 · 부동산 도메인", short: "법률·부동산", en: "Legal & Real Estate", href: "career.html",
     line: "정비사업 · 보상 · 청약 실무를 제품의 언어로 옮깁니다",
-    wins: [["법무법인 경국 송무 · 정비사업 실무", "actual"], ["제11회 부동산산업의 날 — 집캐치 발표 · 시연", "actual"]],
+    wins: [["법무법인 송무 · 정비사업 실무", "actual"], ["제11회 부동산산업의 날 — 집캐치 발표 · 시연", "actual"]],
     badges: ["KREMA 3기", "분양대행자 자격", "건국대 스마트건설"] },
   { id: "dom-07", ko: "제품 기획 · 단독 배포", short: "제품·배포", en: "Product & Shipping", href: "#tools",
     line: "필요한 도구는 혼자 끝까지 만들어 배포합니다",
@@ -947,7 +947,7 @@ const LECTURE_TRACKS = [
   { key: "domain", label: "Track B — 도메인 적용", ko: "만들어 본 사람만 가르칠 수 있는 것",
     desc: "직접 설계·배포해 운영 중인 시스템에서 나온 네 과정. KREMA 3기의 시장 데이터 전략과 현장 산출물을 사례로 다룹니다." },
   { key: "realestate", label: "Track C — 부동산 · 자산관리", ko: "자산은 숫자로, 계약은 근거로",
-    desc: "AI와 나란히 서는 두 번째 전문 영역. 분양대행자 자격과 KREMA 3기, 법무법인 경국의 송무 실무, 정비사업 데이터 자동화와 부동산 직무 체험관 설계에서 나온 네 과정입니다." },
+    desc: "AI와 나란히 서는 두 번째 전문 영역. 분양대행자 자격과 KREMA 3기, 법무법인의 송무 실무, 정비사업 데이터 자동화와 부동산 직무 체험관 설계에서 나온 네 과정입니다." },
 ];
 
 const LECTURES = [
@@ -992,7 +992,7 @@ const LECTURES = [
     who: "백오피스 · 전략 · 전문직 사무소 실무자",
     hours: "3시간 / 6시간(실습 포함)",
     modules: ["업무 흐름 진단과 병목 찾기", "자동화 우선순위 매트릭스", "사람이 남아야 할 판단의 자리"],
-    basis: "법무법인 경국 — 송무·사무 프로세스 혁신 실무",
+    basis: "법무법인 — 송무·사무 프로세스 혁신 실무",
     proof: { label: "고객 메일 자동 분류 사례", href: "#ed-06" } },
   { id: "lec-06", n: "06", track: "domain", color: "var(--apple)", Icon: BarChart,
     title: "공공데이터로 시장을 읽는 법",
@@ -1042,7 +1042,7 @@ const LECTURES = [
     who: "사회초년생 · 청년 임차인 · 중개 보조 실무자",
     hours: "2시간",
     modules: ["대항력과 우선변제권이 생기는 시점", "등기사항증명서 갑구·을구 읽기", "잔금일 위험과 특약 문구"],
-    basis: "법무법인 경국 송무 실무 · 필드워크 공인중개사 트랙 설계",
+    basis: "법무법인 송무 실무 · 필드워크 공인중개사 트랙 설계",
     proof: { label: "전세 안전 점검 체험", href: "https://appraiser-fieldwork.vercel.app/" } },
   { id: "lec-12", n: "12", track: "realestate", color: "var(--pink)", Icon: MapPin,
     title: "개발·정비사업을 데이터로 읽기",
@@ -1244,16 +1244,16 @@ function FieldworkStrip() {
 
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
-  { id: "tl-gyunggook", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 경국 전략기획실 — 사원 (2026. 6 – 11)",
+  { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 11)",
     desc: "법률 AI 전환을 기획·구축 — 법령·규제 변화 관제 · 정비사업 총회결의 위험 검토 · 공사도급계약 변경 위험 분석 시스템을 만들고, 송무 담당자들과 역할 분담(반복 대조는 프로그램, 판단은 담당자)을 함께 정해 상급자 검수를 거쳐 공식 도입(전 구성원 사용). 정비사업 공공입찰·용역비 데이터 정기 수집·정형화(단가 비교 기준선), 광명시흥 3기 신도시 보상자료 분석(발표자료 77장), 급여명세서 자동 발송 · 고객 메일 분류, 송무 지원(소장 편집 · 전자공탁 · 법원 외근)과 법률 콘텐츠 제작.", proof: "cases.html", proofLabel: "실무 사례집 보기" },
   { id: "tl-krema-intern", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) — 서울시 매력일자리 3기 교육생 (2026. 4 ~ 6)",
-    desc: "서울시 매력일자리 3기 교육생으로 AI 활용 마케팅기획자 양성과정에 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인 경국에 입사했습니다." },
+    desc: "서울시 매력일자리 3기 교육생으로 AI 활용 마케팅기획자 양성과정에 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인에 입사했습니다." },
   { id: "tl-rei-day", group: "public", year: "2026", color: "var(--pink)", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
     desc: "한국부동산경제단체연합회가 주최하고 한국공인중개사협회가 주관한 제11회 부동산산업의 날(2026. 11. 11 · 서울 강남구 건설회관)에서 한국부동산마케팅협회(KREMA) 홍보부스에 참여해 직접 개발한 집캐치를 발표 · 시연하고 내빈을 응대했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다", proof: "gallery.html#rei-day", proofLabel: "행사 현장 보기" },
   { id: "tl-seoripul-reporter", group: "public", year: "2026", color: "var(--sky)", title: "서초구 제5기 서리풀기자단 — 취재 · 기사 작성",
     desc: "2026년 제5기 서리풀기자단으로 지역의 공간 · 문화 현장을 취재하고, 서초구 소식지 2026년 11월호에 공동 기명으로 기사가 실렸습니다(서리풀 아트테리어 · 루이스폴센 · 두성종이). 구민 기자단 활동이며 서울시민기자단과 별개입니다.", proof: "gallery.html#seoripul-reporter", proofLabel: "소식지 지면 보기" },
   { id: "tl-moef-youth", group: "public", year: "2026", color: "var(--sky)", title: "재정경제부 제1차관 청년 현장방문 및 간담회 참석",
-    desc: "권대영 재정경제부 제1차관이 서울 마포구 창업기업 지원시설 SVC Seoul에서 연 청년 현장방문 및 간담회(2026. 10. 27)에 법무법인 경국 소속으로 참석했습니다. 차관 취임 후 첫 현장 행보로 마련된 자리로, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융 등 3대 사회정책에 대한 현장 의견을 전했습니다.", proof: "gallery.html#moef-youth", proofLabel: "간담회 현장 보기" },
+    desc: "권대영 재정경제부 제1차관이 서울 마포구 창업기업 지원시설 SVC Seoul에서 연 청년 현장방문 및 간담회(2026. 10. 27)에 법무법인 소속으로 참석했습니다. 차관 취임 후 첫 현장 행보로 마련된 자리로, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융 등 3대 사회정책에 대한 현장 의견을 전했습니다.", proof: "gallery.html#moef-youth", proofLabel: "간담회 현장 보기" },
   { id: "tl-gender-forum", group: "public", year: "2026", color: "var(--apple)", title: "성평등가족부 제2차 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉 참석",
     desc: "‘청년이 생각하는 성평등정책, 어디까지?’를 주제로 연세대 백양누리 그랜드볼룸에서 열린 공개형 공론장(2026. 10. 25)에 참석해 청년 세대의 시각으로 정책 토론에 함께했고, 현장에서 성평등가족부 장관과 함께했습니다.", proof: "gallery.html#gender-forum", proofLabel: "공론장 현장 보기" },
   { id: "tl-dyl", group: "public", year: "2026", color: "var(--sky)", title: "2026 민주청년지도자 양성과정 입학 · 수강 중",
@@ -1322,11 +1322,10 @@ const DIARY = [
     href: "gallery.html#rei-day", cta: "현장 사진 · 보도 보기" },
   { id: "moef-youth", date: "10.27", day: "TUE", tone: "sage", chip: "간담회 참석",
     eyebrow: "Field Diary — 2026. 10. 27", title: "재정경제부 제1차관 청년 현장방문 및 간담회",
-    body: "권대영 재정경제부 제1차관의 취임 후 첫 현장 행보로 마련된 청년 간담회에 법무법인 경국 소속으로 참석했습니다. 간담회에 앞서 SVC Seoul 입주 청년 창업기업의 AI 기반 주거지 탐색 · 공공사업 검색·매칭 서비스 시연 참관이 있었고, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융에 대한 현장 의견을 전했습니다.",
+    body: "권대영 재정경제부 제1차관의 취임 후 첫 현장 행보로 마련된 청년 간담회에 법무법인 소속으로 참석했습니다. 간담회에 앞서 SVC Seoul 입주 청년 창업기업의 AI 기반 주거지 탐색 · 공공사업 검색·매칭 서비스 시연 참관이 있었고, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융에 대한 현장 의견을 전했습니다.",
     facts: [["주최", "재정경제부"], ["장소", "SVC Seoul · 서울 마포구"], ["함께", "권대영 재정경제부 제1차관 · 조영학 재정경제부 청년보좌역"], ["주제", "주거 · 일자리 · 서민금융"]],
     main: { name: "moef-group", alt: "김유빈 활동 기록 — 권대영 재정경제부 제1차관 청년 현장방문 및 간담회 단체 사진(2026. 10. 27 · SVC Seoul)", pos: "50% 45%", w: 1600, h: 777 },
     thumbs: [
-      { name: "moef-nameplate", href: "gallery.html#g-moef-nameplate", alt: "김유빈 활동 기록 — 간담회 좌석의 '법무법인 경국 김유빈' 명패", pos: "50% 80%" },
       { name: "moef-tour", href: "gallery.html#g-moef-tour", alt: "김유빈 활동 기록 — SVC Seoul 입주 기업의 서비스 시연을 살펴보는 권대영 재정경제부 제1차관", pos: "40% 35%" },
       { name: "moef-talk", href: "gallery.html#g-moef-talk", alt: "김유빈 활동 기록 — 시연 현장에서 권대영 재정경제부 제1차관과 청년들", pos: "55% 35%" },
     ],
@@ -1592,7 +1591,7 @@ const EDITIONS = [
 
 /* 어디에 보이는가 — 번호(n)가 곧 영구 id(#ed-NN)다. 화면 순서가 바뀌어도 링크는 그대로 이어진다.
  *   everyday-tools     The Artifacts — 직접 기획 · 개발 · 배포하고 일상에서 쓰는 개인 제품 4가지(origin independent · usage personal)
- *   enterprise-systems 경국 AX 지휘실 — 실무(07 네이버웍스 급여명세서) · 운영 흐름(06 고객 메일 자동 분류)
+ *   enterprise-systems 법률 AX 지휘실 — 실무(07 네이버웍스 급여명세서) · 운영 흐름(06 고객 메일 자동 분류)
  *   supplementary      Research Archive — 학습용 시뮬레이터 · 개인 실험 · 제안서 · 생성형 AI 콘텐츠
  * 작업의 성격(누가 만들어 어디서 쓰는가)과 배포 상태는 따로 본다 — Vercel 배포는 회사 도입의 증거가 아니다. */
 const TOOL_ORDER = ["09", "16", "17", "12"];
@@ -1626,10 +1625,10 @@ const TOOL_META = {
     line: "여러 포털의 국정 · 경제 소식 → 중복 거른 한 장 상황판", extra: "RSS · 시세 서버리스 수집" },
 };
 
-/* ============================================================ 경국 AX — 법률 AX 6대 시스템 (V6.1)
- * GROUP A(01–03) 법무법인 경국 실무 기반 · 사내 구축(화면 비공개) — 정비사업 실무라서 건축 · 공간정보 · 문서로 보여 준다.
+/* ============================================================ 법률 AX — 법률 AX 6대 시스템 (V6.1)
+ * GROUP A(01–03) 법무법인 실무 기반 · 사내 구축(화면 비공개) — 정비사업 실무라서 건축 · 공간정보 · 문서로 보여 준다.
  * GROUP B(04–06) 개인 구현 공개 시연 — legal-ax.html 과 같은 가상 데이터(legal-ax-data.js)와 같은 규칙(legal-ax-domain.js)을 그대로 쓴다.
- * 두 그룹을 합쳐 '경국 도입 6종'이라 부르지 않는다. 소속 · 구축 주체 · 운영 상태를 항목마다 따로 적는다.
+ * 두 그룹을 합쳐 '법무법인 도입 6종'이라 부르지 않는다. 소속 · 구축 주체 · 운영 상태를 항목마다 따로 적는다.
  * 건축 모형(city.js)은 01 · 03 과 실무(보상자료)에서만 그리고, 04–06 을 고르면 캔버스 장면을 내린다. */
 const AX_SYSTEMS = [
   { id: "ax-reintel", number: "01", group: "A", koreanTitle: "법령·규제 변화 관제 시스템", englishName: "RE:INTELLIGENCE · Regulatory Monitoring",
@@ -1637,7 +1636,7 @@ const AX_SYSTEMS = [
     category: "firm-practice", ownership: "law-firm-work", implementationStatus: "internal-built",
     problem: "정비사업은 사업 단계 · 토지이용규제 · 조례 · 고시 · 행정절차의 변화에 영향을 받습니다. 서로 다른 출처를 손으로 확인하면 검토 누락이 생길 수 있습니다.",
     solution: "사업지를 기준으로 법령 · 고시 · 조례 · 행정 공고의 변화를 모으고, 그 사업의 어느 단계와 부지의 어느 요소에 관련되는지 정리해 변호사 검토로 올리는 구조를 설계했습니다.",
-    built: "법무법인 경국 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 화면과 자료는 공개하지 않으며, 이 화면의 사업지 · 변경은 가상입니다.",
+    built: "법무법인 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 화면과 자료는 공개하지 않으며, 이 화면의 사업지 · 변경은 가상입니다.",
     human: "감지된 변경이 그 사업에 어떤 법적 효력을 갖는지는 변호사가 판단합니다. 시스템은 검토 대상을 드러낼 뿐입니다.",
     interaction: "사업지 A/B/C 를 고르면 필지 · 건물 배치 · 사업 단계가 함께 바뀌고, 규제 레이어를 고르면 그 레이어가 부지의 어느 부분에 걸리는지 보입니다.",
     demoPath: null, evidence: "career.html#practice-strategy" },
@@ -1646,7 +1645,7 @@ const AX_SYSTEMS = [
     category: "firm-practice", ownership: "law-firm-work", implementationStatus: "internal-built",
     problem: "조합원 명부 · 의결권 · 위임장 · 소집 통지 · 정족수 · 안건별 결과 사이의 불일치를 사람이 반복해서 대조해야 합니다.",
     solution: "서류를 서로 맞대는 대조 규칙을 정하고, 맞지 않는 곳을 '확인 필요' 예외 목록으로 모으는 구조를 설계했습니다.",
-    built: "법무법인 경국 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 명부 · 서류는 공개하지 않으며, 이 화면의 총회 · 조합원 · 수치는 가상입니다.",
+    built: "법무법인 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 명부 · 서류는 공개하지 않으며, 이 화면의 총회 · 조합원 · 수치는 가상입니다.",
     human: "총회결의의 효력이나 무효 여부는 시스템이 정하지 않습니다. 예외 목록을 보고 변호사가 판단합니다.",
     interaction: "안건을 고르면 의결권 · 정족수 대조가 바뀌고, 검토 규칙을 누르면 그 규칙이 보는 가상 서류와 해당 조합원 자리가 표시됩니다.",
     demoPath: null, evidence: "career.html#practice-strategy" },
@@ -1655,7 +1654,7 @@ const AX_SYSTEMS = [
     category: "firm-practice", ownership: "law-firm-work", implementationStatus: "internal-built",
     problem: "계약 변경에 따라 공사 범위 · 공사비 · 지급조건 · 책임 부담이 달라질 수 있고, 두 계약서를 눈으로 비교하면 바뀐 조항을 놓치기 쉽습니다.",
     solution: "변경 전 · 후 계약서를 조항 단위로 맞대고, 바뀐 조항을 대금 · 책임 · 손해배상 같은 검토 분류에 걸어 표시하는 구조를 설계했습니다.",
-    built: "법무법인 경국 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 계약서는 공개하지 않으며, 이 화면의 건축물 · 계약 조항은 가상입니다.",
+    built: "법무법인 사내에서 구축했고, 상급자 검수를 거쳐 사무소에 공식 도입했고, 전 구성원이 사용합니다. 실제 계약서는 공개하지 않으며, 이 화면의 건축물 · 계약 조항은 가상입니다.",
     human: "공사비 증액의 크기나 법적 책임의 유불리는 시스템이 계산하지 않습니다. 바뀐 곳만 보여 주고, 판단은 변호사가 내립니다.",
     interaction: "변경 전 · 후 손잡이를 움직이면 건축물의 층수가 바뀌고, 그 변경과 연결된 계약 조항과 검토 항목이 차례로 강조됩니다.",
     demoPath: "legal-ax.html#task=contract&field=realestate", evidence: "career.html#practice-strategy" },
@@ -1687,10 +1686,10 @@ const AX_SYSTEMS = [
     interaction: "담당자 · 서류 보유 · 업무 단계 · 검토 상태를 바꾸면 화면과 감사기록에 바로 반영되고, 상세 시연과 같은 기록을 씁니다.",
     demoPath: "legal-ax.html#task=matter&field=civil", evidence: "legal-ax.html#task=matter&field=civil" },
 ];
-const AX_STATUS_KO = { "internal-built": "경국 사내 구축 · 화면 비공개", "internal-applied": "경국 사내 적용", "public-demo": "개인 구현 · 공개 시연", planned: "향후 고도화" };
+const AX_STATUS_KO = { "internal-built": "사내 구축 · 화면 비공개", "internal-applied": "사내 적용", "public-demo": "개인 구현 · 공개 시연", planned: "향후 고도화" };
 const AX_GROUPS = [
-  { k: "A", ko: "법무법인 경국 실무 기반 전문 AX", sub: "정비사업 · 사내 구축 · 화면 비공개" },
-  { k: "B", ko: "개인 구현 법률 AX 공개 시연", sub: "가상 사건 · 직접 작동 · 경국 도입 시스템 아님" },
+  { k: "A", ko: "법무법인 실무 기반 전문 AX", sub: "정비사업 · 사내 구축 · 화면 비공개" },
+  { k: "B", ko: "개인 구현 법률 AX 공개 시연", sub: "가상 사건 · 직접 작동 · 법무법인 도입 시스템 아님" },
 ];
 /* 시스템 01 — 가상 사업지 세 곳. 단계 · 변경 감지는 가상이며 실제 고시 · 조례가 아니다 */
 const RE_STAGES = ["정비구역 지정", "조합 설립", "사업시행계획", "관리처분계획", "착공 · 분양", "준공 · 이전"];
@@ -1754,7 +1753,7 @@ function useOnce(ref, fn, thr) {
   }, []);
 }
 
-/* ---------------------------------------------------------------- 지연 로드 — 건축 엔진 · 법률 AX 데이터는 경국 AX 섹션 가까이에서만 */
+/* ---------------------------------------------------------------- 지연 로드 — 건축 엔진 · 법률 AX 데이터는 법률 AX 섹션 가까이에서만 */
 const AX_ASSETS = { city: "city.js?v=3", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
 const axLoading = {};
 function loadScript(src) {
@@ -1815,7 +1814,7 @@ function useLaxState() {
 const laxCase = (fid) => { const D = window.LAX_DATA; return D.cases.find((c) => c.id === D.fields.find((f) => f.id === fid).caseId); };
 
 /* V20 개인사업 — 아뜰리에 AX(Atelier AX). 공식 사이트(atelier-ax.vercel.app · 회사 소개 · 서비스 · 작업)에 적힌 사실만.
- * 고객 실적 · 성과 수치 · 후기는 싣지 않는다(공식 사이트 원칙과 같음). 법무법인 경국은 아뜰리에 AX 의 고객 · 협력 기관이 아니다 */
+ * 고객 실적 · 성과 수치 · 후기는 싣지 않는다(공식 사이트 원칙과 같음). 이전 근무처(법무법인)는 아뜰리에 AX 의 고객 · 협력 기관이 아니다 */
 const ATELIER = {
   url: "https://atelier-ax.vercel.app/",
   facts: [["상호", "아뜰리에 AX (Atelier AX)"], ["형태", "개인사업자 · 2026년 사업자등록"], ["주요 사업", "경영컨설팅 · AI 전환(AX) · 프로세스 혁신(PI) · 업무 자동화 · AI 소프트웨어 개발"], ["소재지", "서울"]],
@@ -1873,7 +1872,7 @@ function AtelierSection() {
           <a className="btn btn--ghost" href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer">Studio Demo <ArrowUpRight size={14} /></a>
           <a className="btn btn--ghost" href={ATELIER.url + "contact/"} target="_blank" rel="noreferrer">AX 상담 신청 <ArrowUpRight size={14} /></a>
         </p>
-        <p className="atl__note font-ko">확인된 정보만 적습니다 — 고객 실적 · 성과 수치 · 후기는 싣지 않습니다. 법무법인 경국은 아뜰리에 AX의 고객이나 협력 기관이 아니며, 집캐치 · 국정 한눈에 등은 대표 개인 프로젝트입니다.</p>
+        <p className="atl__note font-ko">확인된 정보만 적습니다 — 고객 실적 · 성과 수치 · 후기는 싣지 않습니다. 이전 근무처(법무법인)는 아뜰리에 AX의 고객이나 협력 기관이 아니며, 집캐치 · 국정 한눈에 등은 대표 개인 프로젝트입니다.</p>
       </div>
     </section>
   );
@@ -1884,8 +1883,12 @@ function AtelierSection() {
 const AX_ASK_MAIL = "mailto:yubin120866@gmail.com?subject=" + encodeURIComponent("[AX 상세 자료 요청] 김유빈 포트폴리오")
   + "&body=" + encodeURIComponent("소속 · 성함:\n관심 있는 시스템:\n요청 목적(채용 · 협업 · 자문 등):\n");
 const AX_BRIEF_GROUPS = [
-  { k: "A", ko: "실무 적용", sub: "법무법인 경국 · 2026. 6 – 11 · 사내 구축 · 공식 도입", items: () => AX_SYSTEMS.filter((x) => x.group === "A").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id]).concat([["", "급여명세서 자동 발송 · 고객 메일 분류", "Operations", "ax-ops"]]) },
-  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 — 경국에서 도입 · 운영한 시스템이 아닙니다", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
+  { k: "A", ko: "실무 AX · 비공개", sub: "법무법인 · 2026. 6 – 11 — 무엇을 어떤 방향으로 바꿨는지만 적습니다", lock: true, items: () => [
+    ["01", "법령 · 고시 변화 → 사업 단계별 검토 대기열로", "Regulatory change", "ax-reintel"],
+    ["02", "의결 · 위임 서류 대조 → 요건 점검을 먼저", "Resolution check", "ax-assembly"],
+    ["03", "계약 변경본 → 조항 단위 비교로", "Contract change", "ax-contract"],
+    ["04", "반복 사무(급여 · 메일) → 발송 · 분류 자동화로", "Operations", "ax-ops"]] },
+  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 — 법무법인에서 도입 · 운영한 시스템이 아닙니다", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
   { k: "C", ko: "범용 AX 확장", sub: AX_C_LABEL, items: () => AX_C.map((c) => [c.code, c.ko, c.en.split(" · ")[0], "ax-" + c.id]) },
 ];
 function AXCommand() {
@@ -1903,7 +1906,7 @@ function AXCommand() {
           <p className="axc__k font-ko">03 법률 AI 전환 · AX <span className="font-sans" lang="en">Legal AX · Overview</span></p>
           <h2 id="axc-title" className="axc__title"><span className="font-ko">법률 실무를 이해하고,<br />업무의 구조를 바꾸는 AX</span><span className="font-serif" lang="en">Legal Operations · AI Transformation</span></h2>
           <div className="axc__lead font-ko">
-            <p>정비사업 법률 실무의 AX 를 설계 · 구축해 공식 도입했고, 송무 · 정보 탐색 · 기업 운영으로 넓힌 시연을 개인적으로 구현했습니다. 이 페이지에는 개요만 싣습니다.</p>
+            <p>법률 실무에서 반복 대조는 프로그램에, 판단은 사람에게 남기는 방향으로 업무 구조를 바꿨습니다. 실무 AX 의 구조와 결과는 비공개이며, 개인적으로 구현한 공개 시연만 이름을 적습니다.</p>
           </div>
         </header>
         {adminData && (
@@ -1922,7 +1925,7 @@ function AXCommand() {
               <p className="axb__h font-ko"><b className={"axc__st axc__st--" + g.k.toLowerCase()}>{g.k}</b><span><strong>{g.ko}</strong><em>{g.sub}</em></span></p>
               <ol>
                 {g.items().map(([n, t, en, id]) => (
-                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong><em className="font-sans" lang="en">{en}</em></span></li>
+                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong><em className="font-sans" lang="en">{en}</em>{g.lock && <i className="axb__veil font-ko" aria-label="구조 · 결과는 비공개 — 메일로 요청"><u aria-hidden="true">구조 · 결과 ▮▮▮▮▮▮ ▮▮▮▮</u><small>메일로 요청</small></i>}</span></li>
                 ))}
               </ol>
             </div>
@@ -1960,12 +1963,12 @@ function AXCWindow({ c }) {
       ) : <p className="axc__wait font-ko">배포 준비 중</p>}
       <p className="axc__links font-ko">
         {c.url && <a className="axc__go" href={c.url} data-win>크게 보기 <ArrowUpRight size={15} /></a>}
-        <span>모든 데이터는 가상 · 외부 AI 호출 없음 · 경국 도입 아님 · <a href="ax/eval-report.json" data-win>테스트 리포트</a></span>
+        <span>모든 데이터는 가상 · 외부 AI 호출 없음 · 법무법인 도입 아님 · <a href="ax/eval-report.json" data-win>테스트 리포트</a></span>
       </p>
     </div>
   );
 }
-/* 대표 프로젝트 — Gyunggook Trial Brief (개인 구현 시제품 · 경국 도입 아님). 성과 칸에는 테스트로 확인한 것만 */
+/* 대표 프로젝트 — Trial Brief (개인 구현 시제품 · 법무법인 도입 아님). 성과 칸에는 테스트로 확인한 것만 */
 const TB_CARD = {
   cat: "법률 AX · 업무혁신 · 제품기획",
   title: "재판 준비 업무를 한 장의 브리핑으로 구조화",
@@ -1978,18 +1981,18 @@ const TB_CARD = {
 function TrialBriefFeature() {
   return (
     <article id="trial-brief" className="axc__tb" aria-labelledby="tb-card-h">
-      <a className="axc__tb-shot" href="trial-brief.html#case=TB-CV-01&view=brief" aria-label="Gyunggook Trial Brief 1페이지 브리핑 화면 열기">
+      <a className="axc__tb-shot" href="trial-brief.html#case=TB-CV-01&view=brief" aria-label="Trial Brief 1페이지 브리핑 화면 열기">
         <picture>
           <source media="(max-width: 760px)" type="image/avif" srcSet="images/product/tb-brief-m600.avif" />
           <source media="(max-width: 760px)" type="image/webp" srcSet="images/product/tb-brief-m600.webp" />
           <source type="image/avif" srcSet="images/product/tb-brief-720.avif 720w, images/product/tb-brief-1280.avif 1280w" sizes="(max-width: 860px) 92vw, 40vw" />
-          <img src="images/product/tb-brief-720.webp" srcSet="images/product/tb-brief-720.webp 720w, images/product/tb-brief-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 40vw" alt="Gyunggook Trial Brief — 가상 누수 손해배상 사건의 A4 1장 브리핑: 기일 · 사건 요약 · 핵심 쟁점 · 증거 · 위험 · 검토 상태" width="1280" height="1818" loading="lazy" decoding="async" />
+          <img src="images/product/tb-brief-720.webp" srcSet="images/product/tb-brief-720.webp 720w, images/product/tb-brief-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 40vw" alt="Trial Brief — 가상 누수 손해배상 사건의 A4 1장 브리핑: 기일 · 사건 요약 · 핵심 쟁점 · 증거 · 위험 · 검토 상태" width="1280" height="1818" loading="lazy" decoding="async" />
         </picture>
         <span className="font-ko">실제 시제품 화면 · 가상 사건</span>
       </a>
       <div className="axc__tb-txt font-ko">
-        <p className="axc__tb-k"><b>대표 프로젝트</b>{TB_CARD.cat}<span className="axc__tag axc__tag--b">개인 구현 시제품 · 경국 도입 아님</span></p>
-        <h3 id="tb-card-h"><span className="font-sans" lang="en">Gyunggook Trial Brief</span>{TB_CARD.title}</h3>
+        <p className="axc__tb-k"><b>대표 프로젝트</b>{TB_CARD.cat}<span className="axc__tag axc__tag--b">개인 구현 시제품 · 법무법인 도입 아님</span></p>
+        <h3 id="tb-card-h"><span className="font-sans" lang="en">Trial Brief</span>{TB_CARD.title}</h3>
         <p className="axc__line">{TB_CARD.line}</p>
         <p className="axc__badges">{TB_CARD.badges.map((b) => <span key={b}>{b}</span>)}<i className="cx__kind cx__kind--demo">개인 공개 시연</i></p>
         <details className="axc__more">
@@ -2864,7 +2867,7 @@ const POLICY = [
       what: "청년 미래배당펀드팀으로 제안서 · 발표자료를 만들고 본무대에서 발표 — 자산분과 참여 팀 중 1위. 일회성으로 소진되는 초과세수를 청년 세대가 함께 불리는 자산으로 전환하는 구조를 설계했습니다.", kind: "팀 제안 · 발표 · 1위", href: "gallery.html#national-debate" },
   ] },
   { k: "deliberate", ko: "듣고, 의견을 전하다", en: "Deliberate", items: [
-    { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "법무법인 경국 소속으로 참석. 주거 · 일자리 · 서민금융에 대한 청년들의 현장 의견이 오간 자리입니다.", kind: "참석", href: "gallery.html#moef-youth" },
+    { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "법무법인 소속으로 참석. 주거 · 일자리 · 서민금융에 대한 청년들의 현장 의견이 오간 자리입니다.", kind: "참석", href: "gallery.html#moef-youth" },
     { t: "성평등가족부 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉", d: "2026. 10. 25 · 연세대", what: "청년 세대의 시각으로 정책 토론에 함께했습니다.", kind: "공론장 참여", href: "gallery.html#gender-forum" },
     { t: "청와대 대통령 주관 2026 청년의날 기념행사", d: "2026", what: "청년 대표로 초청되어 참석했습니다.", kind: "초청 참석", href: "gallery.html#youth-day" },
   ] },
@@ -2917,7 +2920,7 @@ function PolicySection() {
 /* 성장 경로 — 연대순 목록 위에, 다루는 문제의 복잡도로 본 다섯 단계. 마지막 단계는 '지향'으로 따로 표시 */
 const GROWTH = [
   { ko: "기술을 학습하다", en: "Learn", ev: "삼성청년SW·AI아카데미(SSAFY) 13기 이수(2025) · 서울대 AIED 4기 수료 · KREMA 상담 RAG 실습 · 건국대 스마트건설기술교육 · 서울 핀테크 아카데미 14기 수료 · 명지대 AI 데이터 매니지먼트 전 과정 수료(그랜드마스터)", href: "#tl-ssafy" },
-  { ko: "조직의 문제를 해결하다", en: "Solve", ev: "법무법인 경국 — 정비사업 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 보상자료 77장", href: "#ax-desk" },
+  { ko: "조직의 문제를 해결하다", en: "Solve", ev: "법무법인 — 정비사업 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 보상자료 77장", href: "#ax-desk" },
   { ko: "독립 제품으로 넓히다", en: "Build", ev: "집캐치 · 법조시장 한눈에 · Atelier AX · 국정 한눈에 — 직접 기획 · 개발 · 배포", href: "#tools" },
   { ko: "제도와 정책의 현장에 서다", en: "Engage", ev: "국민 대토론회 정책 제안 발표 · 서초청년네트워크 부위원장 · 정책 간담회 · 공론장", href: "#policy" },
   { ko: "더 무거운 결정의 영역으로", en: "Direction", ev: "기술 구현 · 법률 · 부동산의 산업 이해 · 제도에 대한 이해를 함께 갖추고, 결과에 책임지는 결정을 다루는 자리 — 앞으로의 방향입니다.", href: "#composite", aim: true },
@@ -3255,7 +3258,7 @@ function About() {
                 ))}
               </ul>
               <p className="signature font-script" aria-hidden="true">Yubin Kim</p>
-              <p className="story__addr font-ko"><MapPin size={15} /> 서울 서초구 서초대로 264 법조타워 15F — 법무법인 경국</p>
+              <p className="story__addr font-ko"><MapPin size={15} /> 서울</p>
               <div className="story__links">
                 <a href="career.html" className="btn">경력 상세 <ArrowUpRight size={15} /></a>
                 <a href="gallery.html" className="btn btn--ghost">활동 갤러리 <ArrowUpRight size={15} /></a>
@@ -3321,7 +3324,7 @@ function Contact() {
           AI 전략 · 업무 자동화, 법률 · 부동산의 디지털 전환, 정책과 기술이 만나는 과제에 관해 함께 이야기하고 싶습니다.<br />개인 메일로 연락 주시면 성실히 회신드리겠습니다.
         </p>
         <p className="ct-roles font-ko">
-          <a href="#ax-desk"><b>AX · 업무자동화</b> 포지션이라면 — 경국 AX 3종 · 범용 AX 3종 →</a>
+          <a href="#ax-desk"><b>AX · 업무자동화</b> 포지션이라면 — 법률 AX 3종 · 범용 AX 3종 →</a>
           <a href="#trial-brief"><b>서비스 기획 · PM</b> 포지션이라면 — Trial Brief · 집캐치 →</a>
         </p>
         <p className="ct-quick font-ko">
@@ -3386,7 +3389,7 @@ const JOURNAL = [
     d: "KREMA 홍보부스에서 직접 만든 집캐치를 발표 · 시연했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#rei-day" }, { l: "한국경제 보도", h: "https://www.hankyung.com/article/202611110211i" }] },
   { name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul", dz: 1,
-    d: "권대영 재정경제부 제1차관의 청년 현장방문 및 간담회에 법무법인 경국 소속으로 참석했습니다.",
+    d: "권대영 재정경제부 제1차관의 청년 현장방문 및 간담회에 법무법인 소속으로 참석했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#moef-youth" }, { l: "보도 · 노컷뉴스", h: "https://nocutnews.co.kr/news/6597825" }] },
   { img: "images/debate-pitch-600.jpg", src: "images/debate-pitch.jpg", t: "국민 대토론회 — 자산분과 정책 제안 발표", when: "2026. 9. 29 · aT센터", dz: 0.6,
     d: "청년 미래배당펀드팀으로 자산분과 본무대에서 발표했습니다 — 참여 팀 중 1위. 제안이며 정책 채택이 아닙니다.",

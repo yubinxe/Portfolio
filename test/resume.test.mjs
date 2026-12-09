@@ -35,14 +35,14 @@ test("정보 순서 — 인물 → 숫자 4 → 보도 → 경력 → 프로젝�
 
 test("레쥬메 PDF 의 사실 — 숫자 · 경력 · 프로젝트 · 교육 · 자격 · 수상", () => {
   for (const s of ["data-count=\"3\"", "data-count=\"15\"", "data-count=\"2\"", "data-count=\"1\""]) assert.ok(html.includes(s), s);
-  for (const s of ["법무법인 경국", "전략기획실 · 사원", "2026. 06 – 11", "광명시흥 3기 신도시 보상자료 분석", "NAVER WORKS", "전자공탁", "LCP 5.2→2.0초", "15개 모두 검출, 오탐 0건",
+  for (const s of ["법무법인", "전략기획실 · 사원", "2026. 06 – 11", "광명시흥 3기 신도시 보상자료 분석", "NAVER WORKS", "전자공탁", "LCP 5.2→2.0초", "15개 모두 검출, 오탐 0건",
     "집코노미 박람회 AI 전시관(코엑스)", "서울 핀테크 아카데미 14기 트랙 2 · 3 수료", "서울대 AI 교육 전문가 과정(AIED) 4기 수료", "매력일자리 3기 교육생",
     "SSAFY", "대구일마이스터고등학교 졸업", "한국사 3급", "OPIc IH", "강원열린군대 스타트업 2위", "제2군단장상", "육군훈련소 최우수 분대", "육군 군필", "Claude API"]) assert.ok(text.includes(s), s);
   assert.ok(text.includes("학위가 아닌 비학위 전문교육"));
 });
 
 test("사실 표기 — 실제 수행 · 개인 프로젝트를 나누고, 측정 안 된 수치 · 개인정보를 쓰지 않는다", () => {
-  assert.ok(text.includes("실제 수행") && text.includes("개인 프로젝트") && text.includes("경국 도입 아님"));
+  assert.ok(text.includes("실제 수행") && text.includes("개인 프로젝트") && text.includes("법무법인 도입 아님"));
   assert.ok(!/혁신적인 인재|압도적|세계 최고|최고의 전문가|독보적|정부 인증/.test(text), "자기평가 표현");
   assert.ok(!/\d+\s*%/.test(text), "측정 안 된 퍼센트");
   assert.ok(!/010[- ]?\d{3,4}[- ]?\d{4}|생년|주민|2004/.test(html), "전화 · 생년 등 불필요한 개인정보");

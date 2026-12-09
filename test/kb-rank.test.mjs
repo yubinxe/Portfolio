@@ -56,7 +56,7 @@ const CASES = [
   ["광명시흥 보상자료 분석한 거", ["ax-compensation"]],
   ["총회결의 하자 검증은 뭐예요", ["ax-assembly", "ax-desk"]],
   ["계약변경 레드라인", ["ax-contract", "ax-desk"]],
-  ["경국 AX 현황판", ["ax-desk"]],
+  ["법률 AX 현황판", ["ax-desk"]],
   ["아뜰리에 AX 뭐예요", ["atelier-biz"]],
   ["개인사업 하고 계세요", ["atelier-biz"]],
   ["하정우 부위원장이 리그램했어요?", ["social-news"]],

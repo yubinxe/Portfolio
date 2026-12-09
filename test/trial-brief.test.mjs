@@ -1,4 +1,4 @@
-/* Gyunggook Trial Brief — 추출 · 정합성 검수 · 상태 · 권한 · 브리핑의 정확성 (가상 사건 3건) */
+/* Trial Brief — 추출 · 정합성 검수 · 상태 · 권한 · 브리핑의 정확성 (가상 사건 3건) */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

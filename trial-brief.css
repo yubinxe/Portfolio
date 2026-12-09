@@ -1,4 +1,4 @@
-/* trial-brief.css — Gyunggook Trial Brief. 시각 언어: 실무 문서 · 기일 · 검토 책임. 아이보리 · 남색 · 절제된 금색, 모서리 0, 선 1px.
+/* trial-brief.css — Trial Brief. 시각 언어: 실무 문서 · 기일 · 검토 책임. 아이보리 · 남색 · 절제된 금색, 모서리 0, 선 1px.
  * 화면 = 작업 도구(정보 밀도 높게), 브리핑 = 종이 한 장(A4 · 장식 없음). 인쇄하면 브리핑 종이만 나온다 */
 :root{--ink:#0E1A2E;--navy:#13284B;--paper:#FFFDF9;--ecru:#F7F4EE;--ecru2:#EFE9DE;--gold:#9C7E48;--gold-t:#735C30;--soft:#4A5365;--hair:rgba(14,26,46,.14);--hair2:rgba(14,26,46,.3);
   --red:#A23B2A;--red-bg:rgba(162,59,42,.08);--amber:#8A5A00;--amber-bg:rgba(176,122,16,.1);--green:#2F6B4F;--green-bg:rgba(47,107,79,.09);--blue:#2D5BA8}

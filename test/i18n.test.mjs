@@ -26,21 +26,21 @@ test("i18n-en.js 는 i18n/en.json 과 같다(npm run build)", () => {
   assert.deepEqual(JSON.parse(m[1]), dict);
 });
 
-test("사전 — 영문 값에 한글이 남지 않고, 회사명은 Gyunggook", () => {
+test("사전 — 영문 값에 한글이 남지 않고, 이전 근무처 이름은 쓰지 않는다(2026-12 V29 · 법무법인으로만)", () => {
   const keys = Object.keys(dict);
   assert.ok(keys.length > 3000, "사전이 비었다: " + keys.length);
   for (const [k, v] of Object.entries(dict)) {
     assert.ok(!/[가-힣]/.test(v), "한글이 남은 값: " + k);
-    if (/경국/.test(k)) assert.ok(/Gyunggook/.test(v), "회사명 표기: " + k);
+    assert.ok(!/\u0047yunggook|\uACBD\uAD6D/i.test(k + v), "이전 근무처 이름: " + k);
   }
 });
 
 test("사전 — 메뉴 · 정직성 문구가 빠지지 않는다", () => {
-  for (const k of ["소개", "역량", "실무 사례", "법률 AI 전환", "개인 구현 · 공개 시연 (가상 벤치마크 검증)", "개인 구현 시제품 · 경국 도입 아님", "제안 커리큘럼", "더 보기", "접기"]) {
+  for (const k of ["소개", "역량", "실무 사례", "법률 AI 전환", "개인 구현 · 공개 시연 (가상 벤치마크 검증)", "개인 구현 시제품 · 법무법인 도입 아님", "제안 커리큘럼", "더 보기", "접기"]) {
     assert.ok(k in dict, "사전에 없음: " + k);
   }
   assert.match(dict["개인 구현 · 공개 시연 (가상 벤치마크 검증)"], /synthetic benchmarks/);
-  assert.match(dict["개인 구현 시제품 · 경국 도입 아님"], /not adopted by Gyunggook/);
+  assert.match(dict["개인 구현 시제품 · 법무법인 도입 아님"], /not adopted by the law firm/);
 });
 
 test("i18n.js — 기본은 한국어, EN 일 때만 사전을 불러 index 는 hydrate 뒤에 바꾼다", () => {

@@ -1,4 +1,4 @@
-/* trial-brief.jsx — Gyunggook Trial Brief · 기일 전 1페이지 사건 브리핑 (개인 구현 시제품)
+/* trial-brief.jsx — Trial Brief · 기일 전 1페이지 사건 브리핑 (개인 구현 시제품)
  * 데이터: trial-brief-data.js(가상 사건 3건) · 규칙: trial-brief-domain.js(순수 함수) · 상태: 이 탭의 sessionStorage 에만.
  * AI 모델을 부르지 않는다 — 추출 · 검수는 규칙 기반, 쟁점 정리는 담당자 입력. 외부 전송 · 업로드 없음.
  * 화면 둘: A 사건 준비 작업화면(등록 → 추출 → 검수 → 쟁점 · 증거 → 기일 준비 → 검토 · 승인) · B 1페이지 브리핑(A4 인쇄 · PDF) */
@@ -48,8 +48,8 @@ function App() {
   return (
     <div className="tb">
       <header className="tb-top">
-        <a className="tb-back" href="index.html#trial-brief">← 김유빈 포트폴리오 · 경국 AX</a>
-        <p className="tb-brand"><b lang="en">Gyunggook Trial Brief</b><span>기일 전 1페이지 사건 브리핑</span></p>
+        <a className="tb-back" href="index.html#trial-brief">← 김유빈 포트폴리오 · 법률 AX</a>
+        <p className="tb-brand"><b lang="en">Trial Brief</b><span>기일 전 1페이지 사건 브리핑</span></p>
         <label className="tb-role">역할(시연)
           <select value={role} onChange={(e) => setRole(e.target.value)}>{T.ROLES.map((r) => <option key={r.key} value={r.key}>{r.ko}</option>)}</select>
         </label>
@@ -208,7 +208,7 @@ function QA({ c, st, act, can, openSrc, Q }) {
   const sorted = Q.slice().sort((a, b) => (a.sev === b.sev ? 0 : a.sev === "high" ? -1 : 1));
   return (
     <div>
-      <h2>3 · 정합성 검수 <small lang="en">Gyunggook Legal Document QA</small></h2>
+      <h2>3 · 정합성 검수 <small lang="en">Legal Document QA</small></h2>
       <p className="tb-rules">규칙 R1 날짜 불일치 · R2 금액 불일치 · R3 당사자 표시 · R4 증거 누락 · R5 증거 미제출 · R6 근거 미연결 · R7 기한 · R8 승인 후 변경. ‘불일치’는 어느 쪽이 옳은지 정하지 않습니다 — 주장 차이인지 기재 오류인지는 담당자가 확인합니다.</p>
       {sorted.length === 0 && <p className="tb-empty">검수 항목이 없습니다.</p>}
       <ul className="tb-qa">{sorted.map((f) => {
@@ -347,7 +347,7 @@ function Brief({ c, st, openSrc }) {
       </div>
       <article className="tb-sheet" aria-label="1페이지 사건 브리핑">
         <header className="sh-h">
-          <p className="sh-brand"><b lang="en">GYUNGGOOK TRIAL BRIEF</b> 기일 전 사건 브리핑 <span>가상 사건 · 시연용 — 실제 사건 아님</span></p>
+          <p className="sh-brand"><b lang="en">TRIAL BRIEF</b> 기일 전 사건 브리핑 <span>가상 사건 · 시연용 — 실제 사건 아님</span></p>
           <p className={"sh-stamp sh-stamp--" + B.status}>{T.BRIEF[B.status]}</p>
         </header>
         {/* ① 기본정보 — 기일 · 시간 · 법정을 맨 앞에 */}
@@ -412,7 +412,7 @@ function Brief({ c, st, openSrc }) {
 const CASE = [
   ["01", "문제 정의", "변론기일 전에는 소장 · 답변서 · 준비서면 · 변론조서 · 증거를 다시 펼쳐 쟁점 · 증거 · 재판부 석명 · 제출기한을 확인해야 합니다. 정보가 여러 서면에 흩어져 있고, 서면마다 날짜 · 금액 · 당사자 표기가 어긋나거나 인용한 증거가 목록에 없는 경우를 사람이 직접 찾아야 합니다."],
   ["02", "개선 목표", "기일 전에 볼 정보를 A4 한 장에 우선순위대로 모으고, 문서 간 불일치 · 누락을 규칙으로 먼저 표시하며, 출처가 없는 내용은 확정하지 않고, 승인 뒤 자료가 바뀌면 다시 검토하게 하는 것."],
-  ["03", "담당 역할", "개인 프로젝트로 단독 수행 — 업무 흐름 분석, 데이터 구조(사건 · 기일 · 당사자 · 쟁점 · 증거 · 문서 · 할 일 · 검토 상태 · 감사기록) 설계, 검수 규칙 8종 설계, 화면 구현, 가상 사건자료 작성, 자동화 테스트 작성. 법무법인 경국의 공식 프로젝트가 아니며 실제 사건자료를 쓰지 않았습니다."],
+  ["03", "담당 역할", "개인 프로젝트로 단독 수행 — 업무 흐름 분석, 데이터 구조(사건 · 기일 · 당사자 · 쟁점 · 증거 · 문서 · 할 일 · 검토 상태 · 감사기록) 설계, 검수 규칙 8종 설계, 화면 구현, 가상 사건자료 작성, 자동화 테스트 작성. 법무법인의 공식 프로젝트가 아니며 실제 사건자료를 쓰지 않았습니다."],
   ["04", "실행 내용", "문서 등록 → 날짜 · 금액 · 당사자 · 증거번호 추출(문서 · 쪽 · 문단 위치 기록) → 정합성 검수(R1–R8) → 쟁점별 증거 연결 · 확정 → 기일 준비 할 일 · 기한 관리 → 역할별 권한(작성 · 승인 · 열람)과 변호사 승인 → A4 1장 브리핑 · PDF 출력. 모든 변경은 감사기록에 남습니다."],
   ["05", "검증 및 성과", "시제품 검증 결과(실무 도입 효과 아님) — 가상 민사사건 3건에 넣어 둔 문서 불일치 · 누락 15건을 모두 검출하고 그 밖의 항목은 표시하지 않음(테스트 자료 기준), 세 사건 모두 A4 1장 PDF로 출력, 사건 선택부터 PDF 출력까지의 흐름을 Chromium · WebKit 자동 테스트로 확인. 작성 시간 단축 · 정확도 같은 실무 지표는 측정하지 않았습니다."],
   ["06", "확장 가능성", "사건 유형별 템플릿(행정 · 가사 · 형사)으로 칸과 용어를 바꿔 확장하고, 승인된 내부 환경에서는 사건관리 시스템 연동과 출처 연결을 전제로 한 선택적 요약(LLM)을 붙일 수 있습니다. 같은 구조는 여신 심사 서류 · 계약 검토 · 감사 대응처럼 여러 문서를 대조해 한 장으로 보고하는 업무에 쓸 수 있습니다."],
@@ -420,7 +420,7 @@ const CASE = [
 function CaseStudy() {
   return (
     <section id="tb-case" className="tb-case" aria-labelledby="tb-case-h">
-      <h2 id="tb-case-h">프로젝트 개요 <small>Gyunggook Trial Brief · 법률 AX · 업무혁신 · 제품기획</small></h2>
+      <h2 id="tb-case-h">프로젝트 개요 <small>Trial Brief · 법률 AX · 업무혁신 · 제품기획</small></h2>
       <p className="tb-case__lead"><b>재판 준비 업무를 한 장의 브리핑으로 구조화</b> — 사건기록과 기일 준비사항을 연결해 변호사가 핵심 쟁점 · 증거 · 미결 과제를 빠르게 확인할 수 있는 1페이지 브리핑 시스템을 설계 · 구현한 개인 프로젝트입니다.</p>
       <ol>{CASE.map(([n, t, d]) => <li key={n}><b>{n} {t}</b><p>{d}</p></li>)}</ol>
     </section>

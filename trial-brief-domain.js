@@ -1,4 +1,4 @@
-/* trial-brief-domain.js — Gyunggook Trial Brief 규칙 엔진 (순수 함수 · 의존성 없음 · 브라우저와 Node 공용)
+/* trial-brief-domain.js — Trial Brief 규칙 엔진 (순수 함수 · 의존성 없음 · 브라우저와 Node 공용)
  *
  * 하는 일
  *  1) extract  — 등록된 서면의 문장에서 날짜 · 금액 · 당사자 · 증거번호를 규칙(정규식)으로 뽑고, 문서 · 쪽 · 문단 위치를 함께 남긴다

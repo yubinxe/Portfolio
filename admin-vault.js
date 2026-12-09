@@ -111,7 +111,7 @@
         '<div class="ykv-top">' +
           '<div class="ykv-top__brand">' +
             '<span class="ykv-badge" id="ykv-badge"><i></i><span id="ykv-badge-txt">LOCKED · AES-256-GCM</span></span>' +
-            '<span class="ykv-top__title">Galerie Privée · Law Firm Gyunggook Archive</span>' +
+            '<span class="ykv-top__title">Galerie Privée · Law firm Archive</span>' +
           '</div>' +
           '<div class="ykv-top__acts">' +
             '<button type="button" class="ykv-btn-sm ykv-btn-sm--lock" id="ykv-lock-btn" hidden>즉시 잠금 (공개 모드)</button>' +
@@ -148,7 +148,7 @@
       '<div class="ykv-auth">' +
         '<div class="ykv-curtain" id="ykv-curtain">' +
           '<div class="ykv-ring is-unlocking"><svg viewBox="0 0 68 68"><circle class="ykv-ring__track" cx="34" cy="34" r="30"/><circle class="ykv-ring__prog" cx="34" cy="34" r="30"/></svg><span class="ykv-ring__icon">✓</span></div>' +
-          '<div style="font-size:15px;font-weight:700;letter-spacing:.12em;color:#E8CA82">GALERIE PRIVÉE · GYUNGGOOK</div>' +
+          '<div style="font-size:15px;font-weight:700;letter-spacing:.12em;color:#E8CA82">GALERIE PRIVÉE</div>' +
           '<div style="font-size:13px;opacity:.88">전시관 아카이브로 입장합니다...</div>' +
           '<div class="ykv-curtain__bar"><div class="ykv-curtain__fill"></div></div>' +
         '</div>' +
@@ -157,7 +157,7 @@
             '<svg class="ykv-ring__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
           '</div>' +
           '<h2 class="ykv-auth__h">Galerie Privée · Admin 입장</h2>' +
-          '<p class="ykv-auth__sub">대외 공개 화면에서는 Gyunggook 사내 구축 상세가 숨겨집니다.<br/>PIN 4자리 또는 ID/PW를 입력하면 전용 실무 전시관 페이지가 열립니다.</p>' +
+          '<p class="ykv-auth__sub">대외 공개 화면에서는 사내 구축 상세가 숨겨집니다.<br/>PIN 4자리 또는 ID/PW를 입력하면 전용 실무 전시관 페이지가 열립니다.</p>' +
         '</div>' +
         '<div class="ykv-mode-tabs">' +
           '<button type="button" class="ykv-mode-tab is-on" data-m="pin">간편 PIN (4자리)</button>' +
@@ -282,7 +282,7 @@
 
     dlg.classList.add("is-unlocked");
     bd.querySelector("#ykv-badge").classList.add("is-live");
-    bd.querySelector("#ykv-badge-txt").textContent = "UNLOCKED · GYUNGGOOK ARCHIVE";
+    bd.querySelector("#ykv-badge-txt").textContent = "UNLOCKED · PRIVATE ARCHIVE";
     bd.querySelector("#ykv-lock-btn").hidden = false;
 
     var tab = "backbone";
@@ -296,7 +296,7 @@
     stage.innerHTML =
       '<div class="ykv-ws">' +
         '<nav class="ykv-tabs" aria-label="관리자 워크스페이스 탭">' +
-          '<button type="button" class="ykv-tab is-on" data-t="backbone">01 경국 데이터 백본 (SERVER)</button>' +
+          '<button type="button" class="ykv-tab is-on" data-t="backbone">01 법무법인 데이터 백본 (SERVER)</button>' +
           '<button type="button" class="ykv-tab" data-t="systems">02 비공개 AX 시스템 심층</button>' +
           '<button type="button" class="ykv-tab" data-t="cases">03 실제 수행 산출물 · 공유폴더</button>' +
           '<button type="button" class="ykv-tab" data-t="commercial">04 상업화 코퍼스 · 집캐치</button>' +
@@ -383,7 +383,7 @@
       } else if (tab === "cases") {
         bodyEl.innerHTML =
           '<div class="ykv-card">' +
-            '<div class="ykv-card__h"><h3>법무법인 경국 핵심 수행 실적 상세</h3><span>공개 화면 비식별 요약본 해제</span></div>' +
+            '<div class="ykv-card__h"><h3>법무법인 핵심 수행 실적 상세</h3><span>공개 화면 비식별 요약본 해제</span></div>' +
             data.actualDeliverables.map(function (d) {
               return '<div class="ykv-insight-box" style="margin-top:0;margin-bottom:10px">' +
                 '<strong>' + esc(d.title) + '</strong> <span style="color:#1F2D6B;font-size:11.5px;font-weight:700">[' + esc(d.domain) + ']</span><br/>' +
@@ -391,7 +391,7 @@
             }).join("") +
           '</div>' +
           '<div class="ykv-card">' +
-            '<div class="ykv-card__h"><h3>사내 NAS 공유폴더 도메인별 인덱싱 분포</h3><span>경국 \\\\SERVER 실측</span></div>' +
+            '<div class="ykv-card__h"><h3>사내 NAS 공유폴더 도메인별 인덱싱 분포</h3><span>법무법인 \\\\SERVER 실측</span></div>' +
             '<table class="ykv-tbl"><thead><tr><th>도메인</th><th>전체 파일</th><th>용량(GB)</th><th>본문 추출 완료</th><th>미추출(OCR 대기)</th><th>청크 수</th></tr></thead><tbody>' +
             data.shares.map(function (sh) {
               return '<tr><td><strong>' + esc(sh.domain) + '</strong></td><td>' + sh.totalFiles.toLocaleString() + '</td><td>' + sh.totalGb + '</td><td>' + sh.extractedFiles.toLocaleString() + '</td><td>' + sh.pendingFiles.toLocaleString() + '</td><td>' + sh.chunks.toLocaleString() + '</td></tr>';

@@ -29,7 +29,9 @@ test("향후 확장은 결과 · 실제 수행으로 섞이지 않고, 시연 �
   }
   const html = read("cases.html");
   const demos = [...html.matchAll(/<div class="cs-demo[^"]*" data-demo="(\w+)">([\s\S]*?)<\/p>/g)];
-  assert.equal(demos.length, 7);
+  /* 2026-12 V29: 법무법인 실무(actual) 사례는 세부 비공개 카드 — 시연 상자는 공개 시연 사례에만 */
+  assert.equal(demos.length, D.CASES.filter((c) => !/^actual/.test(c.kind) && c.demo).length);
+  for (const c of D.CASES) if (/^actual/.test(c.kind)) assert.ok(new RegExp(`id="${c.id}"[^>]*>[\\s\\S]*?세부 비공개`).test(html) || html.includes("cs-case--private"), c.id + " 비공개 카드");
   for (const [, k, head] of demos) {
     if (k === "timeline") continue;
     assert.ok(/가상|공개 법령/.test(head), k + " 시연 표기");
@@ -84,7 +86,7 @@ test("국문 대표 명칭 — 법률 AX 01–03 · 내비게이션", () => {
   const jsx = read("sections.jsx");
   for (const t of ["법령·규제 변화 관제 시스템", "정비사업 총회결의 위험 검토 시스템", "공사도급계약 변경 위험 분석 시스템"]) assert.ok(jsx.includes(`koreanTitle: "${t}"`), t);
   assert.ok(jsx.includes('["법률 AI 전환", "#ax-desk"]') && jsx.includes('["실무 사례", "#cases"]'));
-  assert.ok(!jsx.includes("Gyunggook AX"), "AX 머리글의 영문 법인명 병기 제거");
+  assert.ok(!jsx.includes("the law firm AX"), "AX 머리글의 영문 법인명 병기 제거");
 });
 
 test("index 전 → 후 네 줄은 사례집 bid 와 같다(V17)", async () => {
