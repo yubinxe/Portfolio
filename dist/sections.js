@@ -564,7 +564,7 @@ function Marquee() {
 /* 한눈에 — 숫자 대신 '무엇을 하는 사람인가' 세 문장. 문장마다 아래쪽의 실제 근거로 이어진다 */
 const GLANCE = [
 { n: "01", ko: "문제를 정의합니다", en: "Problem Framing", href: "#ax-compensation",
-  d: "업무 흐름 · 제약 · 제도 · 이해관계를 먼저 읽습니다.", ev: "광명시흥 3기 신도시 보상자료를 절차와 쟁점으로 구조화(발표자료 77장)" },
+  d: "업무 흐름 · 제약 · 제도 · 이해관계를 먼저 읽습니다.", ev: "경기 OO구역 신도시 보상자료를 절차와 쟁점으로 구조화(발표자료 77장)" },
 { n: "02", ko: "실행 가능한 시스템을 만듭니다", en: "AX Implementation", href: "#ax-desk",
   d: "정의한 문제를 자동화와 제품으로 옮깁니다.", ev: "법률 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 직접 만든 도구 4가지" },
 { n: "03", ko: "판단과 제도로 연결합니다", en: "Human & Institutional Decisions", href: "#policy",
@@ -575,7 +575,7 @@ const GLANCE = [
 const CASE_KIND = { actual: "실제 수행", demo: "공개 시연", future: "향후 확장" };
 const CASE_INDEX = [
 { id: "bid", ko: "정비사업 입찰·용역비 분석 시스템", en: "Redevelopment Bid & Service Fee Analysis", kind: "actual", line: "흩어진 입찰 · 용역비 → 정기 수집해 단가 비교 기준선으로", badge: "사내 내부 기준선" },
-{ id: "gwangmyeong", ko: "광명시흥 공익사업 보상자료 분석", en: "Gwangmyeong-Siheung Compensation Analysis", kind: "actual", line: "방대한 보상자료 → 절차 · 쟁점 뼈대로 재구성", badge: "77장 구조화" },
+{ id: "comp-analysis", ko: "경기 OO구역 공익사업 보상자료 분석", en: "Gyeonggi OO-district Compensation Analysis", kind: "actual", line: "방대한 보상자료 → 절차 · 쟁점 뼈대로 재구성", badge: "77장 구조화" },
 { id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "담당자와 역할 분담 공동 설계 → 상급자 검수 후 공식 도입", badge: "AX 3종 공식 도입" },
 { id: "automation", ko: "송무 실무 프로세스 개선 — 고객 메일 분류·급여명세서 자동화", en: "Workflow Automation", kind: "actual", line: "수작업 메일 · 명세서 → 분류 · 발송 자동화와 예외 처리", badge: "급여명세서 사내 운영" },
 { id: "reg-monitor", ko: "법령·규제 변화 관제 시스템", en: "RE:INTELLIGENCE · Regulatory Monitoring", kind: "actual", line: "흩어진 법령 · 고시 변화 → 사업지 · 단계별 검토 큐", badge: "사내 구축" },
@@ -833,9 +833,9 @@ const axcProof = (c) => {
  * 숙련도 점수 · 퍼센트를 쓰지 않는다 — 육각형은 근거가 있는 여섯 영역의 지도이고, 꼭짓점마다 [핵심 한 줄] + [대표 실적 2] + [자격 · 교육]만 보인다.
  * id(dom-NN)는 챗봇 · 깊은 링크가 쓰므로 고정(dom-04 는 정책 · 소통 축의 별칭). 실적 문장은 사이트 본문 · docs/content-matrix.md 에 근거 */
 const HEX = [
-{ id: "dom-01", ko: "AI 전략 · 문제정의", short: "AI 전략", en: "AI Strategy & Problem Framing", href: "cases.html#gwangmyeong",
+{ id: "dom-01", ko: "AI 전략 · 문제정의", short: "AI 전략", en: "AI Strategy & Problem Framing", href: "cases.html#comp-analysis",
   line: "무엇을 먼저 하고, 무엇을 AI에 맡길지 정합니다",
-  wins: [["광명시흥 공익사업 보상자료 77장 구조화", "actual"], ["고객 메일 ‘급함’ 우선순위 기준 설계", "actual"]],
+  wins: [["경기 OO구역 공익사업 보상자료 77장 구조화", "actual"], ["고객 메일 ‘급함’ 우선순위 기준 설계", "actual"]],
   badges: ["법무법인 전략기획실", "명지대 AI 데이터 매니지먼트 그랜드마스터"] },
 { id: "dom-02", ko: "AX 실행 · 업무자동화", short: "AX 실행", en: "AX Implementation", href: "#ax-desk",
   line: "반복되는 판단의 앞단을 시스템으로 옮깁니다",
@@ -1051,8 +1051,8 @@ const LECTURES = [
   who: "시행 · 정비사업 조합 실무 · 부동산 전략 담당자",
   hours: "4시간(데이터 실습)",
   modules: ["용적률·건폐율로 사업 규모 잡기", "분양가·공사비 민감도 분석", "보상 절차 읽기 — 감정평가 → 보상협의 → 재결"],
-  basis: "광명시흥 3기 신도시 보상자료 분석(발표자료 77장) · 건국대 스마트건설",
-  proof: { label: "광명시흥 보상자료 분석", href: "#ax-desk" } }];
+  basis: "경기 OO구역 신도시 보상자료 분석(발표자료 77장) · 건국대 스마트건설",
+  proof: { label: "경기 OO구역 보상자료 분석", href: "#ax-desk" } }];
 
 
 const LECTURE_BASIS = [
@@ -1246,7 +1246,7 @@ function FieldworkStrip() {
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
 { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 11)",
-  desc: "법률 AI 전환을 기획·구축 — 법령·규제 변화 관제 · 정비사업 총회결의 위험 검토 · 공사도급계약 변경 위험 분석 시스템을 만들고, 송무 담당자들과 역할 분담(반복 대조는 프로그램, 판단은 담당자)을 함께 정해 상급자 검수를 거쳐 공식 도입(전 구성원 사용). 정비사업 공공입찰·용역비 데이터 정기 수집·정형화(단가 비교 기준선), 광명시흥 3기 신도시 보상자료 분석(발표자료 77장), 급여명세서 자동 발송 · 고객 메일 분류, 송무 지원(소장 편집 · 전자공탁 · 법원 외근)과 법률 콘텐츠 제작.", proof: "cases.html", proofLabel: "실무 사례집 보기" },
+  desc: "법률 AI 전환을 기획·구축 — 법령·규제 변화 관제 · 정비사업 총회결의 위험 검토 · 공사도급계약 변경 위험 분석 시스템을 만들고, 송무 담당자들과 역할 분담(반복 대조는 프로그램, 판단은 담당자)을 함께 정해 상급자 검수를 거쳐 공식 도입(전 구성원 사용). 정비사업 공공입찰·용역비 데이터 정기 수집·정형화(단가 비교 기준선), 경기 OO구역 신도시 보상자료 분석(발표자료 77장), 급여명세서 자동 발송 · 고객 메일 분류, 송무 지원(소장 편집 · 전자공탁 · 법원 외근)과 법률 콘텐츠 제작.", proof: "cases.html", proofLabel: "실무 사례집 보기" },
 { id: "tl-krema-intern", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) — 서울시 매력일자리 3기 교육생 (2026. 4 ~ 6)",
   desc: "서울시 매력일자리 3기 교육생으로 AI 활용 마케팅기획자 양성과정에 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인에 입사했습니다." },
 { id: "tl-rei-day", group: "public", year: "2026", color: "var(--pink)", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
@@ -1755,7 +1755,7 @@ function useOnce(ref, fn, thr) {
 }
 
 /* ---------------------------------------------------------------- 지연 로드 — 건축 엔진 · 법률 AX 데이터는 법률 AX 섹션 가까이에서만 */
-const AX_ASSETS = { city: "city.js?v=3", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
+const AX_ASSETS = { city: "city.js?v=4", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
 const axLoading = {};
 function loadScript(src) {
   if (!axLoading[src]) axLoading[src] = new Promise((ok, no) => {
@@ -2363,7 +2363,7 @@ function Sys06In() {
 }
 
 const AX_SUPPORT = [
-{ id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "광명시흥 3기 신도시 보상자료 분석", kind: "분석 · 발표 자료 77장 — 소프트웨어 시스템이 아닙니다",
+{ id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "경기 OO구역 신도시 보상자료 분석", kind: "분석 · 발표 자료 77장 — 소프트웨어 시스템이 아닙니다",
   desc: "보상 관련 발표자료 77장을 만들며 감정평가 → 보상협의 → 재결로 이어지는 절차와 쟁점을 정리했습니다.",
   steps: [["필지 확인", "Parcel"], ["감정평가 자료", "Appraisal"], ["보상협의", "Consultation"], ["재결", "Adjudication"]] },
 { id: "ed-07", tag: "실무 02 · Practice", title: "NAVER WORKS Payroll", ko: "네이버웍스 급여명세서 자동 발송", kind: "사내 운영 · 급여 정보를 다루어 화면과 코드는 비공개",
@@ -2372,7 +2372,7 @@ const AX_SUPPORT = [
 
 const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 
-/* 실무 01 — 광명시흥 보상자료: 필지 → 감정평가 자료 → 보상협의 → 재결 (금액 · 보상액은 그리지 않는다) */
+/* 실무 01 — 경기 OO구역 보상자료: 필지 → 감정평가 자료 → 보상협의 → 재결 (금액 · 보상액은 그리지 않는다) */
 function PracticeComp({ item }) {
   const box = React.useRef(null),cv = React.useRef(null);
   const ctl = useScene(cv, "comp", {});

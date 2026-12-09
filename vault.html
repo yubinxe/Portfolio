@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="i18n.js?v=19"></script>
+<script src="i18n.js?v=20"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Galerie Privée · Yubin Kim — Private Field Archive</title>
@@ -198,7 +198,7 @@
 
       '<section id="salon-3" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon III · Salle de Terrain</p><h2 class="lv-h2">June to November, 2026 — it started in the field.</h2><p class="lv-salon__sub">From court and registry errands and brief editing, to the Gwangmyeong-Siheung compensation analysis, the ZipCatch expo demos and firm-wide legal AX.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon III · Salle de Terrain</p><h2 class="lv-h2">June to November, 2026 — it started in the field.</h2><p class="lv-salon__sub">From court and registry errands and brief editing, to the Gyeonggi OO-district compensation analysis, the ZipCatch expo demos and firm-wide legal AX.</p></header>' +
           '<div class="lv-chronicles">' +
             data.chronicles.map(function (c, i) {
               return '<article class="lv-act"><div class="lv-act__period">' + esc(E("chronicles", i, "period", c)) + '</div><div class="lv-act__act">' + esc(E("chronicles", i, "act", c)) + '</div><h3 class="lv-h3">' + esc(E("chronicles", i, "headline", c)) + '</h3><p>' + esc(E("chronicles", i, "story", c)) + '</p><div class="lv-badges">' + E("chronicles", i, "artifacts", c).map(function (a) { return '<span class="lv-badge">' + esc(a) + '</span>'; }).join("") + '</div>' + ko(c.headline) + '</article>';

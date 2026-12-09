@@ -95,7 +95,7 @@ test("index 전 → 후 네 줄은 사례집 bid 와 같다(V17)", async () => {
   const blk = jsx.slice(jsx.indexOf("const CASE_BA = {"), jsx.indexOf("function CaseIndex"));
   const arr = (k) => JSON.parse(blk.match(new RegExp(k + ": (\\[[^\\]]+\\])"))[1]);
   const src = readFileSync("cases-data.js", "utf8");
-  const bid = src.slice(src.indexOf('{ id: "bid"'), src.indexOf('{ id: "gwangmyeong"'));
+  const bid = src.slice(src.indexOf('{ id: "bid"'), src.indexOf('{ id: "comp-analysis"'));
   const arr2 = (k) => JSON.parse(bid.match(new RegExp("\\n\\s+" + k + ": (\\[[^\\]]+\\])"))[1]);
   assert.deepEqual(arr("before"), arr2("before"));
   assert.deepEqual(arr("after"), arr2("after"));
