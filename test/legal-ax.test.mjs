@@ -99,6 +99,6 @@ test("처리 방식 표시 — 규칙 기반 · 검색 기반만, AI 보조 표�
 test("페이지 — legal-ax.html 이 데이터 · 규칙 · 빌드 결과를 불러오고, 포트폴리오 AX 지휘실에서 들어온다", () => {
   const html = read("legal-ax.html");
   for (const f of ["legal-ax-data.js", "legal-ax-domain.js", "dist/legal-ax.js", "legal-ax.css", "react.production.min.js"]) assert.ok(html.includes(f), f);
-  assert.ok(read("sections.jsx").includes('href="legal-ax.html"'));
-  assert.ok(read("sections.jsx").includes("법률 AX 업무체계 직접 살펴보기"));
+  /* 2026-12 V28: 포트폴리오 AX 는 개요만 — 상세 시연 · 수치는 메일 요청(AX_ASK_MAIL)으로 개별 회신 */
+  assert.ok(read("sections.jsx").includes("const AX_ASK_MAIL = \"mailto:"));
 });

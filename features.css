@@ -947,3 +947,21 @@ h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 .eyebrow{font-size:max(12px,.75rem)}
 .photo-card__chip{font-size:max(11px,.7rem)}
+/* V28 AX 개요만 — 세 묶음 목록 + 메일 요청 띠(시연 · 수치 · 단계는 메일로) */
+.axb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(28px,4vw,44px)}
+.axb__col{padding:20px 20px 10px;border-top:2px solid var(--v5-goldon);background:rgba(255,255,255,.04)}
+.axb__h{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+.axb__h span{display:grid;gap:4px}.axb__h strong{font-size:1.08rem;font-weight:800;color:var(--v5-on)}.axb__h em{font-style:normal;font-size:.8rem;line-height:1.45;color:var(--v5-on-soft)}
+.axb ol{margin:0;padding:0;list-style:none}
+.axb li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--v5-on-faint);scroll-margin-top:90px}
+.axb li b{font-size:1.05rem;font-weight:500;color:var(--v5-goldon)}
+.axb li span{display:grid;gap:3px}.axb li strong{font-size:.98rem;font-weight:700;line-height:1.4;color:var(--v5-on);word-break:keep-all}
+.axb li em{font-style:normal;font-size:.72rem;letter-spacing:.06em;color:var(--v5-on-soft)}
+.axb__ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:clamp(28px,4vw,44px);padding:clamp(22px,3vw,34px);border:1px solid var(--v5-goldon);background:linear-gradient(120deg,rgba(201,174,122,.14),rgba(201,174,122,.03))}
+.axb__ask>div{flex:1 1 420px}
+.axb__ask-k{margin:0 0 8px;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--v5-goldon)}
+.axb__ask h3{margin:0 0 8px;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:800;letter-spacing:-.01em;color:var(--v5-on)}
+.axb__ask p:not(.axb__ask-k){margin:0;font-size:.95rem;line-height:1.7;color:var(--v5-on-soft)}
+.axb__btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;font-size:1rem;font-weight:800;color:var(--v5-mid);background:var(--v5-goldon);text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.axb__btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+@media (max-width:900px){.axb{grid-template-columns:1fr}}
