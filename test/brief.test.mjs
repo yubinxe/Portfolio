@@ -14,7 +14,7 @@ test("여섯 분야 — 랜딩 HUB 와 brief 가 같은 이름 · 같은 순서"
   assert.equal(hub.length, 6); assert.deepEqual(br, hub);
 });
 test("수치는 사이트 기존 값 · 생년 · 연락처 없음", () => {
-  assert.match(html, /<b>77<\/b>장/); assert.match(html, /<b>3<\/b>종/);
+  assert.match(html, /<b>16<\/b>건/); assert.match(html, /<b>3<\/b>종/);
   assert.doesNotMatch(html, /2004|010-|@gmail/);
 });
 test("전환 — 양쪽 단추 · 움직임 줄이기 · polish 막 이어받기", () => {

@@ -563,10 +563,10 @@ function Marquee() {
 /* ============================================================ LEDGER — at a glance */
 /* 한눈에 — 숫자 대신 '무엇을 하는 사람인가' 세 문장. 문장마다 아래쪽의 실제 근거로 이어진다 */
 const GLANCE = [
-{ n: "01", ko: "문제를 정의합니다", en: "Problem Framing", href: "#ax-compensation",
-  d: "업무 흐름 · 제약 · 제도 · 이해관계를 먼저 읽습니다.", ev: "경기 OO구역 신도시 보상자료를 절차와 쟁점으로 구조화(발표자료 77장)" },
+{ n: "01", ko: "문제를 정의합니다", en: "Problem Framing", href: "#ax-desk",
+  d: "업무 흐름 · 제약 · 제도 · 이해관계를 먼저 읽습니다.", ev: "방대한 법률 실무 자료를 절차 · 쟁점 단위로 구조화 — 세부는 개인 문의" },
 { n: "02", ko: "실행 가능한 시스템을 만듭니다", en: "AX Implementation", href: "#ax-desk",
-  d: "정의한 문제를 자동화와 제품으로 옮깁니다.", ev: "법률 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 직접 만든 도구 4가지" },
+  d: "정의한 문제를 자동화와 제품으로 옮깁니다.", ev: "법률 AX 3종 공식 도입 · 반복 업무 자동화 · 직접 만든 도구 4가지" },
 { n: "03", ko: "판단과 제도로 연결합니다", en: "Human & Institutional Decisions", href: "#policy",
   d: "결과를 판단하는 사람이 이해하도록 만들고, 정책 논의의 자리에 나갑니다.", ev: "변호사 검토로 끝나는 AX 구조 · 국민 대토론회 정책 제안 발표 · 청년 정책 거버넌스" }];
 
@@ -574,13 +574,13 @@ const GLANCE = [
  * 목록은 cases-data.js 의 CASES 와 같은 id · 이름 · 범주(test/cases.test.mjs 가 대조). 범주는 실제 수행 · 공개 시연 · 향후 확장만 */
 const CASE_KIND = { actual: "실제 수행", demo: "공개 시연", future: "향후 확장" };
 const CASE_INDEX = [
-{ id: "bid", ko: "정비사업 입찰·용역비 분석 시스템", en: "Redevelopment Bid & Service Fee Analysis", kind: "actual", line: "흩어진 입찰 · 용역비 → 정기 수집해 단가 비교 기준선으로", badge: "사내 내부 기준선" },
-{ id: "comp-analysis", ko: "경기 OO구역 공익사업 보상자료 분석", en: "Gyeonggi OO-district Compensation Analysis", kind: "actual", line: "방대한 보상자료 → 절차 · 쟁점 뼈대로 재구성", badge: "77장 구조화" },
-{ id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "담당자와 역할 분담 공동 설계 → 상급자 검수 후 공식 도입", badge: "AX 3종 공식 도입" },
-{ id: "automation", ko: "송무 실무 프로세스 개선 — 고객 메일 분류·급여명세서 자동화", en: "Workflow Automation", kind: "actual", line: "수작업 메일 · 명세서 → 분류 · 발송 자동화와 예외 처리", badge: "급여명세서 사내 운영" },
-{ id: "reg-monitor", ko: "법령·규제 변화 관제 시스템", en: "RE:INTELLIGENCE · Regulatory Monitoring", kind: "actual", line: "흩어진 법령 · 고시 변화 → 사업지 · 단계별 검토 큐", badge: "사내 구축" },
-{ id: "assembly", ko: "정비사업 총회결의 위험 검토 시스템", en: "Assembly Risk Engine", kind: "actual", line: "명부 · 위임장 수작업 대조 → 정족수 시뮬레이션", badge: "사내 구축" },
-{ id: "contract", ko: "공사도급계약 변경 위험 분석 시스템", en: "Contract Risk Intelligence", kind: "actual", line: "조항 변경 누락 위험 → 조항 단위 비교 · 승인 흐름", badge: "사내 구축" },
+{ id: "bid", ko: "정비사업 비용 데이터 비교 분석", en: "Redevelopment Cost Data Analysis", kind: "actual", line: "흩어진 단가 자료 → 비교 기준선으로", badge: "세부 비공개" },
+{ id: "comp-analysis", ko: "공익사업 실무 자료 구조화", en: "Public-Project Records Structuring", kind: "actual", line: "방대한 자료 → 절차 · 쟁점 구조로", badge: "세부 비공개" },
+{ id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "역할 분담 공동 설계 → 공식 도입", badge: "AX 3종 공식 도입" },
+{ id: "automation", ko: "반복 운영 업무 자동화", en: "Operations Automation", kind: "actual", line: "반복 사무 → 분류 · 발송 자동화로", badge: "세부 비공개" },
+{ id: "reg-monitor", ko: "법령 · 규제 변화 검토 체계", en: "Regulatory Change Review", kind: "actual", line: "변화 감지 → 검토 대기열로", badge: "세부 비공개" },
+{ id: "assembly", ko: "의결 서류 요건 점검 체계", en: "Resolution Document Review", kind: "actual", line: "서류 대조 → 요건 점검을 먼저", badge: "세부 비공개" },
+{ id: "contract", ko: "계약 변경 조항 비교 체계", en: "Contract Change Review", kind: "actual", line: "변경본 → 조항 단위 비교로", badge: "세부 비공개" },
 { id: "quality", ko: "법률 AI 품질 검증 및 위험 관리", en: "Legal AI Quality Assurance", kind: "demo", line: "그럴듯한 답 → 근거 위치 · 정합성 규칙 R1–R8 로 검증", badge: "가상 사건 15건 전수 검출" }];
 
 const CASE_CAPS = [
@@ -590,8 +590,8 @@ const CASE_CAPS = [
 
 /* 사례집(cases-data.js · bid)의 전 → 후 네 줄 그대로 — test/cases.test.mjs 가 같은지 확인 */
 const CASE_BA = {
-  before: ["유사 사업을 검색어로 하나씩 찾는다", "세대수 · 연면적 기준이 사례마다 달라 비교가 어긋난다", "높거나 낮은 금액을 감으로 짚는다", "보고서에 비교 근거가 남지 않는다"],
-  after: ["사업 유형 · 용역 종류로 비교군을 고정한다", "세대수 단가(계약금액 ÷ 세대수)로 규모를 맞춘다", "비교군 중앙값 대비 배율로 검토 필요 금액을 표시한다", "필터 조건 · 기준일 · 비교 사례가 보고서에 함께 남는다"]
+  before: ["세부 비공개"],
+  after: ["세부 비공개"]
 };
 function CaseIndex() {
   const ref = useReveal();
@@ -613,13 +613,9 @@ function CaseIndex() {
     ))
     )
     ), /*#__PURE__*/
-    React.createElement("div", { className: "cx__ba reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "cx__ba-k font-ko" }, /*#__PURE__*/React.createElement("b", null, "\uB2EC\uB77C\uC9C4 \uC77C\uD558\uB294 \uBC29\uC2DD"), " \u2014 \uC815\uBE44\uC0AC\uC5C5 \uC785\uCC30\xB7\uC6A9\uC5ED\uBE44 \uBD84\uC11D ", /*#__PURE__*/React.createElement("span", { className: "cx__kind cx__kind--actual" }, "\uC2E4\uC81C \uC218\uD589")), /*#__PURE__*/
-    React.createElement("ol", { className: "cx__ba-list font-ko" },
-    CASE_BA.before.map((b, i) => /*#__PURE__*/
-    React.createElement("li", { key: b, style: { "--i": i } }, /*#__PURE__*/React.createElement("s", null, b), /*#__PURE__*/React.createElement("i", { "aria-hidden": "true" }, "\u2192"), /*#__PURE__*/React.createElement("b", null, CASE_BA.after[i]))
-    )
-    )
+    React.createElement("div", { className: "cx__ask reveal" }, /*#__PURE__*/
+    React.createElement("p", { className: "font-ko" }, /*#__PURE__*/React.createElement("b", null, "\uC2E4\uBB34 \uC0AC\uB840\uC758 \uC218\uD589 \uBC30\uACBD \xB7 \uAD6C\uC870 \xB7 \uACB0\uACFC\uB294 \uBE44\uACF5\uAC1C\uC785\uB2C8\uB2E4."), " \uCC44\uC6A9 \xB7 \uD611\uC5C5 \uAC80\uD1A0\uC5D0 \uD544\uC694\uD558\uC2DC\uBA74 \uBA54\uC77C\uB85C \uC694\uCCAD\uD574 \uC8FC\uC2ED\uC2DC\uC624. \uBAA9\uC801\uC5D0 \uB9DE\uCDB0 \uC815\uB9AC\uD574 \uD68C\uC2E0\uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
+    React.createElement("a", { className: "btn", href: AX_ASK_MAIL }, "\uC0C1\uC138 \uC790\uB8CC \uC694\uCCAD\uD558\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 }))
     ), /*#__PURE__*/
     React.createElement("p", { className: "cx__foot font-ko" }, /*#__PURE__*/React.createElement("span", { className: "cx__kind cx__kind--actual" }, "\uC2E4\uC81C \uC218\uD589"), " \uBC95\uBB34\uBC95\uC778\uC5D0\uC11C \uC9C1\uC811 \uC218\uD589(\uC790\uB8CC \uBE44\uACF5\uAC1C) ", /*#__PURE__*/React.createElement("span", { className: "cx__kind cx__kind--demo" }, "\uACF5\uAC1C \uC2DC\uC5F0"), " \uAC00\uC0C1 \uB370\uC774\uD130 \uC2DC\uC5F0 ", /*#__PURE__*/React.createElement("span", { className: "cx__kind cx__kind--future" }, "\uD5A5\uD6C4 \uD655\uC7A5"), " \uBBF8\uAD6C\uD604 \u2014 \uC138\uBD80 \uB9E5\uB77D\uC740 \uC0AC\uB840\uC9D1\uC5D0\uC11C."), /*#__PURE__*/
     React.createElement("p", { className: "cx__cta" }, /*#__PURE__*/React.createElement("a", { className: "btn", href: "cases.html" }, "\uC2E4\uBB34 \uC0AC\uB840\uC9D1 \uC804\uCCB4 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })))
@@ -835,11 +831,11 @@ const axcProof = (c) => {
 const HEX = [
 { id: "dom-01", ko: "AI 전략 · 문제정의", short: "AI 전략", en: "AI Strategy & Problem Framing", href: "cases.html#comp-analysis",
   line: "무엇을 먼저 하고, 무엇을 AI에 맡길지 정합니다",
-  wins: [["경기 OO구역 공익사업 보상자료 77장 구조화", "actual"], ["고객 메일 ‘급함’ 우선순위 기준 설계", "actual"]],
+  wins: [["법률 실무 자료 절차 · 쟁점 구조화(세부 비공개)", "actual"], ["업무 우선순위 기준 설계", "actual"]],
   badges: ["법무법인 전략기획실", "명지대 AI 데이터 매니지먼트 그랜드마스터"] },
 { id: "dom-02", ko: "AX 실행 · 업무자동화", short: "AX 실행", en: "AX Implementation", href: "#ax-desk",
   line: "반복되는 판단의 앞단을 시스템으로 옮깁니다",
-  wins: [["정비사업 AX 3종 · 급여명세서 자동 발송 — 사내 운영", "actual"], ["범용 AX 3종(C-1 ~ C-3) 구현 · 가상 벤치마크 검증", "demo"]],
+  wins: [["법률 AX 3종 공식 도입 · 반복 업무 자동화", "actual"], ["범용 AX 3종(C-1 ~ C-3) 구현 · 가상 벤치마크 검증", "demo"]],
   badges: ["SSAFY 13기", "서울대 AIED 4기"] },
 { id: "dom-03", ko: "데이터 · 정합성 검증", short: "데이터 검증", en: "Data Integrity & Verification", href: "#ax-c",
   line: "숫자는 원문과 대조되기 전까지 확정하지 않습니다",
@@ -983,8 +979,8 @@ const LECTURES = [
   who: "사내 자동화를 설계하는 실무자 · 개발 인접 직군",
   hours: "4시간",
   modules: ["도구 연결과 권한 경계 설계", "맥락 주입과 실패 시 폴백 설계", "사람이 승인해야 할 지점 정하기"],
-  basis: "GWS · NAVER WORKS API 연동 경험",
-  proof: { label: "고객 메일 자동 분류 시스템", href: "#ed-06" } },
+  basis: "업무도구 API 연동 · 사내 자동화 경험",
+  proof: { label: "법률 AI 전환 개요", href: "#ax-desk" } },
 
 /* ---- Track B — 도메인 적용 ---- */
 { id: "lec-05", n: "05", track: "domain", color: "var(--sky)", Icon: BarChart,
@@ -994,7 +990,7 @@ const LECTURES = [
   hours: "3시간 / 6시간(실습 포함)",
   modules: ["업무 흐름 진단과 병목 찾기", "자동화 우선순위 매트릭스", "사람이 남아야 할 판단의 자리"],
   basis: "법무법인 — 송무·사무 프로세스 혁신 실무",
-  proof: { label: "고객 메일 자동 분류 사례", href: "#ed-06" } },
+  proof: { label: "법률 AI 전환 개요", href: "#ax-desk" } },
 { id: "lec-06", n: "06", track: "domain", color: "var(--apple)", Icon: BarChart,
   title: "공공데이터로 시장을 읽는 법",
   lead: "공개된 데이터를 의사결정이 가능한 화면으로 바꾸는 과정을 처음부터 끝까지 다룹니다.",
@@ -1051,8 +1047,8 @@ const LECTURES = [
   who: "시행 · 정비사업 조합 실무 · 부동산 전략 담당자",
   hours: "4시간(데이터 실습)",
   modules: ["용적률·건폐율로 사업 규모 잡기", "분양가·공사비 민감도 분석", "보상 절차 읽기 — 감정평가 → 보상협의 → 재결"],
-  basis: "경기 OO구역 신도시 보상자료 분석(발표자료 77장) · 건국대 스마트건설",
-  proof: { label: "경기 OO구역 보상자료 분석", href: "#ax-desk" } }];
+  basis: "법률 실무 자료 구조화 · 건국대 스마트건설",
+  proof: { label: "법률 AI 전환 개요", href: "#ax-desk" } }];
 
 
 const LECTURE_BASIS = [
@@ -1081,7 +1077,7 @@ const CASES = [
   manual: "실지조사 절차와 감정평가·공간정보 관련 조문, 지목 28종을 교재로 읽고 외우던 학습.",
   auto: "3D로 옮긴 서울을 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 직접 수행하고, 조문 카드와 지목을 장소에서 수집.",
   judge: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지, 어느 조문을 어느 현장에 붙여야 기억되는지는 감정평가 실무를 알아야 설계할 수 있습니다." },
-{ n: "02", title: "고객 메일 자동 분류 시스템", tag: "구글 업무도구 연동 · 자동 분류",
+{ n: "02", title: "업무 메일 우선순위 분류", tag: "업무도구 연동 · 1차 분류",
   manual: "담당자가 메일함을 직접 확인하며 사안의 우선순위를 판단하던 업무.",
   auto: "메일이 들어오면 자동으로 모아 급한 순서대로 1차 분류.",
   judge: "무엇을 리스크로 볼지 정하는 건 결국 사람 몫이고, 그 기준은 법무 감각에서 나옵니다." }];
@@ -1246,7 +1242,7 @@ function FieldworkStrip() {
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
 { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 11)",
-  desc: "법률 AI 전환을 기획·구축 — 법령·규제 변화 관제 · 정비사업 총회결의 위험 검토 · 공사도급계약 변경 위험 분석 시스템을 만들고, 송무 담당자들과 역할 분담(반복 대조는 프로그램, 판단은 담당자)을 함께 정해 상급자 검수를 거쳐 공식 도입(전 구성원 사용). 정비사업 공공입찰·용역비 데이터 정기 수집·정형화(단가 비교 기준선), 경기 OO구역 신도시 보상자료 분석(발표자료 77장), 급여명세서 자동 발송 · 고객 메일 분류, 송무 지원(소장 편집 · 전자공탁 · 법원 외근)과 법률 콘텐츠 제작.", proof: "cases.html", proofLabel: "실무 사례집 보기" },
+  desc: "법률 AI 전환을 기획 · 구축해 법률 AX 3종을 공식 도입했고(반복 대조는 프로그램, 판단은 담당자), 반복 운영 업무 자동화와 실무 데이터 구조화를 맡았습니다. 수행 내용의 세부는 비공개이며, 필요하시면 개인 메일로 안내드립니다.", proof: "cases.html", proofLabel: "실무 사례 개요" },
 { id: "tl-krema-intern", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) — 서울시 매력일자리 3기 교육생 (2026. 4 ~ 6)",
   desc: "서울시 매력일자리 3기 교육생으로 AI 활용 마케팅기획자 양성과정에 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인에 입사했습니다." },
 { id: "tl-rei-day", group: "public", year: "2026", color: "var(--pink)", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
@@ -1576,18 +1572,16 @@ const EDITIONS = [
   desc: "청약홈 OpenAPI로 분양정보·지역별 경쟁률·당첨자 가점 통계를 모으고, AI 당첨 확률 계산기와 청약 핫플레이스 지도를 더한 시장 대시보드.",
   status: "Vercel 배포 · 데모 종료", cta: "공개 데모 종료", url: "", tags: ["청약홈 OpenAPI", "Dashboard", "Data Viz"],
   point: "시장 판단에 필요한 지표만 골라 나란히 배치 — 무엇을 병렬할지가 곧 분석의 설계." },
-{ n: "06", color: "var(--apple)", Icon: Cpu, title: "고객 메일 자동 분류 시스템\n— 급한 메일부터 알려 줍니다",
-  desc: "회사로 들어오는 고객 메일을 자동으로 모아 '지금 답할 것 · 오늘 안에 볼 것 · 광고처럼 넘겨도 되는 것'으로 나눠 보여 주는 업무 화면. 담당자는 위에서부터 차례로 처리하면 됩니다.",
-  status: "Vercel 배포 완료", cta: "시스템 바로가기", url: "https://mail-dashboard-blue-six.vercel.app", tags: ["구글 업무도구 연동", "자동 분류", "업무 화면"],
-  work: [["문제", "담당자가 메일함을 직접 열어 보며 무엇부터 답할지 판단하던 업무"], ["바꾼 흐름", "메일이 들어오면 자동으로 모아 '지금 답할 것 · 오늘 안에 볼 것 · 넘겨도 되는 것'으로 1차 분류"],
-  ["내 역할", "분류 기준 설계 · 시스템 구현"], ["상태", "Vercel 배포 — 업무 화면 공개"]],
-  group: "enterprise-systems", origin: "organizational", usage: "professional", point: "무엇을 '급함'으로 볼지 기준은 사람이 정하고, 1차 분류만 컴퓨터에 맡겼습니다." },
-{ n: "07", color: "var(--apple)", Icon: Mail, title: "네이버웍스 메일 연동\n급여명세서 자동 발송 프로그램",
-  desc: "네이버웍스(NAVER WORKS) 메일 API와 연동하여 급여명세서의 생성과 발송을 자동화한 사내 업무 프로그램. 반복되던 급여 명세 발송 절차를 표준화하여 처리 시간을 단축하고 오류 가능성을 축소.",
-  status: "사내 운영 적용", cta: "사내 운영 · 비공개", url: "", tags: ["NAVER WORKS", "메일 자동화", "업무 자동화"],
-  work: [["문제", "급여명세서를 사람이 만들고 한 명씩 보내던 반복 절차"], ["바꾼 흐름", "네이버웍스 메일 API로 명세서 생성과 발송을 자동화하고 절차를 표준화"],
-  ["내 역할", "API 연동 · 발송 자동화 구현"], ["상태", "사내 운영 적용"], ["공개 범위", "급여 정보를 다루어 화면과 코드는 비공개"]],
-  group: "enterprise-systems", origin: "organizational", usage: "professional", point: "반복되던 발송 절차를 표준화해 처리 시간을 줄이고 오류 가능성을 축소." }];
+{ n: "06", color: "var(--apple)", Icon: Cpu, title: "업무 메일 우선순위 분류\n— 급한 것부터 보이게",
+  desc: "들어오는 업무 메일을 우선순위로 1차 분류하는 방향의 실무 도구. 화면 · 기준 · 결과는 비공개이며 메일로 요청하시면 개별 안내드립니다.",
+  status: "법무법인 실무 · 비공개", cta: "세부 비공개 · 메일로 요청", url: "", tags: ["업무도구 연동", "1차 분류"],
+  work: [["방향", "메일함 직접 확인 → 우선순위 1차 분류로"], ["내 역할", "분류 기준 설계 · 구현"], ["공개 범위", "세부 비공개 — 요청 시 개별 안내"]],
+  group: "enterprise-systems", origin: "organizational", usage: "professional", point: "기준은 사람이 정하고, 1차 분류만 컴퓨터에 맡기는 방향." },
+{ n: "07", color: "var(--apple)", Icon: Mail, title: "반복 발송 업무 자동화\n— 사내 운영 적용",
+  desc: "사내 메일 연동으로 반복되던 문서 발송 절차를 자동화 · 표준화한 업무 프로그램. 세부 구조와 결과는 비공개입니다.",
+  status: "사내 운영 적용 · 비공개", cta: "세부 비공개 · 메일로 요청", url: "", tags: ["메일 연동", "업무 자동화"],
+  work: [["방향", "수작업 반복 발송 → 표준화 · 자동 발송으로"], ["내 역할", "연동 · 자동화 구현"], ["공개 범위", "세부 비공개 — 요청 시 개별 안내"]],
+  group: "enterprise-systems", origin: "organizational", usage: "professional", point: "반복 절차를 표준화해 사람은 예외만 보도록." }];
 
 
 /* 어디에 보이는가 — 번호(n)가 곧 영구 id(#ed-NN)다. 화면 순서가 바뀌어도 링크는 그대로 이어진다.
@@ -2363,11 +2357,11 @@ function Sys06In() {
 }
 
 const AX_SUPPORT = [
-{ id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "경기 OO구역 신도시 보상자료 분석", kind: "분석 · 발표 자료 77장 — 소프트웨어 시스템이 아닙니다",
-  desc: "보상 관련 발표자료 77장을 만들며 감정평가 → 보상협의 → 재결로 이어지는 절차와 쟁점을 정리했습니다.",
+{ id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "공익사업 실무 자료 구조화", kind: "분석 · 발표 자료 — 세부 비공개",
+  desc: "감정평가 → 보상협의 → 재결로 이어지는 절차와 쟁점을 구조화했습니다.",
   steps: [["필지 확인", "Parcel"], ["감정평가 자료", "Appraisal"], ["보상협의", "Consultation"], ["재결", "Adjudication"]] },
-{ id: "ed-07", tag: "실무 02 · Practice", title: "NAVER WORKS Payroll", ko: "네이버웍스 급여명세서 자동 발송", kind: "사내 운영 · 급여 정보를 다루어 화면과 코드는 비공개",
-  desc: "네이버웍스 메일 API로 급여명세서의 생성과 발송을 자동화해, 반복되던 발송 절차를 표준화했습니다.",
+{ id: "ed-07", tag: "실무 02 · Practice", title: "Dispatch Automation", ko: "반복 발송 업무 자동화", kind: "사내 운영 · 세부 비공개",
+  desc: "반복되던 발송 절차를 자동화 · 표준화했습니다.",
   steps: [["명세서 준비", "Prepare"], ["표준 양식", "Standardize"], ["메일 발송", "Send"], ["처리 완료", "Complete"]] }];
 
 const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -2921,7 +2915,7 @@ function PolicySection() {
 /* 성장 경로 — 연대순 목록 위에, 다루는 문제의 복잡도로 본 다섯 단계. 마지막 단계는 '지향'으로 따로 표시 */
 const GROWTH = [
 { ko: "기술을 학습하다", en: "Learn", ev: "삼성청년SW·AI아카데미(SSAFY) 13기 이수(2025) · 서울대 AIED 4기 수료 · KREMA 상담 RAG 실습 · 건국대 스마트건설기술교육 · 서울 핀테크 아카데미 14기 수료 · 명지대 AI 데이터 매니지먼트 전 과정 수료(그랜드마스터)", href: "#tl-ssafy" },
-{ ko: "조직의 문제를 해결하다", en: "Solve", ev: "법무법인 — 정비사업 AX 3종 · 급여명세서 자동 발송 · 고객 메일 자동 분류 · 보상자료 77장", href: "#ax-desk" },
+{ ko: "조직의 문제를 해결하다", en: "Solve", ev: "법무법인 — 법률 AX 3종 공식 도입 · 반복 업무 자동화 · 실무 데이터 구조화(세부 비공개)", href: "#ax-desk" },
 { ko: "독립 제품으로 넓히다", en: "Build", ev: "집캐치 · 법조시장 한눈에 · Atelier AX · 국정 한눈에 — 직접 기획 · 개발 · 배포", href: "#tools" },
 { ko: "제도와 정책의 현장에 서다", en: "Engage", ev: "국민 대토론회 정책 제안 발표 · 서초청년네트워크 부위원장 · 정책 간담회 · 공론장", href: "#policy" },
 { ko: "더 무거운 결정의 영역으로", en: "Direction", ev: "기술 구현 · 법률 · 부동산의 산업 이해 · 제도에 대한 이해를 함께 갖추고, 결과에 책임지는 결정을 다루는 자리 — 앞으로의 방향입니다.", href: "#composite", aim: true }];
@@ -3165,7 +3159,7 @@ function Lectures() {
  * 오른쪽 사진이 프로필 → 발표 → 청년의날 순으로 바뀐다. 좁은 화면·모션 최소화 환경에서는 일반 배치. */
 /* 소개 — 서술 문단 대신 [문제 → 설계] 한 줄 + 실적 배지 + 구분 라벨 */
 const ABOUT_SCAN = [
-["반복 송무 → 정비사업 AX 3종 · 급여명세서 자동 발송", "사내 운영", "actual"],
+["반복 송무 → 법률 AX 3종 · 업무 자동화", "공식 도입", "actual"],
 ["필요한 도구 → 직접 만들어 배포(집캐치 · Trial Brief · 범용 AX)", "공개 배포", "demo"],
 ["현장의 문제 → 국민 대토론회 정책 제안 · 발표", "자산분과 1위", "actual"]];
 
