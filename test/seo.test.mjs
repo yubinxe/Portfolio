@@ -200,7 +200,7 @@ test("sameAs 와 화면의 공식 채널 링크가 일치하고 제3자 기사�
 test("결과물마다 WebApplication 노드가 있고 creator 가 Person @id 를 가리킨다", () => {
   const graph = ldBlocks(read("index.html"))[0]["@graph"];
   const apps = graph.filter((n) => n["@type"] === "WebApplication");
-  assert.ok(apps.length >= 5, "결과물 노드 " + apps.length);
+  assert.ok(apps.length >= 4, "결과물 노드 " + apps.length); // V31: 법무법인 업무 화면(메일 분류)은 비공개로 내림
   for (const a of apps) {
     assert.equal(a.creator["@id"], SITE + "#person", a.name);
     assert.ok(read("sections.jsx").includes(a.url.replace(/\/$/, "")) || read("index.html").split("<body")[1].includes(a.url.replace(/\/$/, "")), a.url + " 가 화면에 없음");
