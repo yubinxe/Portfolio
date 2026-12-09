@@ -1879,12 +1879,16 @@ function AtelierSection() {
   );
 }
 
+/* V28 — AX 는 개요만 공개(이름 · 한 줄 · 구분). 구조 · 시연 · 검증 수치 · 실무 상세는 메일 요청으로 개별 회신.
+ * 아래 Sys01–06 · AXCWindow · TrialBriefFeature · 실무 칸은 코드만 남기고 화면에는 올리지 않는다 */
+const AX_ASK_MAIL = "mailto:yubin120866@gmail.com?subject=" + encodeURIComponent("[AX 상세 자료 요청] 김유빈 포트폴리오")
+  + "&body=" + encodeURIComponent("소속 · 성함:\n관심 있는 시스템:\n요청 목적(채용 · 협업 · 자문 등):\n");
+const AX_BRIEF_GROUPS = [
+  { k: "A", ko: "실무 적용", sub: "법무법인 경국 · 2026. 6 – 11 · 사내 구축 · 공식 도입", items: () => AX_SYSTEMS.filter((x) => x.group === "A").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id]).concat([["", "급여명세서 자동 발송 · 고객 메일 분류", "Operations", "ax-ops"]]) },
+  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 — 경국에서 도입 · 운영한 시스템이 아닙니다", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
+  { k: "C", ko: "범용 AX 확장", sub: AX_C_LABEL, items: () => AX_C.map((c) => [c.code, c.ko, c.en.split(" · ")[0], "ax-" + c.id]) },
+];
 function AXCommand() {
-  const sec = React.useRef(null), stage = React.useRef(null);
-  const near = useNear(sec);
-  const city = useScripts(near, [AX_ASSETS.city]);
-  const lax = useScripts(near, [AX_ASSETS.data, AX_ASSETS.domain]);
-  const [sys, setSys] = React.useState(0);
   const [adminData, setAdminData] = React.useState(null);
   React.useEffect(() => {
     const sync = () => setAdminData(window.ykAdmin && window.ykAdmin.isUnlocked() ? window.ykAdmin.getData() : null);
@@ -1892,134 +1896,49 @@ function AXCommand() {
     window.addEventListener("yk:admin-change", sync);
     return () => window.removeEventListener("yk:admin-change", sync);
   }, []);
-  React.useEffect(() => {
-    /* #ax-evidence 같은 깊은 링크로 들어오면 그 시스템을 고른다 */
-    const pick = () => {
-      const h = location.hash;
-      const i = AX_SYSTEMS.findIndex((x) => "#" + x.id === h);
-      if (i > -1) setSys(i);
-      else if (h === "#ax-c") setSys(AX_SYSTEMS.length);
-      else { const j = AX_C.findIndex((c) => "#ax-" + c.id === h); if (j > -1) setSys(AX_SYSTEMS.length + j); }
-    };
-    pick(); window.addEventListener("hashchange", pick);
-    return () => window.removeEventListener("hashchange", pick);
-  }, []);
-  const isC = sys >= AX_SYSTEMS.length;
-  const cur = isC ? null : AX_SYSTEMS[sys];
-  const Demo = isC ? null : [Sys01, Sys02, Sys03, Sys04, Sys05, Sys06][sys];
   return (
-    <AXReady.Provider value={{ city, lax }}>
-    <section id="ax-desk" ref={sec} className="axc" aria-labelledby="axc-title">
+    <section id="ax-desk" className="axc axc--brief" aria-labelledby="axc-title">
       <div className="wrap axc__wrap">
         <header className="axc__mast">
-          <p className="axc__k font-ko">03 법무법인 경국 · 법률 AI 전환 <span className="font-sans" lang="en">Legal AX · Six Systems</span></p>
-          <h2 id="axc-title" className="axc__title"><span className="font-ko">법률 실무를 이해하고,<br />업무의 구조를 바꾸는 AX</span><span className="font-serif" lang="en">Legal Operations · Evidence Intelligence · Contract Review · Workflow Automation</span></h2>
+          <p className="axc__k font-ko">03 법률 AI 전환 · AX <span className="font-sans" lang="en">Legal AX · Overview</span></p>
+          <h2 id="axc-title" className="axc__title"><span className="font-ko">법률 실무를 이해하고,<br />업무의 구조를 바꾸는 AX</span><span className="font-serif" lang="en">Legal Operations · AI Transformation</span></h2>
           <div className="axc__lead font-ko">
-            <p>정비사업 실무의 AX 를 송무 · 정보 탐색 · 범용 기업 운영으로 넓힙니다. <b>최종 법률 판단은 변호사가 내립니다.</b></p>
+            <p>정비사업 법률 실무의 AX 를 설계 · 구축해 공식 도입했고, 송무 · 정보 탐색 · 기업 운영으로 넓힌 시연을 개인적으로 구현했습니다. 이 페이지에는 개요만 싣습니다.</p>
           </div>
-          <ul className="axc__states font-ko" aria-label="실적 상태 구분">
-            <li><b className="axc__st axc__st--a">A</b><span><strong>사내 실무 적용</strong> 정비사업 AX 3종(01–03 · 사내 구축 · 화면 비공개) · 급여명세서 자동 발송(사내 운영 적용) · 고객 메일 자동 분류(업무 화면 배포)</span></li>
-            <li><b className="axc__st axc__st--b">B</b><span><strong>개인 구현 · 공개 시연</strong> 법률 AX 3종(04–06) — 가상 사건으로 직접 써 보는 시연. 경국에서 도입 · 운영한 시스템이 아닙니다</span></li>
-            <li><b className="axc__st axc__st--c">C</b><span><strong>범용 AX 확장 3종</strong> 데이터 교차검증 · 인바운드 트리아지 · 의사결정 메모 팩트체크 — {AX_C_LABEL}</span></li>
-          </ul>
         </header>
-
-        <TrialBriefFeature />
         {adminData && (
           <div className="axc__admin-bar font-ko" role="region" aria-label="관리자 해금 실무 데이터 요약">
-            <div>
-              <b>GALERIE PRIVÉE UNLOCKED · GYUNGGOOK 실무 아카이브</b><br />
-              <span>사내 NAS {adminData.kpis.totalFiles.toLocaleString()} 파일 ({adminData.kpis.totalGb} GB · {adminData.kpis.totalChunks.toLocaleString()} FTS5 청크) · 상업 코퍼스 {adminData.kpis.corpusDocs}건</span>
-            </div>
+            <div><b>GALERIE PRIVÉE UNLOCKED</b><br /><span>비공개 실무 아카이브가 열려 있습니다.</span></div>
             <div className="axc__admin-btns">
-              <button type="button" onClick={() => { window.location.href = "vault.html?v=2"; }}>전시관 입장 (Galerie Privée) →</button>
+              <button type="button" onClick={() => { window.location.href = "vault.html"; }}>전시관 입장 →</button>
               <button type="button" onClick={() => window.ykAdmin && window.ykAdmin.lock()}>잠금</button>
             </div>
           </div>
         )}
-        <p className="axc__count font-ko"><b>AX 시스템 6종</b> = 경국 실무 기반 3종 + 개인 공개 시연 3종 <span>범용 AX 확장 3종(C)과 ‘16개 결과물’은 따로 셉니다.</span></p>
-        <div className="axc__console">
-          <nav className="axc__nav" aria-label="AX 6대 시스템 고르기">
-            {AX_GROUPS.map((g) => (
-              <div key={g.k} className={"axc__grp axc__grp--" + g.k.toLowerCase()}>
-                <p className="axc__gh font-ko"><b className={"axc__st axc__st--" + g.k.toLowerCase()}>{g.k}</b><span><strong>{g.ko}</strong><em>{g.sub}</em></span></p>
-                <ol>
-                  {AX_SYSTEMS.map((x, i) => x.group !== g.k ? null : (
-                    <li key={x.id} id={x.id}>
-                      <button type="button" aria-pressed={i === sys} onClick={() => setSys(i)}>
-                        <b className="font-serif">{x.number}</b>
-                        <span><strong className="font-ko">{x.koreanTitle}</strong><em className="font-sans" lang="en">{x.englishName}</em><i className="font-ko">{AX_STATUS_KO[x.implementationStatus]}</i></span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-            <div className="axc__grp axc__grp--c" id="ax-c">
-              <p className="axc__gh font-ko"><b className="axc__st axc__st--c">C</b><span><strong>범용 AX 확장 3종</strong><em>데이터 · 운영 · 기획 — 가상 벤치마크 검증</em></span></p>
+        <div className="axb" id="trial-brief">
+          {AX_BRIEF_GROUPS.map((g) => (
+            <div key={g.k} className={"axb__col axb__col--" + g.k.toLowerCase()}>
+              {g.k === "C" && <span id="ax-c" className="axb__anchor" aria-hidden="true" />}
+              <p className="axb__h font-ko"><b className={"axc__st axc__st--" + g.k.toLowerCase()}>{g.k}</b><span><strong>{g.ko}</strong><em>{g.sub}</em></span></p>
               <ol>
-                {AX_C.map((c, j) => (
-                  <li key={c.code} id={"ax-" + c.id}>
-                    <button type="button" aria-pressed={sys === AX_SYSTEMS.length + j} onClick={() => setSys(AX_SYSTEMS.length + j)}>
-                      <b className="font-serif">{c.code}</b>
-                      <span><strong className="font-ko">{c.ko}</strong><em className="font-sans" lang="en">{c.en.split(" · ")[0]}</em><i className="font-ko">개인 구현 · 공개 시연</i></span>
-                    </button>
-                  </li>
+                {g.items().map(([n, t, en, id]) => (
+                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong><em className="font-sans" lang="en">{en}</em></span></li>
                 ))}
               </ol>
             </div>
-          </nav>
-
-          {isC ? <AXCWindow c={AX_C[sys - AX_SYSTEMS.length]} /> : (
-          <div className="axc__main" ref={stage}>
-            <header className="axc__mh">
-              <p className="font-sans"><b>{cur.number}</b> {cur.englishName}<span className={"axc__tag axc__tag--" + cur.group.toLowerCase() + " font-ko"}>{AX_STATUS_KO[cur.implementationStatus]}</span></p>
-              <h3 className="font-ko">{cur.koreanTitle}</h3>
-              <p className="axc__line font-ko">{cur.line}</p>
-              <p className="axc__badges font-ko">{cur.badges.map((b) => <span key={b}>{b}</span>)}<i className={"cx__kind cx__kind--" + (cur.group === "A" ? "actual" : "demo")}>{cur.group === "A" ? "실제 수행" : "개인 공개 시연"}</i></p>
-            </header>
-            <div className="axc__demo-box">
-              <Demo key={cur.id} sys={cur} />
-            </div>
-            <details className="axc__more font-ko" key={cur.id}>
-              <summary>문제에서 판단까지 4단계 · 조작 방법</summary>
-              <p className="axc__how">{cur.interaction}</p>
-              <ol className="axc__story" aria-label={cur.koreanTitle + " — 문제에서 판단까지"}>
-                <li><b>01 발견한 문제</b>{cur.problem}</li>
-                <li><b>02 설계한 구조</b>{cur.solution}</li>
-                <li><b>03 실제 구현</b>{cur.built}</li>
-                <li><b>04 사람에게 남는 판단</b>{cur.human}</li>
-              </ol>
-            </details>
-            <p className="axc__links font-ko">
-              {cur.group === "B"
-                ? <a className="axc__go" href={cur.demoPath}>상세 시연에서 직접 써 보기 <ArrowUpRight size={15} /></a>
-                : cur.demoPath ? <a className="axc__go axc__go--ghost" href={cur.demoPath}>개인 공개 시연에서 같은 가상 계약을 조항별로 보기 <ArrowUpRight size={15} /></a> : null}
-              <span>{cur.group === "A" ? "사내 구축 시스템 — 실제 화면 · 자료 비공개, 위 시연은 가상" : "모든 사건 · 문서는 가상 자료 — 실제 의뢰인 정보 없음"}</span>
-              {cur.group === "A" && <a className="axc__vault" href="vault.html">비공개 기록 열람실(암호) →</a>}
-            </p>
+          ))}
+        </div>
+        <aside className="axb__ask" aria-labelledby="axb-ask-t">
+          <div>
+            <p className="axb__ask-k font-sans">Detailed materials on request</p>
+            <h3 id="axb-ask-t" className="font-ko">자세한 내역은 메일로 요청해 주십시오.</h3>
+            <p className="font-ko">구축 배경 · 시스템 구조 · 검증 결과 · 시연 화면은 요청하신 목적에 맞춰 정리해 회신드리겠습니다.</p>
           </div>
-          )}
-        </div>
-
-        <header className="axc__subhead">
-          <h3 className="font-ko">법무법인 경국에서 맡은 실무 <span className="font-sans" lang="en">Practical Execution</span></h3>
-        </header>
-        <div className="axc__practice">
-          <PracticeComp item={AX_SUPPORT[0]} />
-          <PracticePayroll item={AX_SUPPORT[1]} ed={edOf("07")} />
-        </div>
-        <OpsMail e={edOf("06")} />
-        <a className="axc__lax" href="legal-ax.html">
-          <span className="axc__st axc__st--b font-sans">B</span>
-          <span className="axc__lax-t"><small className="font-ko">개인 구현 공개 시연 · 모든 사건과 문서는 가상 자료</small><strong className="font-ko">법률 AX 업무체계 직접 살펴보기</strong>
-            <em className="font-ko">송무기록 분석 · 계약 변경 비교 · 법령 · 문서 근거 탐색 · 사건 진행 관리 — 민사 · 형사 · 가사 · 기업 · 노동 · 행정 · 정비사업 일곱 분야</em></span>
-          <ArrowUpRight size={20} />
-        </a>
-        <p className="axc__note font-ko">의뢰인 · 사건 정보와 사내 화면은 공개하지 않습니다.</p>
+          <a className="axb__btn font-ko" href={AX_ASK_MAIL}>상세 자료 요청하기 <ArrowUpRight size={16} /></a>
+        </aside>
+        <p className="axc__note font-ko">의뢰인 · 사건 정보와 사내 화면은 공개하지 않습니다. 최종 법률 판단은 변호사가 내립니다.</p>
       </div>
     </section>
-    </AXReady.Provider>
   );
 }
 /* C — 범용 AX 확장 3종. 콘솔에서 고르면 그 자리에서 실제 앱이 창(iframe)으로 뜬다. 수치 칸은 AX_C(=ax/eval-report.json) 그대로 */
