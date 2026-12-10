@@ -846,7 +846,7 @@ const HEX = [
     badges: ["KREMA 3기", "분양대행자 자격", "건국대 스마트건설"] },
   { id: "dom-07", ko: "제품 기획 · 단독 배포", short: "제품·배포", en: "Product & Shipping", href: "#tools",
     line: "필요한 도구는 혼자 끝까지 만들어 배포합니다",
-    wins: [["집캐치 — 한국경제 · 중앙일보 실명 소개", "demo"], ["법조시장 한눈에 · Atelier AX · 국정 한눈에", "demo"]],
+    wins: [["집캐치 — 한국경제 · 중앙일보 실명 소개", "demo"], ["법조시장 한눈에 · Atelier AX · 국정 상황판", "demo"]],
     badges: ["React", "Vercel", "공공데이터 API"] },
   { id: "dom-05", alias: ["dom-04"], ko: "정책 · 소통 · 거버넌스", short: "정책·소통", en: "Policy, Communication & Governance", href: "#policy",
     line: "현장의 문제를 제도의 언어로 옮깁니다",
@@ -1242,8 +1242,6 @@ function FieldworkStrip() {
 const TRAJECTORY = [
   { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 11)",
     desc: "법률 AI 전환을 기획 · 구축해 법률 AX 3종을 공식 도입했고(반복 대조는 프로그램, 판단은 담당자), 반복 운영 업무 자동화와 실무 데이터 구조화를 맡았습니다. 수행 내용의 세부는 비공개이며, 필요하시면 개인 메일로 안내드립니다.", proof: "cases.html", proofLabel: "실무 사례 개요" },
-  { id: "tl-krema-intern", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) — 서울시 매력일자리 3기 교육생 (2026. 4 ~ 6)",
-    desc: "서울시 매력일자리 3기 교육생으로 AI 활용 마케팅기획자 양성과정에 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인에 입사했습니다." },
   { id: "tl-rei-day", group: "public", year: "2026", color: "var(--pink)", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
     desc: "한국부동산경제단체연합회가 주최하고 한국공인중개사협회가 주관한 제11회 부동산산업의 날(2026. 11. 11 · 서울 강남구 건설회관)에서 한국부동산마케팅협회(KREMA) 홍보부스에 참여해 직접 개발한 집캐치를 발표 · 시연하고 내빈을 응대했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다", proof: "gallery.html#rei-day", proofLabel: "행사 현장 보기" },
   { id: "tl-seoripul-reporter", group: "public", year: "2026", color: "var(--sky)", title: "서초구 제5기 서리풀기자단 — 취재 · 기사 작성",
@@ -1272,16 +1270,19 @@ const TRAJECTORY = [
     desc: "국무조정실 온라인 청년참여단으로서 청년 정책 과제에 대한 의견 수렴과 정책 제안에 참여하며, 온라인 공론장을 통해 청년 세대의 목소리를 정부 정책 과정에 전달." },
   { id: "tl-myongji", group: "edu", year: "2026", color: "var(--apple)", title: "명지대학교 AI 데이터 매니지먼트 과정 — 트랙 1·2·3·4 전 과정 수료 · 그랜드마스터 배지",
     desc: "AI 데이터 매니지먼트 과정의 네 개 트랙을 모두 수료해, 전 과정을 마친 수강생에게 주는 그랜드마스터 배지를 받았습니다." },
-  { id: "tl-claude-rag", group: "edu", year: "2026", color: "var(--lilac)", title: "한국부동산마케팅협회(KREMA) — ‘클로드 코드로 완성하는 상담 RAG 챗봇 구축’ 실습 교육 이수 (2026. 7. 25 · 1일 6시간)",
-    desc: "문서 검색 · 벡터 DB · 서버리스 RAG API · 상담 화면을 하나로 잇는 구축 실습입니다. 부동산 상담이라는 도메인에 검색증강생성(RAG)을 연결해 본 교육으로, KREMA AI 마케팅 기획자 양성 3기와는 별개입니다." },
   { id: "tl-konkuk", group: "edu", year: "2026", color: "var(--butter)", title: "건국대학교 × 한국건설기술인협회 — 2026 스마트건설기술교육 이수 (2026. 6. 29 – 7. 3 · 5일 35시간)",
     desc: "건국대학교 대학일자리플러스사업단과 한국건설기술인협회가 함께 연 프로그램에서 BIM · 스마트 건설안전 · 드론 · 건설로봇을 현업 전문가와 연구자에게 배웠습니다. 건설산업의 데이터와 현장 기술을 이해하기 위한 교육이며, 법정 건설기술인 의무교육이 아닙니다." },
   { id: "tl-seoul-press", group: "public", year: "2026", color: "var(--apple)", title: "서울시민기자단 취재기자 활동",
     desc: "공공 영역의 미디어 콘텐츠를 구성·편집하고 시정(市政) 현안을 분석하여 정책 제안 과정에 참여." },
-  { id: "tl-fintech", group: "edu", year: "2026", color: "var(--lilac)", title: "서울 핀테크 아카데미 14기 — 트랙 2·3 수료 (2026. 11. 7)",
+  { id: "tl-fintech", group: "edu", year: "2026", color: "var(--lilac)", title: "서울 핀테크 아카데미 14기 수료 (2026. 11. 7)",
     desc: "서울특별시와 금융 교육기관이 협약해 운영하고 금융투자협회 금융투자교육원이 진행하는 핀테크 전문교육을 약 11주 동안 금 · 토요일에 이어 들었습니다. 금융 · 디지털 서비스의 구조와 산업을 이해하는 범위를 넓힌 과정입니다." },
-  { id: "tl-krema", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) AI 마케팅 기획자 양성 과정 3기 수료",
-    desc: "인공지능 기반의 부동산 시장 데이터 분석과 표적 세그먼트 도출을 학습하고, 매체별 디지털 마케팅 전략 수립 및 자동화 설계 역량을 습득." },
+  { id: "tl-krema", group: "edu", year: "2026", color: "var(--pink)", title: "한국부동산마케팅협회 (KREMA) — AI 마케팅 기획자 양성 과정 3기 수료 · 월례 세미나",
+    desc: "부동산 시장 데이터 분석과 표적 세그먼트 도출, 매체별 디지털 마케팅 전략과 자동화 설계를 배웠습니다. 수료 뒤에도 협회의 월례 세미나에 매달 빠짐없이 참석하며 배움을 잇고 있습니다.",
+    sub: [
+      ["tl-krema-intern", "AI 마케팅 기획자 양성 과정 3기 수료", "2026. 4 – 6", "서울시 매력일자리 3기 교육생으로 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 법무법인에 입사했습니다."],
+      ["tl-claude-rag", "‘클로드 코드로 완성하는 상담 RAG 챗봇 구축’ 실습 이수", "2026. 7. 25 · 1일 6시간", "문서 검색 · 벡터 DB · 서버리스 RAG API · 상담 화면을 하나로 잇는 구축 실습입니다."],
+      ["tl-krema-seminar", "KREMA 월례 세미나", "매월 · 빠짐없이 참석", "협회가 매달 여는 세미나에 꾸준히 참석해 업계의 흐름을 따라가고 있습니다."],
+    ] },
   { id: "tl-snu-aied", group: "edu", year: "2026", color: "var(--sky)", title: "서울대학교 AI 교육 전문가 과정 (AIED) 4기 수료",
     desc: "인공지능 메커니즘의 비즈니스 도메인 최적화 적용, 구조화된 프롬프트 엔지니어링 아키텍처의 이해와 교수법 체화." },
   { id: "tl-ssafy", group: "edu", year: "2025", color: "var(--lilac)", title: "삼성청년SW·AI아카데미(SSAFY) 13기 이수",
@@ -1368,13 +1369,32 @@ function FieldDiary() {
 const TRAJ_GROUPS = [
   { key: "work", en: "Professional", ko: "실무 경력", open: true },
   { key: "edu", en: "AI · Data & Technical Education", ko: "AI · 데이터 · 기술 전문교육", open: true,
-    order: ["tl-myongji", "tl-fintech", "tl-claude-rag", "tl-snu-aied", "tl-krema", "tl-krema-intern", "tl-konkuk", "tl-ssafy", "tl-osz-tiem"] },
+    order: ["tl-myongji", "tl-fintech", "tl-snu-aied", "tl-krema", "tl-konkuk", "tl-ssafy", "tl-osz-tiem"] },
   { key: "public", en: "Leadership & Public", ko: "리더십 · 대외활동", open: false },
   { key: "honor", en: "Honors", ko: "수상 · 표창", open: true },
 ];
 
 /* 연혁은 항상 최신순 — "Now" 가 맨 위 */
 const tlYear = (e) => (e.year === "Now" ? 9999 : Number(e.year) || 0);
+
+/* V32 — 같은 기관의 여러 기록은 한 줄로 묶고, 눌러서 펼친다. 하위 기록의 id 로 들어오면 저절로 펼친다 */
+function TlSub({ e }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const go = () => { const h = decodeURIComponent((location.hash || "").slice(1)); if (h && e.sub.some((x) => x[0] === h) && ref.current) { ref.current.open = true; const t = document.getElementById(h); if (t) t.scrollIntoView({ block: "center" }); } };
+    go(); window.addEventListener("hashchange", go); return () => window.removeEventListener("hashchange", go);
+  }, []);
+  return (
+    <details className="tl-sub" ref={ref}>
+      <summary className="font-ko"><span>세부 기록 {e.sub.length}건</span><i aria-hidden="true" /></summary>
+      <ol>
+        {e.sub.map(([id, t, d, x]) => (
+          <li key={id} id={id}><b className="font-ko">{t}</b><span className="tl-sub__d font-sans">{d}</span><p className="font-ko">{x}</p></li>
+        ))}
+      </ol>
+    </details>
+  );
+}
 
 function TlRows({ rows }) {
   return (
@@ -1389,6 +1409,7 @@ function TlRows({ rows }) {
               {e.tag && <span className="tl-tag font-sans">{e.tag}</span>}
             </h3>
             <p className="font-ko">{e.desc}</p>
+            {e.sub && <TlSub e={e} />}
             {e.proof && <a href={e.proof} className="tl-proof font-sans">{e.proofLabel || "상장 원본 보기"} <ArrowUpRight size={13} /></a>}
           </div>
         </div>
@@ -1531,7 +1552,7 @@ const EDITIONS = [
     desc: "개인사업자로 운영하는 독립 AX 컨설팅 스튜디오 아뜰리에 AX의 자사 시연 제품. AI 직원에게 업무를 배정하고, 실행 과정을 실시간으로 관찰하고, 산출물을 검증·승인하는 관제 대시보드. 라이브·업무·승인·인력·성과 5개 화면에서 도구 호출(웹 검색·파일 수정·코드 실행)과 하위 에이전트 위임·업무 인계, 정책 차단, 결재 대기를 사람이 일하는 사무실처럼 보여 준다. 서버 없이 브라우저 안에서만 도는 공개 시연 모드를 함께 제공. 2.0에서는 아이디어를 설명하면 AI 팀(기획·디자인·개발·검수)이 6단계로 일하는 과정을 쉬운 말로 보여 주고 범위·설계·검토·공개 4곳에서 사용자 승인을 받는 ‘프로젝트 스튜디오’를 더했다.",
     status: "Vercel 배포 완료", cta: "관제 화면 보기", url: "https://atelier-ax.vercel.app/performance/", tags: ["AI Agent 관제", "프로젝트 스튜디오", "승인 워크플로"],
     group: "everyday-tools", origin: "independent", usage: "personal", point: "에이전트가 한 일을 사람이 검증·승인해야 끝나는 구조 — 시연 모드의 가상 활동은 실제 성과 지표에 합산하지 않는다." },
-  { n: "12", color: "var(--sky)", Icon: LayoutGrid, title: "국민용 국정 상황판\n국정 한눈에",
+  { n: "12", color: "var(--sky)", Icon: LayoutGrid, title: "국민용 국정 브리핑\n국정 상황판",
     desc: "대통령 동정·대통령실·정부 정책·국무회의와 국회, 증시·환율·부동산·산업까지 국정과 경제를 한 화면에 모은 상황판. 공개 뉴스 RSS와 시세를 서버리스 함수가 모아 섹션별로 배정하고, 중복 기사를 걸러 언론사 원문 사진과 함께 보여준다. 섹션 필터·검색, 지수 추이 스파크라인, 라이트·다크 모드 지원.",
     status: "Vercel 배포 완료", cta: "상황판 보기", url: "https://gukjeong-hannune.vercel.app/", tags: ["공개 RSS · 시세 수집", "Vercel Serverless", "외부 라이브러리 0"],
     group: "everyday-tools", origin: "independent", usage: "personal", point: "수집이 실패해도 화면이 비지 않게 — CDN 20분 캐시와 stale-while-revalidate로 즉시 응답하고, 실패하면 저장된 스냅샷으로 대체. 포털은 기사를 옮겨 실을 뿐 매체가 아니므로 출처·언론사 수에서 뺐다." },
@@ -1612,7 +1633,7 @@ const TOOL_META = {
     made: "AI 직원에게 업무를 배정하고, 실행 과정을 관찰하고, 산출물을 사람이 검증 · 승인하는 관제 대시보드.",
     link: "배정 · 실행 가시성 · 사람의 승인 — AX 를 운영하는 원칙 그 자체",
     line: "보이지 않는 AI 작업 → 배정 · 실행 관찰 · 사람 승인 대시보드", extra: "사람 승인 단계" },
-  "12": { name: "국정 한눈에", shot: "gk-home", env: "The National Information Landscape", envKo: "정책 · 국회 · 경제 · 시장 네 갈래가 한 판으로 모입니다",
+  "12": { name: "국정 상황판", shot: "gk-home", env: "The National Information Landscape", envKo: "정책 · 국회 · 경제 · 시장 네 갈래가 한 판으로 모입니다",
     why: "국정 소식과 경제 지표를 여러 포털과 앱을 오가며 봐야 했습니다.", use: "국정 · 정책 · 증시 · 환율의 흐름을 한 번에 훑을 때 씁니다.",
     made: "공개 뉴스 RSS와 시세를 서버리스 함수로 모아 섹션별로 배정하고 중복 기사를 거른 국정 · 경제 상황판.",
     link: "정책과 시장 정보를 한 장의 개관으로 — 공공 영역의 흐름 읽기",
@@ -1866,7 +1887,6 @@ function AtelierSection() {
           <a className="btn btn--ghost" href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer">Studio Demo <ArrowUpRight size={14} /></a>
           <a className="btn btn--ghost" href={ATELIER.url + "contact/"} target="_blank" rel="noreferrer">AX 상담 신청 <ArrowUpRight size={14} /></a>
         </p>
-        <p className="atl__note font-ko">확인된 정보만 적습니다 — 고객 실적 · 성과 수치 · 후기는 싣지 않습니다. 이전 근무처(법무법인)는 아뜰리에 AX의 고객이나 협력 기관이 아니며, 집캐치 · 국정 한눈에 등은 대표 개인 프로젝트입니다.</p>
       </div>
     </section>
   );
@@ -1882,7 +1902,7 @@ const AX_BRIEF_GROUPS = [
     ["02", "의결 · 위임 서류 대조 → 요건 점검을 먼저", "Resolution check", "ax-assembly"],
     ["03", "계약 변경본 → 조항 단위 비교로", "Contract change", "ax-contract"],
     ["04", "반복 사무(급여 · 메일) → 발송 · 분류 자동화로", "Operations", "ax-ops"]] },
-  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 — 법무법인에서 도입 · 운영한 시스템이 아닙니다", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
+  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 공개 시연", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
   { k: "C", ko: "범용 AX 확장", sub: AX_C_LABEL, items: () => AX_C.map((c) => [c.code, c.ko, c.en.split(" · ")[0], "ax-" + c.id]) },
 ];
 function AXCommand() {
@@ -2525,7 +2545,7 @@ const THEATERS = {
     ],
   },
   "12": {
-    name: "국정 한눈에", url: "https://gukjeong-hannune.vercel.app/", open: "상황판 열기",
+    name: "국정 상황판", url: "https://gukjeong-hannune.vercel.app/", open: "상황판 열기",
     cap: "2026. 11. 5. 실제 서비스 화면 캡처 — 화면 속 기사와 지표는 캡처 시점의 공개 뉴스 · 시세입니다.",
     ruleT: "수집 원칙",
     rule: "수집이 실패해도 화면이 비지 않게 — CDN 20분 캐시와 stale-while-revalidate로 즉시 응답하고, 실패하면 저장된 스냅샷으로 대체합니다. 포털은 기사를 옮겨 실을 뿐 매체가 아니므로 출처 · 언론사 수에서 뺍니다.",
@@ -2856,22 +2876,22 @@ function ArtifactsSection() {
  * 같은 문제 해결 방식의 연장. 참석 · 제안 · 역할 · 수강을 섞지 않고 따로 적는다 — 제안은 채택이 아니고, 참석은 결정이 아니다.
  * 특정 정당 · 진영의 홍보가 아니라, 정책 논의에 참여한 기록이다. 날짜 · 기관 · 역할은 이력(TRAJECTORY)과 같은 원문 */
 const POLICY = [
-  { k: "propose", ko: "제안하다", en: "Propose", items: [
+  { k: "propose", ko: "무대에 올라, 해법을 내놓았다", en: "Propose", items: [
     { t: "국민통합위원회 2026 국민 대토론회 — ‘청년 초과세수 미래배당펀드’ 정책 제안 발표", d: "2026. 9. 29 · aT센터 · 자산 분야 트랙",
-      what: "청년 미래배당펀드팀으로 제안서 · 발표자료를 만들고 본무대에서 발표 — 자산분과 참여 팀 중 1위. 일회성으로 소진되는 초과세수를 청년 세대가 함께 불리는 자산으로 전환하는 구조를 설계했습니다.", kind: "팀 제안 · 발표 · 1위", href: "gallery.html#national-debate" },
+      what: "청년 미래배당펀드팀의 일원으로 제안서와 발표자료를 만들고 본무대에 섰다. 한 번 쓰고 사라지는 초과세수를 청년 세대가 함께 불려 가는 자산으로 바꾸는 구조였다. 자산분과 참여 팀 가운데 1위.", kind: "팀 제안 · 발표 · 1위", href: "gallery.html#national-debate" },
   ] },
-  { k: "deliberate", ko: "듣고, 의견을 전하다", en: "Deliberate", items: [
-    { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "법무법인 소속으로 참석. 주거 · 일자리 · 서민금융에 대한 청년들의 현장 의견이 오간 자리입니다.", kind: "참석", href: "gallery.html#moef-youth" },
-    { t: "성평등가족부 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉", d: "2026. 10. 25 · 연세대", what: "청년 세대의 시각으로 정책 토론에 함께했습니다.", kind: "공론장 참여", href: "gallery.html#gender-forum" },
-    { t: "청와대 대통령 주관 2026 청년의날 기념행사", d: "2026", what: "청년 대표로 초청되어 참석했습니다.", kind: "초청 참석", href: "gallery.html#youth-day" },
+  { k: "deliberate", ko: "현장의 목소리를 듣고 전했다", en: "Deliberate", items: [
+    { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "주거 · 일자리 · 서민금융을 두고 청년들이 꺼낸 현장의 말을 가까이에서 들었다.", kind: "참석", href: "gallery.html#moef-youth" },
+    { t: "성평등가족부 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉", d: "2026. 10. 25 · 연세대", what: "청년 세대의 눈으로 정책 토론의 한자리를 채웠다.", kind: "공론장 참여", href: "gallery.html#gender-forum" },
+    { t: "청와대 대통령 주관 2026 청년의날 기념행사", d: "2026", what: "청년 대표로 초청받아 그 자리에 섰다.", kind: "초청 참석", href: "gallery.html#youth-day" },
   ] },
-  { k: "participate", ko: "운영에 참여하다", en: "Participate", items: [
-    { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장 공약을 검토하는 공약평가단으로 활동했습니다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
-    { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과 의제 설정과 위원회 운영을 맡고 있습니다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
-    { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정 현장 활동과 청년 정책 과제에 대한 의견 수렴 · 제안에 참여합니다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" },
+  { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
+    { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
+    { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과의 의제를 세우고 위원회 운영을 맡고 있다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
+    { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정의 현장과 청년 정책 과제에 의견을 모으고 제안을 보탰다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" },
   ] },
-  { k: "learn", ko: "배우다", en: "Learn", items: [
-    { t: "2026 민주청년지도자 양성과정", d: "2026. 10. 24 – 12. 13 · 민주연구원", what: "정책 · 리더십 과정을 수강하고 있습니다.", kind: "수강 중", href: "gallery.html#dyl" },
+  { k: "learn", ko: "배움의 자리를 지켰다", en: "Learn", items: [
+    { t: "2026 민주청년지도자 양성과정", d: "2026. 10. 24 – 12. 13 · 민주연구원", what: "정책과 리더십을 처음부터 다시 배우고 있다.", kind: "수강 중", href: "gallery.html#dyl" },
   ] },
 ];
 function PolicySection() {
@@ -2881,15 +2901,14 @@ function PolicySection() {
       <div className="wrap">
         <header className="pol__head reveal">
           <p className="sh__no font-ko">04 정책 참여 <span className="font-sans" lang="en">Policy Participation & Public Deliberation</span></p>
-          <h2 id="pol-title" className="pol__t font-ko">현장에서 발견한 문제를<br />제도의 언어로 옮깁니다</h2>
-          <p className="pol__lead font-ko">법률 · 부동산 현장의 문제는 결국 제도와 이해관계의 문제로 이어집니다. 그래서 소프트웨어를 만드는 데서 멈추지 않고,
-            정책 논의의 자리에 나가 듣고, 제안하고, 운영에 참여합니다.</p>
-          <p className="pol__note font-ko">참석과 제안은 정책 결정이 아닙니다. 채택 여부는 적지 않습니다.</p>
+          <h2 id="pol-title" className="pol__t font-ko">현장에서 본 문제를<br />제도의 언어로 옮겨 적었다</h2>
+          <p className="pol__lead font-ko">법률과 부동산의 현장에서 마주한 문제는 끝내 제도와 이해관계의 문제로 이어졌다. 그래서 코드를 쓰는 데서 멈추지 않고,
+            정책이 논의되는 자리로 나아가 듣고, 제안하고, 운영의 한 축을 맡았다.</p>
         </header>
         <div className="pol__grid">
           {POLICY.map((g) => (
             <div key={g.k} className={"pol__col pol__col--" + g.k + " reveal"}>
-              <h3 className="pol__h"><span className="font-ko">{g.ko}</span><em className="font-sans" lang="en">{g.en}</em></h3>
+              <h3 className="pol__h"><b className="pol__n font-serif" aria-hidden="true">{pad2(POLICY.indexOf(g) + 1)}</b><em className="font-sans" lang="en">{g.en}</em><span className="font-ko">{g.ko}</span></h3>
               <ul>
                 {g.items.map((it) => (
                   <li key={it.t}>
@@ -2913,11 +2932,11 @@ function PolicySection() {
 
 /* 성장 경로 — 연대순 목록 위에, 다루는 문제의 복잡도로 본 다섯 단계. 마지막 단계는 '지향'으로 따로 표시 */
 const GROWTH = [
-  { ko: "기술을 학습하다", en: "Learn", ev: "삼성청년SW·AI아카데미(SSAFY) 13기 이수(2025) · 서울대 AIED 4기 수료 · KREMA 상담 RAG 실습 · 건국대 스마트건설기술교육 · 서울 핀테크 아카데미 14기 수료 · 명지대 AI 데이터 매니지먼트 전 과정 수료(그랜드마스터)", href: "#tl-ssafy" },
-  { ko: "조직의 문제를 해결하다", en: "Solve", ev: "법무법인 — 법률 AX 3종 공식 도입 · 반복 업무 자동화 · 실무 데이터 구조화(세부 비공개)", href: "#ax-desk" },
-  { ko: "독립 제품으로 넓히다", en: "Build", ev: "집캐치 · 법조시장 한눈에 · Atelier AX · 국정 한눈에 — 직접 기획 · 개발 · 배포", href: "#tools" },
-  { ko: "제도와 정책의 현장에 서다", en: "Engage", ev: "국민 대토론회 정책 제안 발표 · 서초청년네트워크 부위원장 · 정책 간담회 · 공론장", href: "#policy" },
-  { ko: "더 무거운 결정의 영역으로", en: "Direction", ev: "기술 구현 · 법률 · 부동산의 산업 이해 · 제도에 대한 이해를 함께 갖추고, 결과에 책임지는 결정을 다루는 자리 — 앞으로의 방향입니다.", href: "#composite", aim: true },
+  { ko: "기술을 배웠다", en: "Learn", ev: "삼성청년SW·AI아카데미(SSAFY) 13기 이수(2025) · 서울대 AIED 4기 수료 · KREMA 상담 RAG 실습 · 건국대 스마트건설기술교육 · 서울 핀테크 아카데미 14기 수료 · 명지대 AI 데이터 매니지먼트 전 과정 수료(그랜드마스터)", href: "#tl-ssafy" },
+  { ko: "조직의 문제를 풀었다", en: "Solve", ev: "법무법인 — 법률 AX 3종 공식 도입 · 반복 업무 자동화 · 실무 데이터 구조화(세부 비공개)", href: "#ax-desk" },
+  { ko: "제품으로 넓혀 갔다", en: "Build", ev: "집캐치 · 법조시장 한눈에 · Atelier AX · 국정 상황판 — 직접 기획 · 개발 · 배포", href: "#tools" },
+  { ko: "정책의 현장에 섰다", en: "Engage", ev: "국민 대토론회 정책 제안 발표 · 서초청년네트워크 부위원장 · 정책 간담회 · 공론장", href: "#policy" },
+  { ko: "더 무거운 결정을 향해", en: "Direction", ev: "기술 구현 · 법률 · 부동산의 산업 이해 · 제도에 대한 이해를 함께 갖추고, 결과에 책임지는 결정을 다루는 자리 — 앞으로의 방향입니다.", href: "#composite", aim: true },
 ];
 function GrowthPath() {
   return (
