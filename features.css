@@ -996,3 +996,25 @@ html.yk-dark .cx__ask{border-color:rgba(236,230,218,.28);background:rgba(255,255
 @keyframes tlsub{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.tl-sub[open] li{animation:none}}
 @media (max-width:760px){.pol__h .font-ko{font-size:1.12rem}.pol__n{font-size:2.1rem}}
+/* V33 — 기관 이력서 서식(표 · 개조식 □ ○ · 소속 표기 사진) */
+.org{margin-top:12px;border-top:3px solid var(--navy)}
+.org__bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:10px 0 8px;border-bottom:1px solid var(--navy)}
+.org__bar b{font-size:.95rem;font-weight:800;letter-spacing:.12em;color:var(--navy)}
+.org__bar span{font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text)}
+.org__body{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;padding-top:12px;align-items:start}
+.org__t{width:100%;border-collapse:collapse;font-size:.88rem}
+.org__t th{width:6.6em;padding:9px 10px;text-align:left;vertical-align:top;font-weight:700;color:var(--navy);background:rgba(19,40,75,.05);border-bottom:1px solid var(--hair);white-space:nowrap}
+.org__t td{padding:9px 12px;line-height:1.65;color:var(--ink);border-bottom:1px solid var(--hair);word-break:keep-all}
+.org__duty{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.org__duty li{position:relative;padding-left:1.4em}
+.org__duty li::before{content:"□";position:absolute;left:0;color:var(--navy)}
+.org__duty li.is-sub{padding-left:2.7em;font-size:.84rem;color:var(--ink-soft)}
+.org__duty li.is-sub::before{content:"○";left:1.35em}
+.org__figs{display:grid;gap:14px}
+.org__fig{margin:0}
+.org__fig img{display:block;width:100%;height:auto;border:1px solid var(--hair);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.org__fig:first-child img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.org__fig a:hover img{transform:scale(1.015)}
+.org__fig figcaption{margin-top:6px;font-size:.72rem;line-height:1.5;color:var(--ink-soft)}
+@media (max-width:760px){.org__body{grid-template-columns:1fr}.org__figs{grid-template-columns:1fr 1fr;align-items:start}.org__t th{width:5.6em;padding:8px}.org__t td{padding:8px 9px}}
+.org__t a{color:var(--navy);text-underline-offset:3px}

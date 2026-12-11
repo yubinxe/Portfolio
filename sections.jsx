@@ -1241,7 +1241,22 @@ function FieldworkStrip() {
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
   { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 11)",
-    desc: "법률 AI 전환을 기획 · 구축해 법률 AX 3종을 공식 도입했고(반복 대조는 프로그램, 판단은 담당자), 반복 운영 업무 자동화와 실무 데이터 구조화를 맡았습니다. 수행 내용의 세부는 비공개이며, 필요하시면 개인 메일로 안내드립니다.", proof: "cases.html", proofLabel: "실무 사례 개요" },
+    desc: "", proof: "cases.html", proofLabel: "실무 사례 개요",
+    /* V33 — 기관 이력서 서식(개조식 · 표). 소속은 글이 아니라 사진(공식 프로필 · 간담회 명패)으로 표기 — 사진 게재는 법무법인 동의 */
+    org: {
+      rows: [
+        ["기관명", "법무법인 — 소속 표기는 사진 참조"],
+        ["근무 기간", "2026. 6. – 2026. 11. (계약 만료)"],
+        ["부서 · 직위", "전략기획실 · 사원"],
+        ["고용 형태", "계약직"],
+        ["담당 업무", [[0, "법률 AI 전환(AX) 기획 · 구축"], [1, "법률 AX 3종 공식 도입 · 전 구성원 사용 — 반복 대조는 프로그램, 판단은 담당자"], [0, "반복 운영 업무 자동화"], [0, "실무 데이터 수집 · 구조화 · 분석"]]],
+        ["비고", "세부 수행 내용 비공개 — 요청 시 개별 안내"],
+      ],
+      figs: [
+        ["profile-yubin-450.jpg", "images/profile-yubin.jpg", "소속 표기 ① 재직 당시 공식 프로필", "법무법인 로고를 배경으로 한 김유빈 공식 프로필 사진"],
+        ["affil-nameplate.jpg", "images/affil-nameplate.jpg", "소속 표기 ② 재정경제부 제1차관 청년 간담회 좌석 명패 · 2026. 10. 27.", "간담회 좌석에 놓인 김유빈 명패"],
+      ],
+    } },
   { id: "tl-rei-day", group: "public", year: "2026", color: "var(--pink)", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
     desc: "한국부동산경제단체연합회가 주최하고 한국공인중개사협회가 주관한 제11회 부동산산업의 날(2026. 11. 11 · 서울 강남구 건설회관)에서 한국부동산마케팅협회(KREMA) 홍보부스에 참여해 직접 개발한 집캐치를 발표 · 시연하고 내빈을 응대했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다", proof: "gallery.html#rei-day", proofLabel: "행사 현장 보기" },
   { id: "tl-seoripul-reporter", group: "public", year: "2026", color: "var(--sky)", title: "서초구 제5기 서리풀기자단 — 취재 · 기사 작성",
@@ -1396,6 +1411,32 @@ function TlSub({ e }) {
   );
 }
 
+/* V33 — 기관 · 대기업 이력서 서식: 표 + 개조식(□ ○) + 소속 표기 사진 */
+function OrgRecord({ org }) {
+  return (
+    <div className="org">
+      <p className="org__bar"><b className="font-ko">경력 사항</b><span className="font-sans" lang="en">Employment Record</span></p>
+      <div className="org__body">
+        <table className="org__t font-ko"><tbody>
+          {org.rows.map(([k, v]) => (
+            <tr key={k}><th scope="row">{k}</th><td>{Array.isArray(v)
+              ? <ul className="org__duty">{v.map(([lv, t]) => <li key={t} className={lv ? "is-sub" : ""}>{t}</li>)}</ul>
+              : v}</td></tr>
+          ))}
+        </tbody></table>
+        <div className="org__figs">
+          {org.figs.map(([src, full, cap, alt]) => (
+            <figure key={src} className="org__fig">
+              <a href={full} target="_blank" rel="noreferrer"><img src={"images/" + src} alt={alt} loading="lazy" decoding="async" /></a>
+              <figcaption className="font-ko">{cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function TlRows({ rows }) {
   return (
     <div className="tl-list">
@@ -1408,7 +1449,8 @@ function TlRows({ rows }) {
               {e.title}
               {e.tag && <span className="tl-tag font-sans">{e.tag}</span>}
             </h3>
-            <p className="font-ko">{e.desc}</p>
+            {e.desc && <p className="font-ko">{e.desc}</p>}
+            {e.org && <OrgRecord org={e.org} />}
             {e.sub && <TlSub e={e} />}
             {e.proof && <a href={e.proof} className="tl-proof font-sans">{e.proofLabel || "상장 원본 보기"} <ArrowUpRight size={13} /></a>}
           </div>
