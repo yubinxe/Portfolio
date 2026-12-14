@@ -1018,3 +1018,27 @@ html.yk-dark .cx__ask{border-color:rgba(236,230,218,.28);background:rgba(255,255
 .org__fig figcaption{margin-top:6px;font-size:.72rem;line-height:1.5;color:var(--ink-soft)}
 @media (max-width:760px){.org__body{grid-template-columns:1fr}.org__figs{grid-template-columns:1fr 1fr;align-items:start}.org__t th{width:5.6em;padding:8px}.org__t td{padding:8px 9px}}
 .org__t a{color:var(--navy);text-underline-offset:3px}
+/* V34 — 경영진 요약(두괄식 · 4050 가독: 큰 글자 · 표) */
+.exs{margin:0 0 clamp(40px,6vw,72px);padding:clamp(22px,3vw,34px) 0 0;border-top:3px solid var(--navy)}
+.exs__k{margin:0 0 14px;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text)}
+.exs__k span{margin-left:8px;letter-spacing:.08em}
+.exs__lead{margin:0;font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:800;line-height:1.28;letter-spacing:-.035em;color:var(--navy);text-wrap:balance}
+.exs__sub{margin:12px 0 0;max-width:46em;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.75;color:var(--ink);word-break:keep-all}
+.exs__kpi{margin:clamp(24px,3vw,34px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.exs__kpi li+li{border-left:1px solid var(--hair)}
+.exs__kpi a{display:grid;gap:4px;height:100%;padding:18px clamp(12px,1.6vw,22px) 20px;color:inherit;text-decoration:none;transition:background .35s}
+.exs__kpi a:hover{background:rgba(19,40,75,.04)}
+.exs__kpi b{font-size:clamp(2.4rem,4.4vw,3.4rem);font-weight:400;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+.exs__kpi b small{margin-left:3px;font-size:.36em;font-weight:700;letter-spacing:0}
+.exs__kpi span{font-size:1rem;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+.exs__kpi em{font-style:normal;font-size:.8rem;color:var(--ink-soft)}
+.exs__cv{width:100%;margin-top:clamp(20px,2.6vw,28px);border-collapse:collapse;font-size:1rem}
+.exs__cap{caption-side:top;text-align:left;padding:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--navy);white-space:nowrap}
+.exs__cv th{width:9em;padding:12px 12px 12px 0;text-align:left;vertical-align:top;font-size:.86rem;font-weight:600;color:var(--gold-text);border-top:1px solid var(--hair);white-space:nowrap}
+.exs__cv td{padding:12px 12px 12px 0;vertical-align:top;line-height:1.5;color:var(--ink-soft);border-top:1px solid var(--hair);word-break:keep-all}
+.exs__cv td a{color:var(--ink);text-decoration:none}
+.exs__cv td a:hover b{color:var(--gold-text)}
+.exs__cv td b{font-weight:800;transition:color .3s}
+.exs__cv tr:last-child th,.exs__cv tr:last-child td{border-bottom:1px solid var(--hair)}
+@media (max-width:760px){.exs__kpi{grid-template-columns:1fr 1fr}.exs__kpi li:nth-child(3){border-left:0}.exs__kpi li:nth-child(n+3){border-top:1px solid var(--hair)}.exs__cv,.exs__cv tbody,.exs__cv tr{display:block}.exs__cv tr{padding:10px 0;border-top:1px solid var(--hair)}.exs__cv th,.exs__cv td{display:block;width:auto;padding:2px 0;border:0}.exs__cv tr:last-child th,.exs__cv tr:last-child td{border:0}.exs__cv tr:last-child{border-bottom:1px solid var(--hair)}}
+@media (max-width:760px){.exs__cap{display:block}}
