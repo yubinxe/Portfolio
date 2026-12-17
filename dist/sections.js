@@ -78,7 +78,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const links = [
-  ["부동산 AI", "#signature"], ["소개", "#about"], ["역량", "#composite"], ["실무 사례", "#cases"], ["법률 AI 전환", "#ax-desk"], ["정책", "#policy"], ["이력", "#trajectory"],
+  ["대표 케이스", "#casebook"], ["정책", "#policy"], ["부동산 AI", "#signature"], ["소개", "#about"], ["실무 사례", "#cases"], ["법률 AI 전환", "#ax-desk"], ["이력", "#trajectory"],
   ["강의", "#lectures"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]];
 
   return (/*#__PURE__*/
@@ -494,24 +494,23 @@ function HeroClassic() {
 
     React.createElement("div", { className: "wrap reveal hero-copy" }, /*#__PURE__*/
     React.createElement("div", { className: "menu-rule hero-rule" }, /*#__PURE__*/React.createElement("i", null)), /*#__PURE__*/
-    React.createElement("p", { className: "font-sans hero-kicker" }, "Seoul \xB7 Portfolio 2026"), /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow hero-eyebrow" }, "Real Estate AI \xB7 Strategy \xB7 Policy"), /*#__PURE__*/
+    React.createElement("p", { className: "eyebrow hero-eyebrow" }, "AI \xD7 Public Policy \xB7 Field Operator"), /*#__PURE__*/
     React.createElement("h1", { id: "hero-title", className: "font-serif hero-name" }, /*#__PURE__*/
-    React.createElement("span", { className: "sr-only" }, "\uAE40\uC720\uBE48 Yubin Kim \u2014 AI \uC804\uB7B5 \xB7 AX \uC2E4\uD589 "), /*#__PURE__*/
+    React.createElement("span", { className: "sr-only" }, "\uAE40\uC720\uBE48 Yubin Kim \u2014 AI \xD7 \uC815\uCC45 \uC804\uBB38\uAC00 "), /*#__PURE__*/
     React.createElement("span", { "aria-hidden": "true", className: "hero-name__rows" }, /*#__PURE__*/
     React.createElement("span", { className: "hero-row" }, "YUBIN".split("").map((c, i) => /*#__PURE__*/React.createElement("span", { key: i, className: "h-ltr", style: { animationDelay: `${120 + i * 55}ms` } }, c))), /*#__PURE__*/
     React.createElement("span", { className: "hero-row" }, "KIM".split("").map((c, i) => /*#__PURE__*/React.createElement("span", { key: "k" + i, className: "h-ltr", style: { animationDelay: `${120 + (i + 6) * 55}ms` } }, c)))
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "hero-sub" }, /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-role" }, /*#__PURE__*/React.createElement("b", null, "\uBD80\uB3D9\uC0B0\uC744 AI\uB85C \uC77D\uACE0, \uCEE8\uC124\uD305\uACFC \uC815\uCC45\uC73C\uB85C \uC787\uB294 \uC2E4\uBB34\uC790")), /*#__PURE__*/
+    React.createElement("p", { className: "font-ko hero-role" }, /*#__PURE__*/React.createElement("b", null, "AI \xD7 \uC815\uCC45 \uC804\uBB38\uAC00 \u2014 \uD604\uC7A5\uC758 \uACFC\uC81C\uB97C \uB370\uC774\uD130\uB85C \uAD6C\uC870\uD654\uD574 \uC2E4\uD589 \uB300\uC548\uC73C\uB85C \uC787\uC2B5\uB2C8\uB2E4")), /*#__PURE__*/
     React.createElement("p", { className: "font-ko hero-biz" }, /*#__PURE__*/React.createElement("a", { href: "#atelier" }, /*#__PURE__*/React.createElement("span", null, "\uAC1C\uC778\uC0AC\uC5C5"), "\uC544\uB730\uB9AC\uC5D0 AX \uB300\uD45C \u2014 \uB3C5\uB9BD AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624")), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-lead" }, "\uBCF5\uC7A1\uD55C \uBB38\uC81C\uB97C \uAD6C\uC870\uD654\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uAE30\uC220\uB85C \uC2E4\uD589\uD569\uB2C8\uB2E4.")
+    React.createElement("p", { className: "font-ko hero-lead" }, "\uCCAD\uB144 \xB7 \uB3C4\uC2DC \xB7 \uD589\uC815\uC758 \uACFC\uC81C\uB97C,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 \uB300\uC548\uC73C\uB85C.")
     ), /*#__PURE__*/
     React.createElement("div", { className: "hero-cta" }, /*#__PURE__*/
-    React.createElement("a", { href: "#signature", className: "btn hero-main" }, "\uBD80\uB3D9\uC0B0 AI 2\uC885 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowDown, { size: 15 })), /*#__PURE__*/
-    React.createElement("a", { href: "#ax-desk", className: "btn btn--ghost" }, "\uCEE8\uC124\uD305 \xB7 \uBC95\uB960 AX"), /*#__PURE__*/
-    React.createElement("a", { href: "#policy", className: "btn btn--ghost" }, "\uC815\uCC45 \uCC38\uC5EC")
+    React.createElement("a", { href: "#casebook", className: "btn hero-main" }, "\uB300\uD45C \uCF00\uC774\uC2A4 3\uC120 ", /*#__PURE__*/React.createElement(ArrowDown, { size: 15 })), /*#__PURE__*/
+    React.createElement("a", { href: "#policy", className: "btn btn--ghost" }, "\uACF5\uACF5 \xB7 \uC815\uCC45 \uD2B8\uB799"), /*#__PURE__*/
+    React.createElement("a", { href: "#ax-desk", className: "btn btn--ghost" }, "AI \xB7 \uBC95\uB960 AX")
     ), /*#__PURE__*/
     React.createElement("p", { className: "hero-alt" }, /*#__PURE__*/
     React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hero-brief font-ko" }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 12 12", width: "14", height: "14", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("rect", { x: "1", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "1", y: "7", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "7", width: "4", height: "4", fill: "currentColor" })), /*#__PURE__*/React.createElement("b", null, "\uD55C\uB208\uC5D0 \uBCF4\uAE30"), /*#__PURE__*/React.createElement("small", null, "\uAC04\uACB0 \uBAA8\uB4DC \xB7 Executive Brief")), /*#__PURE__*/
@@ -671,18 +670,28 @@ const NEWS = [
 
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
-  lead: "현장을 데이터로 구조화하고, AI로 실행합니다.",
-  sub: "부동산 · 법률 실무에서 출발해 AI 제품 · 업무 자동화 · 정책 참여까지 — 한 흐름으로 쌓아 온 경력입니다.",
+  lead: "현장의 문제를 데이터로 구조화하고, 정책 대안으로 잇습니다.",
+  sub: "법률 · 부동산 현장 실무, AI · 데이터 자동화, 공공 · 청년 정책 트랙 — 세 축을 한 사람이 연결합니다.",
+  id: "AI × 정책 전문가 · 기술과 현장 이해도를 갖춘 정책 오퍼레이터",
   kpi: [
-  ["16", "건", "직접 설계 · 구현한 작업", "제품 · 시스템 · 콘텐츠", "#artifacts"],
+  ["1", "위", "국민 대토론회 자산분과", "참여 팀 중 · 팀 제안 · 발표", "#casebook"],
+  ["6", "개", "공공 · 정책 트랙", "위원 · 평가단 · 패널 · 과정", "#policy"],
   ["3", "종", "법률 AX 공식 도입", "전 구성원 사용", "#ax-desk"],
-  ["1", "위", "국민 대토론회 자산분과", "팀 제안 · 발표", "#policy"],
-  ["2", "곳", "일간지 실명 보도", "한국경제 · 중앙일보", "gallery.html#rei-day"]],
+  ["16", "건", "직접 설계 · 구현", "제품 · 시스템 · 콘텐츠", "#artifacts"]],
+
+  /* 공공 · 정책 트랙 6 = KPI ‘6개’ — 항목을 바꾸면 숫자도 */
+  pillars: [
+  { k: "Public & Policy", t: "공공 · 정책 트랙", items: ["제9기 서초청년네트워크 부위원장", "민선 9기 서울시장 공약평가단", "국토교통부 제5기 2030 청년자문위원", "국무조정실 온라인 청년참여단", "국민권익위원회 청년정책 패널", "민주연구원 민주청년지도자 양성과정 7기 수료"], href: "#policy" },
+  { k: "Field AX · PI", t: "현장 실무 AX · PI", items: ["법무법인 전략기획실 · 2026. 6 – 11", "정비사업 · 토지보상 법률 실무", "법률 AX 3종 공식 도입 · 전 구성원 사용", "반복 운영 업무 자동화"], href: "#tl-lawfirm" },
+  { k: "Technical Ground", t: "기술 · 현장 이해", items: ["전기기능사 — 국가기술자격", "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십(2022)", "AI 제품 직접 설계 · 배포 — 집캐치 · 감정평가사 필드워크", "SSAFY 13기 · 서울대 AIED 4기 · 서울 핀테크 아카데미 14기"], href: "#trajectory" }],
 
   career: [
   ["2026 –", "아뜰리에 AX 대표", "AX 컨설팅 스튜디오 · 개인사업자", "#atelier"],
-  ["2026. 6 – 11", "법무법인 전략기획실", "법률 AI 전환 · 업무 자동화", "#tl-lawfirm"],
-  ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스", "#policy"],
+  ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스 · 운영위원회", "#tl-seocho"],
+  ["2026", "민선 9기 서울시장 공약평가단", "시민의 자리에서 공약 평가", "#policy"],
+  ["2026. 10 – 12", "민주청년지도자 양성과정 7기 수료", "민주연구원 · 정책 · 리더십", "#tl-dyl"],
+  ["2026. 6 – 11", "법무법인 전략기획실 AX · PI", "정비사업 · 토지보상 법률 실무 · AI 업무 자동화", "#tl-lawfirm"],
+  ["2022", "독일 Vattenfall 기술교육부서 인턴십", "Vattenfall Wärme Berlin AG · 전기공학 실습", "#tl-vattenfall"],
   ["2022 – 2026", "전문교육 7개 과정", "SSAFY · 서울대 AIED · 서울 핀테크 아카데미 외", "#trajectory"]]
 
 };
@@ -692,9 +701,19 @@ function ExecSummary() {
     React.createElement("p", { className: "exs__k font-sans" }, "Executive Summary ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uC694\uC57D")), /*#__PURE__*/
     React.createElement("h2", { id: "exs-h", className: "exs__lead font-ko" }, EXEC.lead), /*#__PURE__*/
     React.createElement("p", { className: "exs__sub font-ko" }, EXEC.sub), /*#__PURE__*/
+    React.createElement("p", { className: "exs__id font-ko" }, EXEC.id), /*#__PURE__*/
     React.createElement("ol", { className: "exs__kpi" },
     EXEC.kpi.map(([n, u, t, c, href]) => /*#__PURE__*/
     React.createElement("li", { key: t }, /*#__PURE__*/React.createElement("a", { href: href }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n, /*#__PURE__*/React.createElement("small", { className: "font-ko" }, u)), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, t), /*#__PURE__*/React.createElement("em", { className: "font-ko" }, c)))
+    )
+    ), /*#__PURE__*/
+    React.createElement("div", { className: "exs__pil" },
+    EXEC.pillars.map((p) => /*#__PURE__*/
+    React.createElement("div", { key: p.t, className: "exs__p" }, /*#__PURE__*/
+    React.createElement("p", { className: "exs__pk font-sans", lang: "en" }, p.k), /*#__PURE__*/
+    React.createElement("h3", { className: "font-ko" }, /*#__PURE__*/React.createElement("a", { href: p.href }, p.t)), /*#__PURE__*/
+    React.createElement("ul", { className: "font-ko" }, p.items.map((x) => /*#__PURE__*/React.createElement("li", { key: x }, x)))
+    )
     )
     ), /*#__PURE__*/
     React.createElement("table", { className: "exs__cv font-ko" }, /*#__PURE__*/
@@ -702,6 +721,58 @@ function ExecSummary() {
     React.createElement("tbody", null,
     EXEC.career.map(([y, t, d, href]) => /*#__PURE__*/
     React.createElement("tr", { key: t }, /*#__PURE__*/React.createElement("th", { scope: "row", className: "font-sans" }, y), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("a", { href: href }, /*#__PURE__*/React.createElement("b", null, t))), /*#__PURE__*/React.createElement("td", null, d))
+    )
+    )
+    )
+    ));
+
+}
+
+/* V35 대표 케이스 3선 — [배경 · 문제 → AI · 데이터 접근 → 정책 · 현장 시사점] 같은 순서. 사이트에 이미 있는 사실 · 수치만(집캐치 story · 대토론회 gallery #national-debate · 법률 AX V31 공개 범위) */
+const CB_STEPS = [["01", "배경 · 문제", "Context"], ["02", "AI · 데이터 접근", "Approach"], ["03", "정책 · 현장 시사점", "Implication"]];
+const CASEBOOK = [
+{ id: "cb-zipcatch", tag: "청년 주거 · 부동산 × AI", t: "집캐치 — 흩어진 공공 주거 공고를 한 지도로",
+  rows: ["청약홈 · LH 두 곳에 흩어진 청약 · 공공임대 공고를, 청년이 자기 조건과 하나씩 대조해야 했다.",
+  "공고를 한 지도로 모으고 지역 · 주거비 · 가구 3단계 조건으로 지원 가능한 후보만 남기는 서비스를 직접 설계 · 배포했다. 모바일 첫 화면 5.2 → 2.0초(느린 4G 측정).",
+  "공공 주거 정책의 병목은 공급만이 아니라 ‘찾는 비용’에도 있다. 기관별 공고를 하나의 조건 체계로 묶는 일이 정책 전달의 출발점이 된다."],
+  proof: ["한국경제 · 중앙일보 실명 보도", "공개 발표 · 시연 2회"], href: "#signature", go: "제품 보기" },
+{ id: "cb-legal-ax", tag: "정비사업 · 토지보상 실무 × AX", t: "법률 AX — 반복은 프로그램에, 판단은 사람에게",
+  rows: ["정비사업 · 토지보상 법률 실무에서 반복 대조와 확인을 사람이 처음부터 끝까지 맡고 있었다.",
+  "현업과 역할을 나눠 함께 설계했다 — 법령 · 고시 변화 검토, 의결 서류 요건 점검, 계약 변경 조항 비교. 법률 AX 3종을 공식 도입해 전 구성원이 쓴다.",
+  "인허가 · 보상 · 조합 행정처럼 서류 대조가 많은 공공 업무에도 같은 원칙을 옮길 수 있다 — 반복은 자동화하고, 판단과 책임은 담당자에게."],
+  proof: ["법률 AX 3종 공식 도입", "법무법인 전략기획실 · 2026. 6 – 11"], href: "#ax-desk", go: "AX 개요 보기" },
+{ id: "cb-policy", tag: "청년 자산 · 재정 정책 제안", t: "청년 초과세수 미래배당펀드 — 일회성 재정을 장기자산으로",
+  rows: ["취업 진입 지연과 주거 · 교육 선행비용이 겹쳐 청년의 ‘첫 종잣돈’ 형성이 늦어진다. 개별 지원사업 중심 정책은 일회성 재정여력이 생겨도 장기자산으로 쌓이지 않는다.",
+  "정부 합동 「청년 성장단계별 종합투자 추진전략」(2026. 8. 28)의 공식 통계 — 고령층–청년층 자산격차 3.9배 · ‘쉬었음’ 2030세대 65.1만 명 — 를 근거로 재원 · 대상 · 배당 규칙을 구조화했다.",
+  "법정 절차를 마친 재정여력의 일부만 기금으로 운용하고, 운용수익만 소득수준별로 배당한다. 국가재정법 제90조의 세계잉여금 사용 순서를 전제로 설계했다."],
+  proof: ["국민 대토론회 자산분과 1위(팀)", "제안서 · 발표자료 공개"], href: "gallery.html#national-debate", go: "제안서 보기" }];
+
+function Casebook() {
+  const ref = useReveal();
+  return (/*#__PURE__*/
+    React.createElement("section", { id: "casebook", ref: ref, className: "cbk", "aria-labelledby": "cbk-t" }, /*#__PURE__*/
+    React.createElement("div", { className: "wrap" }, /*#__PURE__*/
+    React.createElement("header", { className: "cbk__head reveal" }, /*#__PURE__*/
+    React.createElement("p", { className: "cbk__k font-sans" }, "Case Studies ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uB300\uD45C \uCF00\uC774\uC2A4 3\uC120")), /*#__PURE__*/
+    React.createElement("h2", { id: "cbk-t", className: "cbk__t font-ko" }, "\uC138 \uAC1C\uC758 \uD604\uC7A5, \uD558\uB098\uC758 \uBC29\uC2DD"), /*#__PURE__*/
+    React.createElement("p", { className: "cbk__lead font-ko" }, "\uBC30\uACBD\uACFC \uBB38\uC81C\uB97C \uBA3C\uC800 \uC801\uACE0, AI \xB7 \uB370\uC774\uD130\uB85C \uC811\uADFC\uD55C \uBC29\uBC95\uACFC \uC815\uCC45 \xB7 \uD604\uC7A5\uC5D0 \uB0A8\uB294 \uC2DC\uC0AC\uC810\uAE4C\uC9C0 \uAC19\uC740 \uC21C\uC11C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.")
+    ), /*#__PURE__*/
+    React.createElement("ol", { className: "cbk__list" },
+    CASEBOOK.map((c, i) => /*#__PURE__*/
+    React.createElement("li", { key: c.id, id: c.id, className: "cbk__card reveal" }, /*#__PURE__*/
+    React.createElement("p", { className: "cbk__tag font-ko" }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, pad2(i + 1)), c.tag), /*#__PURE__*/
+    React.createElement("h3", { className: "cbk__name font-ko" }, c.t), /*#__PURE__*/
+    React.createElement("dl", { className: "cbk__steps" },
+    CB_STEPS.map(([n, ko, en], j) => /*#__PURE__*/
+    React.createElement("div", { key: n, className: "cbk__step" }, /*#__PURE__*/
+    React.createElement("dt", { className: "font-ko" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, n), ko, /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, en)), /*#__PURE__*/
+    React.createElement("dd", { className: "font-ko" }, c.rows[j])
+    )
+    )
+    ), /*#__PURE__*/
+    React.createElement("p", { className: "cbk__proof font-ko" }, c.proof.map((p) => /*#__PURE__*/React.createElement("span", { key: p }, p))), /*#__PURE__*/
+    React.createElement("a", { href: c.href, className: "cbk__go font-ko" }, c.go, " ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 13 }))
+    )
     )
     )
     )
@@ -1301,8 +1372,8 @@ const TRAJECTORY = [
   desc: "권대영 재정경제부 제1차관이 서울 마포구 창업기업 지원시설 SVC Seoul에서 연 청년 현장방문 및 간담회(2026. 10. 27)에 참석했습니다. 차관 취임 후 첫 현장 행보로 마련된 자리로, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융 등 3대 사회정책에 대한 현장 의견을 전했습니다.", proof: "gallery.html#moef-youth", proofLabel: "간담회 현장 보기" },
 { id: "tl-gender-forum", group: "public", year: "2026", color: "var(--apple)", title: "성평등가족부 제2차 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉 참석",
   desc: "‘청년이 생각하는 성평등정책, 어디까지?’를 주제로 연세대 백양누리 그랜드볼룸에서 열린 공개형 공론장(2026. 10. 25)에 참석해 청년 세대의 시각으로 정책 토론에 함께했고, 현장에서 성평등가족부 장관과 함께했습니다.", proof: "gallery.html#gender-forum", proofLabel: "공론장 현장 보기" },
-{ id: "tl-dyl", group: "public", year: "2026", color: "var(--sky)", title: "2026 민주청년지도자 양성과정 입학 · 수강 중",
-  desc: "민주연구원이 주최·주관하는 2026 민주청년지도자 양성과정에 입학(2026. 10. 24)해 12월 13일까지 정책·리더십 과정을 이어 가고 있습니다. 입학식에서 김민석 당대표·강득구 민주연구원장과 함께했고, 이광재 예산결산특별위원장의 특강에서 직접 질문했으며, 박홍근 기획예산처 장관과도 현장에서 함께했습니다. 11월 14일 질의 · 발표 세션에서 마이크를 잡고 발언했고, 강득구 민주연구원장 · 김경수 청와대 정무특보, 하정우 부위원장과 함께했습니다.", proof: "gallery.html#dyl", proofLabel: "입학식 · 11. 14 현장 보기" },
+{ id: "tl-dyl", group: "public", year: "2026", color: "var(--sky)", title: "2026 민주청년지도자 양성과정 7기 수료",
+  desc: "민주연구원이 주최·주관하는 2026 민주청년지도자 양성과정에 입학(2026. 10. 24)해 12월 13일까지 정책·리더십 과정을 마치고 7기로 수료했습니다. 입학식에서 김민석 당대표·강득구 민주연구원장과 함께했고, 이광재 예산결산특별위원장의 특강에서 직접 질문했으며, 박홍근 기획예산처 장관과도 현장에서 함께했습니다. 11월 14일 질의 · 발표 세션에서 마이크를 잡고 발언했고, 강득구 민주연구원장 · 김경수 청와대 정무특보, 하정우 부위원장과 함께했습니다.", proof: "gallery.html#dyl", proofLabel: "입학식 · 11. 14 현장 보기" },
 { id: "tl-zipconomy", group: "public", year: "2026", color: "var(--butter)", title: "한경 집코노미 박람회 2026 — KREMA AI 전시관 서비스 시연·발표",
   desc: "코엑스 D홀 KREMA AI 전시관 C-10 부스에서 청약·공공임대 맞춤 추천 서비스 집캐치와 3D 감정평가 필드워크를 소개하고, 제작 배경과 작동 방식을 설명하며 관람객 질문에 답했습니다.", proof: "gallery.html#zipconomy", proofLabel: "박람회 현장 보기" },
 { id: "tl-national-debate", group: "public", year: "2026", color: "var(--apple)", title: "국민통합위원회 2026 국민 대토론회 — 자산분과 정책 제안 발표 · 참여 팀 중 1위",
@@ -2957,19 +3028,23 @@ const POLICY = [
 { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
   { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
   { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과의 의제를 세우고 위원회 운영을 맡고 있다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
+  { t: "국토교통부 제5기 2030 청년자문위원", d: "제5기", what: "청년의 시각으로 국토 · 주거 정책 자문의 한 자리를 맡았다.", kind: "자문위원" },
   { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정의 현장과 청년 정책 과제에 의견을 모으고 제안을 보탰다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" }]
 },
 { k: "learn", ko: "배움의 자리를 지켰다", en: "Learn", items: [
-  { t: "2026 민주청년지도자 양성과정", d: "2026. 10. 24 – 12. 13 · 민주연구원", what: "정책과 리더십을 처음부터 다시 배우고 있다.", kind: "수강 중", href: "gallery.html#dyl" }]
+  { t: "2026 민주청년지도자 양성과정 7기 수료", d: "2026. 10. 24 – 12. 13 · 민주연구원", what: "정책과 리더십을 처음부터 다시 배웠다.", kind: "7기 수료", href: "gallery.html#dyl" }]
 }];
 
+function PolLink({ href, children }) {
+  return href ? /*#__PURE__*/React.createElement("a", { href: href, className: "pol__item" }, children) : /*#__PURE__*/React.createElement("div", { className: "pol__item" }, children);
+}
 function PolicySection() {
   const ref = useReveal();
   return (/*#__PURE__*/
     React.createElement("section", { id: "policy", ref: ref, className: "pol", "aria-labelledby": "pol-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "pol__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "sh__no font-ko" }, "04 \uC815\uCC45 \uCC38\uC5EC ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Policy Participation & Public Deliberation")), /*#__PURE__*/
+    React.createElement("p", { className: "sh__no font-ko" }, "\uACF5\uACF5 \xB7 \uC815\uCC45 \uD2B8\uB799 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Public Policy Track")), /*#__PURE__*/
     React.createElement("h2", { id: "pol-title", className: "pol__t font-ko" }, "\uD604\uC7A5\uC5D0\uC11C \uBCF8 \uBB38\uC81C\uB97C", /*#__PURE__*/React.createElement("br", null), "\uC81C\uB3C4\uC758 \uC5B8\uC5B4\uB85C \uC62E\uACA8 \uC801\uC5C8\uB2E4"), /*#__PURE__*/
     React.createElement("p", { className: "pol__lead font-ko" }, "\uBC95\uB960\uACFC \uBD80\uB3D9\uC0B0\uC758 \uD604\uC7A5\uC5D0\uC11C \uB9C8\uC8FC\uD55C \uBB38\uC81C\uB294 \uB05D\uB0B4 \uC81C\uB3C4\uC640 \uC774\uD574\uAD00\uACC4\uC758 \uBB38\uC81C\uB85C \uC774\uC5B4\uC84C\uB2E4. \uADF8\uB798\uC11C \uCF54\uB4DC\uB97C \uC4F0\uB294 \uB370\uC11C \uBA48\uCD94\uC9C0 \uC54A\uACE0, \uC815\uCC45\uC774 \uB17C\uC758\uB418\uB294 \uC790\uB9AC\uB85C \uB098\uC544\uAC00 \uB4E3\uACE0, \uC81C\uC548\uD558\uACE0, \uC6B4\uC601\uC758 \uD55C \uCD95\uC744 \uB9E1\uC558\uB2E4."
     )
@@ -2981,12 +3056,12 @@ function PolicySection() {
     React.createElement("ul", null,
     g.items.map((it) => /*#__PURE__*/
     React.createElement("li", { key: it.t }, /*#__PURE__*/
-    React.createElement("a", { href: it.href, className: "pol__item" }, /*#__PURE__*/
+    React.createElement(PolLink, { href: it.href }, /*#__PURE__*/
     React.createElement("span", { className: "pol__kind font-ko" }, it.kind), /*#__PURE__*/
     React.createElement("strong", { className: "font-ko" }, it.t), /*#__PURE__*/
     React.createElement("span", { className: "pol__d font-sans" }, it.d), /*#__PURE__*/
-    React.createElement("span", { className: "pol__what font-ko" }, it.what), /*#__PURE__*/
-    React.createElement("span", { className: "pol__go font-sans" }, "\uADFC\uAC70 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 13 }))
+    React.createElement("span", { className: "pol__what font-ko" }, it.what),
+    it.href && /*#__PURE__*/React.createElement("span", { className: "pol__go font-sans" }, "\uADFC\uAC70 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 13 }))
     )
     )
     )

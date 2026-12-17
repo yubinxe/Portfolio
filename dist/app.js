@@ -21,6 +21,8 @@ function App() {
     React.createElement(IntroSequence, null), /*#__PURE__*/
     React.createElement(HeroClassic, null), /*#__PURE__*/
     React.createElement(CategoryHub, null), /*#__PURE__*/
+    React.createElement(Casebook, null), /*#__PURE__*/
+    React.createElement(PolicySection, null), /*#__PURE__*/
     React.createElement(Signature, null), /*#__PURE__*/
     React.createElement(MobileReel, null), /*#__PURE__*/
     React.createElement(Ledger, null), /*#__PURE__*/
@@ -29,7 +31,6 @@ function App() {
     React.createElement(Composite, null), /*#__PURE__*/
     React.createElement(AtelierSection, null), /*#__PURE__*/
     React.createElement(AXCommand, null), /*#__PURE__*/
-    React.createElement(PolicySection, null), /*#__PURE__*/
     React.createElement(ArtifactsSection, null), /*#__PURE__*/
     React.createElement(ResearchArchive, null), /*#__PURE__*/
     React.createElement(Trajectory, null), /*#__PURE__*/

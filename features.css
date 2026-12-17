@@ -1042,3 +1042,36 @@ html.yk-dark .cx__ask{border-color:rgba(236,230,218,.28);background:rgba(255,255
 .exs__cv tr:last-child th,.exs__cv tr:last-child td{border-bottom:1px solid var(--hair)}
 @media (max-width:760px){.exs__kpi{grid-template-columns:1fr 1fr}.exs__kpi li:nth-child(3){border-left:0}.exs__kpi li:nth-child(n+3){border-top:1px solid var(--hair)}.exs__cv,.exs__cv tbody,.exs__cv tr{display:block}.exs__cv tr{padding:10px 0;border-top:1px solid var(--hair)}.exs__cv th,.exs__cv td{display:block;width:auto;padding:2px 0;border:0}.exs__cv tr:last-child th,.exs__cv tr:last-child td{border:0}.exs__cv tr:last-child{border-bottom:1px solid var(--hair)}}
 @media (max-width:760px){.exs__cap{display:block}}
+/* V35 AI × 정책 — 요약 정체성 한 줄 · 핵심 역량 3 · 대표 케이스 3선(배경 → 접근 → 시사점) */
+.exs__id{margin-top:14px;font-size:.95rem;font-weight:700;color:var(--gold-text)}
+.exs__pil{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(20px,2.6vw,28px);border-top:2px solid var(--navy)}
+.exs__p{padding:18px 20px 18px 0}
+.exs__p+.exs__p{padding-left:20px;border-left:1px solid var(--hair)}
+.exs__pk{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.exs__p h3{margin:6px 0 10px;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.exs__p h3 a{color:inherit;text-decoration:none}
+.exs__p ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.exs__p li{position:relative;padding-left:14px;font-size:.92rem;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+.exs__p li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--navy)}
+.cbk{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--hair)}
+.cbk__head{max-width:780px}
+.cbk__k{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text)}
+.cbk__k span{margin-left:10px;letter-spacing:.04em}
+.cbk__t{margin:12px 0 0;font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--navy);text-wrap:balance}
+.cbk__lead{margin-top:14px;font-size:1.02rem;line-height:1.7;color:var(--ink-soft);word-break:keep-all}
+.cbk__list{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.cbk__card{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,28px);border:1px solid var(--hair);border-top:3px solid var(--navy)}
+.cbk__tag{display:flex;align-items:baseline;gap:10px;font-size:.82rem;font-weight:700;color:var(--gold-text)}
+.cbk__tag b{font-size:1.4rem;font-weight:500;color:var(--navy)}
+.cbk__name{margin:10px 0 18px;font-size:1.22rem;font-weight:800;line-height:1.35;color:var(--navy);word-break:keep-all;text-wrap:balance}
+.cbk__steps{margin:0;display:grid;gap:14px;flex:1;align-content:start}
+.cbk__step{padding-top:12px;border-top:1px solid var(--hair)}
+.cbk__step dt{display:flex;align-items:baseline;gap:8px;font-size:.82rem;font-weight:800;color:var(--navy)}
+.cbk__step dt b{font-size:.72rem;letter-spacing:.08em;color:var(--gold-text)}
+.cbk__step dt em{margin-left:auto;font-style:normal;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cbk__step dd{margin:6px 0 0;font-size:.94rem;line-height:1.65;color:var(--ink);word-break:keep-all}
+.cbk__step:last-child dd{font-weight:600;color:var(--navy)}
+.cbk__proof{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.cbk__proof span{padding:4px 10px;border:1px solid var(--hair);border-radius:999px;font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.cbk__go{margin-top:16px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding-bottom:2px;border-bottom:1px solid currentColor;font-size:.88rem;font-weight:700;color:var(--navy);text-decoration:none}
+@media (max-width:1024px){.cbk__list,.exs__pil{grid-template-columns:1fr}.exs__p,.exs__p+.exs__p{padding:16px 0;border-left:0}.exs__p+.exs__p{border-top:1px solid var(--hair)}}
