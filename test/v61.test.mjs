@@ -12,7 +12,7 @@ test("첫 화면은 사진형 Hero — 건축 캔버스 없음, CTA 세 개가 �
   assert.ok(hero.includes('name="hero-gangnam"') && hero.includes("YUBIN") && hero.includes("KIM"));
   assert.ok(!/canvas|City\./.test(hero), "첫 화면에 캔버스 · 건축 엔진");
   /* V15: 첫 화면 흐름 = 부동산 AI(Signature) → 컨설팅(법률 AX) → 정책 */
-  for (const [href, label] of [["#signature", "부동산 AI 2종 보기"], ["#ax-desk", "컨설팅 · 법률 AX"], ["#policy", "정책 참여"]]) {
+  for (const [href, label] of [["#casebook", "대표 케이스 3선"], ["#policy", "공공 · 정책 트랙"], ["#ax-desk", "AI · 법률 AX"]]) {
     assert.ok(hero.includes(`href="${href}"`) && hero.includes(label), label);
   }
   for (const id of ["signature", "trial-brief", "tools", "ax-desk", "policy", "contact"]) assert.ok(new RegExp(`id="${id}"`).test(jsx), "앵커 없음 " + id);

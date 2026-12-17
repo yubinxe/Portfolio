@@ -20,6 +20,8 @@ function App() {
         <IntroSequence />
         <HeroClassic />
         <CategoryHub />
+        <Casebook />
+        <PolicySection />
         <Signature />
         <MobileReel />
         <Ledger />
@@ -28,7 +30,6 @@ function App() {
         <Composite />
         <AtelierSection />
         <AXCommand />
-        <PolicySection />
         <ArtifactsSection />
         <ResearchArchive />
         <Trajectory />
