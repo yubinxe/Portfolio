@@ -663,8 +663,8 @@ const HONORS = [
 const LAUREL = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
+  { k: "POLICY", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
   { k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
-  { k: "FOLLOW", t: "한성숙 국무총리와 인스타그램 맞팔로우", d: "인스타그램", img: "images/news/hss-follow.jpg", pos: "50% 100%", href: "gallery.html#social-news" },
   { k: "PRESS", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
 ];
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
@@ -1508,7 +1508,7 @@ function TlSub({ e }) {
   }, []);
   return (
     <details className="tl-sub" ref={ref}>
-      <summary className="font-ko"><span>세부 기록 {e.sub.length}건</span><i aria-hidden="true" /></summary>
+      <summary className="font-ko"><span>{`세부 기록 ${e.sub.length}건`}</span><i aria-hidden="true" /></summary>
       <ol>
         {e.sub.map(([id, t, d, x]) => (
           <li key={id} id={id}><b className="font-ko">{t}</b><span className="tl-sub__d font-sans">{d}</span><p className="font-ko">{x}</p></li>
@@ -3025,8 +3025,8 @@ const POLICY = [
     { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "주거 · 일자리 · 서민금융을 두고 청년들이 꺼낸 현장의 말을 가까이에서 들었다.", kind: "참석", href: "gallery.html#moef-youth" },
     { t: "성평등가족부 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉", d: "2026. 10. 25 · 연세대", what: "청년 세대의 눈으로 정책 토론의 한자리를 채웠다.", kind: "공론장 참여", href: "gallery.html#gender-forum" },
     { t: "청와대 대통령 주관 2026 청년의날 기념행사", d: "2026", what: "청년 대표로 초청받아 그 자리에 섰다.", kind: "초청 참석", href: "gallery.html#youth-day" },
-    { t: "행정안전부 · 보건복지부 〈제4회 모두의 토론회 — 사회적 고립 예방〉", d: "2026. 11. 26 · 킨텍스 · 2026 대한민국 정부혁신 박람회", what: "고립이 위기가 되기 전에 무엇을 해야 하는지, 시민 토론의 한자리에서 함께 따져 보았다.", kind: "토론회 참여" },
-    { t: "성평등가족부 〈제4차 성평등 언박싱 토크〉", d: "2026. 11. 25 · 서울시립대", what: "장관과 청년이 마주 앉은 자리에서 청년 세대의 시각을 보탰다.", kind: "토크 참여" },
+    { t: "행정안전부 · 보건복지부 〈제4회 모두의 토론회 — 사회적 고립 예방〉", d: "2026. 11. 26 · 킨텍스 · 2026 대한민국 정부혁신 박람회", what: "고립이 위기가 되기 전에 무엇을 해야 하는지, 시민 토론의 한자리에서 함께 따져 보았다.", kind: "토론회 참여", href: "career.html#cv-mois-forum" },
+    { t: "성평등가족부 〈제4차 성평등 언박싱 토크〉", d: "2026. 11. 25 · 서울시립대", what: "장관과 청년이 마주 앉은 자리에서 청년 세대의 시각을 보탰다.", kind: "토크 참여", href: "career.html#cv-gender-unboxing" },
   ] },
   { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
     { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
