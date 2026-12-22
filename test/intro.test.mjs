@@ -6,8 +6,8 @@ const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const jsx = read("sections.jsx"), css = read("intro.css"), html = read("index.html");
 const block = jsx.slice(jsx.indexOf("function IntroSequence("), jsx.indexOf("/* ============================================================ HERO — 사진 중심"));
 
-test("장면 순서 — 2027 → TREND KOREA 2027 → 키워드 → ALPHA SHEEP → 선언 → 김유빈 · KIM YUBIN", () => {
-  const seq = [">2027<", "TREND KOREA", "2027년을 관통하는 키워드", 'const word = "ALPHA SHEEP"', "무리에서 벗어난", "양이 되다.", "FOLLOW LESS. CREATE FIRST.", "김유빈", "KIM YUBIN", "전략을 설계하고, 기술로 실행합니다."];
+test("장면 순서 — 2027 → TREND KOREA 2027 → 키워드 → ALPHA SHEEP → 선언 → YUBIN KIM · 김유빈", () => {
+  const seq = [">2027<", "TREND KOREA", "2027년을 관통하는 키워드", 'const word = "ALPHA SHEEP"', "무리에서 벗어난", "양이 되다.", "FOLLOW LESS. CREATE FIRST.", "YUBIN", "KIM", "김유빈", "실행은 기술로, 방향은 판단으로."];
   const src = jsx.slice(jsx.indexOf("function IntroSequence(") - 0);
   let at = -1;
   for (const s of seq) {

@@ -369,7 +369,7 @@ function IntroSequence() {
           <circle className="ix__alpha-dot ix__alpha--n" cx="628" cy="300" r="3.2" />
         </svg>
 
-        <p className="ix__brand font-sans" aria-hidden="true">Yubin Kim<span>Portfolio 2026</span></p>
+        <p className="ix__brand font-sans" aria-hidden="true">Yubin Kim<span className="font-ko">포트폴리오 2026</span></p>
 
         <div className="ix__scene ix__s1"><p className="ix__year font-serif">2027</p><p className="ix__year-sub font-myeongjo">시대가 바뀌는 순간</p></div>
         <div className="ix__scene ix__s2"><p className="ix__tk"><i className="ix__guide" aria-hidden="true" /><span className="font-sans">TREND KOREA</span> <b className="font-serif">2027</b><i className="ix__guide" aria-hidden="true" /></p></div>
@@ -391,10 +391,10 @@ function IntroSequence() {
         </div>
         <div className="ix__scene ix__s6">
           <div className="ix__id">
-            <p className="ix__ko font-ko">김유빈</p>
-            <p className="ix__en font-serif" lang="en">KIM YUBIN</p>
+            <p className="ix__ko font-serif" lang="en"><span>YUBIN</span> <span>KIM</span></p>
+            <p className="ix__en font-myeongjo">김유빈</p>
             <i className="ix__rule" aria-hidden="true" />
-            <p className="ix__tag font-ko">전략을 설계하고, 기술로 실행합니다.</p>
+            <p className="ix__tag font-myeongjo">실행은 기술로, 방향은 판단으로.</p>
           </div>
         </div>
 

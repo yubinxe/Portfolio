@@ -57,7 +57,7 @@ html.ix-off .ix-replay{display:inline-flex;position:absolute;left:max(16px,env(s
 
 /* ---------------------------------------------------------------- 시네마틱 (html.ix-on · 움직임 허용) — V7.1 시간 기반
  * --t(초)는 sections.jsx 의 재생기 하나만 쓴다(스크롤과 무관). 아래 창(window)은 그 시간표 — IX_T 와 같은 숫자.
- *  S1 2027 0.1–1.85 · S2 TREND KOREA 1.55–3.2 · S3 키워드 3.1–4.37 · S4 ALPHA SHEEP 3.9–7.05 · S4b 2004년생의 선두에 서다 + 우상향 차트 7.0–9.1
+ *  S1 2027 0.1–1.7 · S2 TREND KOREA 1.68–3.2(겹쳐 보이지 않게 — 2027 이 앞으로 밀려 나간 뒤 들어온다) · S3 키워드 3.1–4.37 · S4 ALPHA SHEEP 3.9–7.05 · S4b 2004년생의 선두에 서다 + 우상향 차트 7.0–9.1
  *  S5 선언 9.05–11.1 · S6 김유빈 11.05–13.75(매치 컷 12.95–)
  *  정지 구간(IX_HOLD)은 스크롤로 가속하지 않는다 — 문장이 완전히 보이는 동안의 최소 노출 시간 보장 */
 @media (prefers-reduced-motion:no-preference){
@@ -66,9 +66,9 @@ html.ix-lock,html.ix-lock body{overflow:hidden!important;overscroll-behavior:non
 html.ix-on .ix__stage{
   position:absolute;inset:0;overflow:hidden;
   --sh:100vh; /* 글자가 놓이는 높이 — 폰 주소창이 펴진 상태(svh)에서도 가운데 · 아래 안내가 가려지지 않게 */
-  --a1:clamp(0,(var(--t,0) - .1) / .5,1); --a1s:clamp(0,(var(--t,0) - .6) / .5,1); --y1:clamp(0,(var(--t,0) - 1.5) / .35,1);
+  --a1:clamp(0,(var(--t,0) - .1) / .5,1); --a1s:clamp(0,(var(--t,0) - .6) / .5,1); --y1:clamp(0,(var(--t,0) - 1.5) / .2,1);
   --sw:clamp(0,(var(--t,0) - .1) / 1.6,1);
-  --t2i:clamp(0,(var(--t,0) - 1.55) / .45,1); --g2:clamp(0,(var(--t,0) - 1.7) / .7,1); --t2o:clamp(0,(var(--t,0) - 2.9) / .3,1);
+  --t2i:clamp(0,(var(--t,0) - 1.68) / .32,1); --g2:clamp(0,(var(--t,0) - 1.7) / .7,1); --t2o:clamp(0,(var(--t,0) - 2.9) / .3,1);
   --t3i:clamp(0,(var(--t,0) - 3.1) / .3,1); --t3o:clamp(0,(var(--t,0) - 4.12) / .25,1);
   --fl:calc(clamp(0,(var(--t,0) - 3.9) / .5,1) - clamp(0,(var(--t,0) - 6.75) / .3,1)); --rec:clamp(0,(var(--t,0) - 4.9) / .7,1);
   --al:clamp(0,(var(--t,0) - 4.3) / 1.1,1); --alo:clamp(0,(var(--t,0) - 6.75) / .3,1);
@@ -109,7 +109,7 @@ html.ix-on .ix__alpha-dot{fill:#F0CF8E;opacity:calc(var(--fl) * (1 - var(--al) *
 html.ix-on .ix__scene{position:absolute;left:0;right:0;top:0;height:var(--sh);display:grid;place-items:center;align-content:center;margin:0;padding:0 16px}
 
 /* 01 — 2027: 어둠에서 무게 있게 드러나고, 빛이 획을 훑은 뒤 뒤로 물러나 다음 장면에 자리를 내준다 */
-html.ix-on .ix__s1{row-gap:clamp(8px,1.6vh,18px);opacity:calc(var(--a1) * (1 - var(--y1)));transform:translate3d(0,calc(var(--y1) * -4vh),0) scale(calc(1 - .38 * var(--y1)))}
+html.ix-on .ix__s1{row-gap:clamp(8px,1.6vh,18px);opacity:calc(var(--a1) * (1 - var(--y1)));transform:translate3d(0,calc(var(--y1) * -6vh),0) scale(calc(1 + .06 * var(--y1)))}
 html.ix-on .ix__year{font-size:clamp(7rem,30vw,26rem);font-weight:500;line-height:.82;letter-spacing:-.035em;background:linear-gradient(180deg,#FFF8EC 0%,#F7E6C4 34%,#EDBB80 66%,#C9786A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(235,183,116,.22));transform:scale(calc(.965 + .035 * var(--a1)))}
 html.ix-on .ix__year-sub{margin:0!important;padding-left:.3em;opacity:var(--a1s);transform:translate3d(0,calc((1 - var(--a1s)) * 8px),0)}
 /* 02 — TREND KOREA 2027: 양옆의 가는 기준선이 그어지고 글자가 그 사이에 선다 */
@@ -223,3 +223,11 @@ html.ix-on .ix__grain{position:absolute;inset:-50%;z-index:2;pointer-events:none
 @media (max-width:420px){html.ix-on .ix__brand{display:none}.ix__ctl{left:16px;right:16px!important;justify-content:flex-end;flex-wrap:wrap}.ix__switch b{display:none}.ix__cv{order:-1}}
 @media (prefers-reduced-motion:reduce){.ix__cue i{animation:none!important}}
 @media print{.ix{display:none!important}#manifesto{margin-top:0!important}}
+/* V41 이름 장면 — 첫 화면 히어로와 같은 세리프 ‘YUBIN / KIM’ 두 줄로 끝나 그대로 이어지게(매치 컷). 한글 이름은 명조로 아래에 작게 · 기준선은 샴페인 금색(파란색 섞지 않기) */
+.ix__ko.font-serif{font-family:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:.88}
+.ix__ko.font-serif span{display:block}
+.ix__en.font-myeongjo{font-family:"Nanum Myeongjo",serif;font-weight:700;letter-spacing:.5em;margin:.55em -.5em 0 0!important}
+.ix__tag.font-myeongjo{font-family:"Nanum Myeongjo",serif;letter-spacing:.01em}
+.ix__rule{background:linear-gradient(90deg,transparent,#D6BD88 20%,#D6BD88 80%,transparent)}
+.ix__brand .font-ko{letter-spacing:.12em}
+html.ix-on .ix__ko.font-serif{font-size:clamp(3.6rem,15vw,10.5rem);letter-spacing:-.01em}
