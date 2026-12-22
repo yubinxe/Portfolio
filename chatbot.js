@@ -679,7 +679,7 @@
     head.innerHTML =
       '<button class="yk-head__close" aria-label="닫기">' + ICON_BACK + '<span>닫기</span></button>' +
       '<div class="yk-ava" aria-hidden="true">YK<i></i></div>' +
-      '<div class="yk-head__name">' + escapeHtml(CFG.brandKo) + '<small>Concierge</small></div>' +
+      '<div class="yk-head__name">' + escapeHtml(CFG.brandKo) + '<small>안내</small></div>' +
       '<div class="yk-head__sub">' + escapeHtml(CFG.subtitle) + "</div>";
     head.querySelector(".yk-head__close").addEventListener("click", close);
 

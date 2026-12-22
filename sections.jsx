@@ -64,7 +64,7 @@ function AdminNavBtn() {
     >
       <svg className="hnav__lock" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2.5" y="6.2" width="9" height="6.3" rx="1" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d={unlocked ? "M4.6 6.2V4.4a2.4 2.4 0 0 1 4.6-1" : "M4.6 6.2V4.4a2.4 2.4 0 0 1 4.8 0v1.8"} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>
       <i aria-hidden="true" />
-      <span className="hnav__admin-t">{unlocked ? "Admin · 해금" : "Admin"}</span>
+      <span className="hnav__admin-t">{unlocked ? "관리 · 해금" : "관리"}</span>
     </button>
   );
 }
@@ -103,7 +103,7 @@ function Nav() {
             <span className="hnav__cta">
               <a href="resume.html" className="hnav__cv" lang="fr">Résumé</a>
               <a href="#contact" className="btn hnav__contact">
-                Contact <ArrowUpRight size={14} />
+                연락하기 <ArrowUpRight size={14} />
               </a>
             </span>
             <button type="button" className="mnav-btn" data-mnav-toggle="" aria-expanded="false" aria-controls="mnav">
@@ -443,7 +443,7 @@ function Signature() {
     <section id="signature" ref={ref} className="sig" aria-labelledby="sig-title">
       <div className="wrap">
         <header className="sig__head reveal">
-          <p className="sig__k font-sans"><span lang="en">Signature</span><b className="font-ko">부동산 × AI</b></p>
+          <p className="sig__k font-sans"><b className="font-ko">부동산 × AI</b></p>
           <h2 id="sig-title" className="sig__t font-ko"><span className="sig__ta">부동산 현장의 질문에,</span> <span className="sig__tb">직접 만든 제품으로 답합니다</span></h2>
           <p className="sig__lead font-ko">KREMA AI 전시관과 부동산산업의 날에서 직접 시연한 두 작품. 같은 판단이 컨설팅과 정책으로 이어집니다.</p>
         </header>
@@ -493,7 +493,7 @@ function HeroClassic() {
 
         <div className="wrap reveal hero-copy">
           <div className="menu-rule hero-rule"><i /></div>
-          <p className="eyebrow hero-eyebrow">AI × Public Policy · Field Operator</p>
+          <p className="eyebrow hero-eyebrow font-ko">AI × 정책 · 현장 실무</p>
           <h1 id="hero-title" className="font-serif hero-name">
             <span className="sr-only">김유빈 Yubin Kim — AI × 정책 전문가 </span>
             <span aria-hidden="true" className="hero-name__rows">
@@ -512,14 +512,14 @@ function HeroClassic() {
             <a href="#ax-desk" className="btn btn--ghost">AI · 법률 AX</a>
           </div>
           <p className="hero-alt">
-            <a href="brief.html" data-mode-go="brief" className="hero-brief font-ko"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="currentColor" /><rect x="7" y="1" width="4" height="4" fill="currentColor" /><rect x="1" y="7" width="4" height="4" fill="currentColor" /><rect x="7" y="7" width="4" height="4" fill="currentColor" /></svg><b>한눈에 보기</b><small>간결 모드 · Executive Brief</small></a>
+            <a href="brief.html" data-mode-go="brief" className="hero-brief font-ko"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="currentColor" /><rect x="7" y="1" width="4" height="4" fill="currentColor" /><rect x="1" y="7" width="4" height="4" fill="currentColor" /><rect x="7" y="7" width="4" height="4" fill="currentColor" /></svg><b>한눈에 보기</b><small>간결 모드</small></a>
             <a href="story.html" className="hero-story font-ko">✳ 3분 이야기로 보기 <span aria-hidden="true">→</span></a>
           </p>
         </div>
 
         <button type="button" className="ix-replay font-ko" onClick={() => ykIntro.replay()}>▶ 인트로 다시 보기</button>
         <a href="#hub" className="scroll-cue" aria-label="다음 내용으로">
-          <span className="font-sans">SCROLL</span>
+          <span className="font-ko">아래로</span>
           <i />
         </a>
       </div>
@@ -597,7 +597,7 @@ function CaseIndex() {
     <section id="cases" ref={ref} className="cx" aria-labelledby="cx-title">
       <div className="wrap">
         <header className="cx__head reveal">
-          <p className="cx__k font-ko">주요 실무 사례 <span className="font-sans" lang="en">Case Studies</span></p>
+          <p className="cx__k font-ko">주요 실무 사례</p>
           <h2 id="cx-title" className="cx__t font-myeongjo">법률 실무를 이해하고,<br />업무체계를 다시 설계하다.</h2>
           <p className="cx__s font-ko">법률 AI 전환 · 프로세스 개선 · 시스템 구현 — 대표 사례 8선</p>
         </header>
@@ -624,7 +624,7 @@ function MobileReel() {
     <section className="mreel" aria-labelledby="mreel-h">
       <div className="mreel__head">
         <h2 id="mreel-h" className="font-ko">사진으로 보는 기록</h2>
-        <span className="font-sans" aria-hidden="true">SWIPE →</span>
+        <span className="font-ko" aria-hidden="true">옆으로 넘기기 →</span>
       </div>
       <ol className="mreel__list">
         {JOURNAL.map((j) => (
@@ -663,9 +663,9 @@ const HONORS = [
 const LAUREL = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
-  { k: "POLICY", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
-  { k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
-  { k: "PRESS", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
+  { k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
+  { k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
+  { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
 ];
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
@@ -697,7 +697,7 @@ const EXEC = {
 function ExecSummary() {
   return (
     <div className="exs reveal" aria-labelledby="exs-h">
-      <p className="exs__k font-sans">Executive Summary <span className="font-ko">요약</span></p>
+      <p className="exs__k font-ko">한눈에 보는 요약</p>
       <h2 id="exs-h" className="exs__lead font-ko">{EXEC.lead}</h2>
       <p className="exs__sub font-ko">{EXEC.sub}</p>
       <p className="exs__id font-ko">{EXEC.id}</p>
@@ -709,7 +709,6 @@ function ExecSummary() {
       <div className="exs__pil">
         {EXEC.pillars.map((p) => (
           <div key={p.t} className="exs__p">
-            <p className="exs__pk font-sans" lang="en">{p.k}</p>
             <h3 className="font-ko"><a href={p.href}>{p.t}</a></h3>
             <ul className="font-ko">{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
@@ -752,7 +751,7 @@ function Casebook() {
     <section id="casebook" ref={ref} className="cbk" aria-labelledby="cbk-t">
       <div className="wrap">
         <header className="cbk__head reveal">
-          <p className="cbk__k font-sans">Case Studies <span className="font-ko">대표 케이스 3선</span></p>
+          <p className="cbk__k font-ko">대표 케이스 3선</p>
           <h2 id="cbk-t" className="cbk__t font-ko">세 개의 현장, 하나의 방식</h2>
           <p className="cbk__lead font-ko">배경과 문제를 먼저 적고, AI · 데이터로 접근한 방법과 정책 · 현장에 남는 시사점까지 같은 순서로 정리했습니다.</p>
         </header>
@@ -764,7 +763,7 @@ function Casebook() {
               <dl className="cbk__steps">
                 {CB_STEPS.map(([n, ko, en], j) => (
                   <div key={n} className="cbk__step">
-                    <dt className="font-ko"><b className="font-sans">{n}</b>{ko}<em className="font-sans" lang="en">{en}</em></dt>
+                    <dt className="font-ko"><b className="font-sans">{n}</b>{ko}</dt>
                     <dd className="font-ko">{c.rows[j]}</dd>
                   </div>
                 ))}
@@ -802,7 +801,7 @@ function CategoryHub() {
           ))}
         </ol>
         <div className="hub__honors reveal">
-          <p className="hub__news-k font-ko">수상 · 선정 <span className="font-sans" lang="en">Honors</span></p>
+          <p className="hub__news-k font-ko">수상 · 선정</p>
           <ol>
             {HONORS.map((h) => (
               <li key={h.t}>
@@ -815,7 +814,7 @@ function CategoryHub() {
           </ol>
         </div>
         <div className="hub__news reveal">
-          <p className="hub__news-k font-ko">최근 소식 <span className="font-sans" lang="en">News</span></p>
+          <p className="hub__news-k font-ko">최근 소식</p>
           <ol>
             {NEWS.map((x) => (
               <li key={x.k}>
@@ -842,7 +841,7 @@ function EntryTracks() {
   return (
     <section id="entry" className="entry" aria-labelledby="entry-h">
       <div className="wrap">
-        <h2 id="entry-h" className="entry__h font-ko">어디서부터 보시겠어요? <span className="font-sans" lang="en">Start Here</span></h2>
+        <h2 id="entry-h" className="entry__h font-ko">어디서부터 보시겠어요?</h2>
         <ol className="entry__list">
           {ENTRY.map((e) => (
             <li key={e.k} className="entry__item">
@@ -883,13 +882,13 @@ function Ledger() {
   return (
     <section id="glance" ref={ref} className="ledger glance" aria-labelledby="glance-title">
       <div className="wrap reveal">
-        <h2 id="glance-title" className="glance__h"><span className="font-ko">이렇게 일합니다</span><span className="font-serif" lang="en">How I Work</span></h2>
+        <h2 id="glance-title" className="glance__h"><span className="font-ko">이렇게 일합니다</span></h2>
         <ol className="glance__list">
           {GLANCE.map((g) => (
             <li key={g.n}>
               <a href={g.href} className="glance__item">
                 <b className="font-serif">{g.n}</b>
-                <h3><span className="font-ko">{g.ko}</span><em className="font-sans" lang="en">{g.en}</em></h3>
+                <h3><span className="font-ko">{g.ko}</span></h3>
                 <p className="glance__d font-ko">{g.d}</p>
                 <p className="glance__ev font-ko"><span>근거</span>{g.ev}</p>
               </a>
@@ -1028,7 +1027,7 @@ function HexMap() {
           {HEX.flatMap((x) => (x.alias || []).map((a) => <span key={a} id={a} className="hex__alias" aria-hidden="true" />))}
         </div>
         <div id="hex-panel" role="tabpanel" aria-labelledby={cur.id} className="hex__panel" key={cur.id}>
-          <p className="hex__k font-sans">{String(act + 1).padStart(2, "0")} / 06 · <span lang="en">{cur.en}</span></p>
+          <p className="hex__k font-sans">{String(act + 1).padStart(2, "0")} / 06</p>
           <h3 className="hex__t font-ko">{cur.ko}</h3>
           <p className="hex__line font-myeongjo">{cur.line}</p>
           <p className="hex__h font-ko">대표 실적</p>
@@ -1180,7 +1179,7 @@ const CREDS = [
 
 
 const CASES = [
-  { n: "01", title: "감정평가사 필드워크", tag: "Three.js · 실지조사 시뮬레이션", feature: true,
+  { n: "01", title: "감정평가사 필드워크", tag: "3D 실지조사 시뮬레이션", feature: true,
     manual: "실지조사 절차와 감정평가·공간정보 관련 조문, 지목 28종을 교재로 읽고 외우던 학습.",
     auto: "3D로 옮긴 서울을 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 직접 수행하고, 조문 카드와 지목을 장소에서 수집.",
     judge: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지, 어느 조문을 어느 현장에 붙여야 기억되는지는 감정평가 실무를 알아야 설계할 수 있습니다." },
@@ -1206,7 +1205,7 @@ function Composite() {
         <details className="arsenal fold" id="arsenal">
           <summary>
             <span className="fold__t">
-              <span className="eyebrow">The Arsenal</span>
+              <span className="eyebrow font-ko">쓰는 도구</span>
               <strong className="font-ko">실무에서 다루는 도구</strong>
             </span>
             <i className="fold__icon" aria-hidden="true" />
@@ -1226,7 +1225,7 @@ function Composite() {
         <details className="creds fold" id="credentials">
           <summary>
             <span className="fold__t">
-              <span className="eyebrow">The Credentials</span>
+              <span className="eyebrow font-ko">자격 · 인증</span>
               <strong className="font-ko">보유 자격 <em>{CREDS.length}건</em></strong>
             </span>
             <i className="fold__icon" aria-hidden="true" />
@@ -1251,13 +1250,13 @@ function Composite() {
     <section className="whyc" ref={bandRef}>
       <div className="wrap">
         <div className="menu-rule reveal" style={{ marginBottom: 26 }}><i /></div>
-        <p className="whyc__k font-ko reveal">전략 판단의 기록 <span className="font-sans" lang="en">Strategy Cases</span></p>
+        <p className="whyc__k font-ko reveal">전략 판단의 기록</p>
 
         <h2 className="whyc__lead font-myeongjo reveal">
           AI가 답을 만드는 시대,<br />
           <em>무엇을 물을지 결정하는 사람이 되겠습니다.</em>
         </h2>
-        <p className="whyc__en font-serif reveal" lang="en">Technology for Execution. Judgment for Direction.</p>
+        <p className="whyc__en font-myeongjo reveal">실행은 기술로, 방향은 판단으로.</p>
 
         <p className="whyc__intro font-ko reveal">
           시스템은 분석과 실행을 돕습니다. 그러나 결과가 큰 결정 — 무엇을 문제로 삼을지, 이해관계가 부딪칠 때 무엇을 앞세울지,
@@ -1268,22 +1267,22 @@ function Composite() {
           {CASES.map((c, i) => (
             <article key={c.n} className={"wcase reveal" + (c.feature ? " wcase--feature" : "")} style={{ transitionDelay: `${i * 80}ms` }}>
               <div className="wcase__head">
-                <span className="wcase__n font-serif">Case {c.n}</span>
+                <span className="wcase__n font-serif">사례 {c.n}</span>
                 <h3 className="wcase__t font-ko">{c.title}</h3>
-                {c.feature && <span className="wcase__badge font-sans">Featured · 감정평가</span>}
+                {c.feature && <span className="wcase__badge font-sans">대표 · 감정평가</span>}
                 <span className="wcase__tag font-sans">{c.tag}</span>
               </div>
               <div className="wcase__flow">
                 <div className="wcase__cell">
-                  <span className="wcase__lbl font-sans">As-Is · 기존 방식</span>
+                  <span className="wcase__lbl font-ko">기존 방식</span>
                   <p className="font-ko">{c.manual}</p>
                 </div>
                 <div className="wcase__cell wcase__cell--auto">
-                  <span className="wcase__lbl font-sans">To-Be · AI 적용</span>
+                  <span className="wcase__lbl font-ko">AI 적용</span>
                   <p className="font-ko">{c.auto}</p>
                 </div>
                 <div className="wcase__cell wcase__cell--judge">
-                  <span className="wcase__lbl font-sans">Judgment · 전략 판단</span>
+                  <span className="wcase__lbl font-ko">전략 판단</span>
                   <p className="font-ko">{c.judge}</p>
                 </div>
               </div>
@@ -1315,7 +1314,7 @@ function FieldworkStrip() {
     <div className="fw reveal">
       <div className="fw__head">
         <div>
-          <p className="eyebrow fw__eyebrow">Playable — 직접 만든 것을 직접 해보기</p>
+          <p className="eyebrow fw__eyebrow font-ko">직접 만든 것을 직접 해 보기</p>
           <h3 className="fw__title font-ko">읽는 대신 걸어서 익히는 감정평가 필드워크</h3>
           <p className="fw__sub font-ko">
             감정평가 실무를 그대로 옮겼습니다. 절차를 설명하는 대신 절차를 걷게 만들었습니다.
@@ -1348,7 +1347,7 @@ function FieldworkStrip() {
 
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
-  { id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 12)",
+  { id: "tl-lawfirm", group: "work", year: "2026", tag: "계약직", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 12)",
     desc: "", proof: "cases.html", proofLabel: "실무 사례 개요",
     /* V33 — 기관 이력서 서식(개조식 · 표). 소속은 글이 아니라 사진(공식 프로필 · 간담회 명패)으로 표기 — 사진 게재는 법무법인 동의 */
     org: {
@@ -1417,7 +1416,7 @@ const TRAJECTORY = [
     desc: "기초군사훈련 과정에서 분대의 통솔과 임무 수행 성과를 인정받아 최우수 분대로 선정되었으며, 육군훈련소장(소장)의 상장을 수상." },
   { id: "tl-army-signal", group: "honor", year: "2022", color: "var(--lilac)", title: "육군정보통신학교장 상장 수상",
     desc: "軍 특성화고 현장실습 기간 중 희생정신과 학업성적 우수로 타의 모범이 되어 육군정보통신학교장(준장)으로부터 상장을 수상(2022. 7. 1, 제183호)." },
-  { id: "tl-vattenfall", group: "work", year: "2022", tag: "INTERNSHIP", color: "var(--butter)", title: "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십 (2022. 10. 4 ~ 11. 21)",
+  { id: "tl-vattenfall", group: "work", year: "2022", tag: "인턴십", color: "var(--butter)", title: "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십 (2022. 10. 4 ~ 11. 21)",
     desc: "독일 베를린 소재 Vattenfall Wärme Berlin AG 기술교육부서(Technical Training Department)에서 전기공학 · 배선 · 보호설비 · 기술기준 관련 실습에 참여했습니다. 2022년 11월 발급된 추천서에는 업무의 신뢰성, 성실한 수행과 팀워크에 대한 긍정적인 평가가 담겨 있습니다. 정규직 재직이 아닌 인턴십이며, 회사명은 2022년 당시 기준입니다.", proof: "career.html#cv-vattenfall", proofLabel: "인턴십 상세 · 증빙 요약" },
   { id: "tl-osz-tiem", group: "edu", year: "2022", color: "var(--butter)", title: "독일 OSZ TIEM 전기기술 · 직업교육 참여 (2022. 9. 6 ~ 9. 30)",
     desc: "독일 베를린 OSZ TIEM(Technische Informatik, Industrieelektronik und Energiemanagement)에서 전기공학 · 기술실습과 독일어 · 영어, 수학, 경제 · 사회 분야 수업에 참여했습니다. 교육 참여 증명서에는 과제 수행과 교육 현장에서의 성실한 태도에 대한 긍정적인 평가가 기재돼 있습니다. 학위 · 자격이 아닌 교육 참여 증명입니다.", proof: "gallery.html#germany-2022", proofLabel: "베를린 2022 기록 보기" },
@@ -1425,8 +1424,8 @@ const TRAJECTORY = [
 
 /* 현장 일지 — 청와대 청년의날 다음 장. 날짜 도장으로 잇는다 (성평등 공론장은 대외활동 목록에만) */
 const DIARY = [
-  { id: "rei-day", date: "11.11", day: "WED", tone: "brick", chip: "집캐치 발표 · 내빈 응대",
-    eyebrow: "Field Diary — 2026. 11. 11", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
+  { id: "rei-day", date: "11.11", day: "수", tone: "brick", chip: "집캐치 발표 · 내빈 응대",
+    eyebrow: "현장 일지 — 2026. 11. 11", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
     body: "제11회 부동산산업의 날에서 한국부동산마케팅협회(KREMA) 홍보부스에 참여해, 직접 개발한 청약 · 공공임대 공고 탐색 서비스 집캐치를 발표 · 시연하고 찾아온 내빈을 응대했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다. 보도에 따르면 국토교통부 관계자와 9개 부동산경제단체 대표, 프롭테크 기업인, 학계 전문가 등 400여 명이 참석했습니다.",
     quote: "새로운 가치, 함께하는 부동산! 변화와 혁신으로 미래를 열다!",
     facts: [["주최·주관", "한국부동산경제단체연합회 · 한국공인중개사협회"], ["후원", "국토교통부 · 한국부동산원 · 주택도시보증공사"], ["장소", "건설회관 · 서울 강남구"], ["역할", "KREMA 홍보부스 · 집캐치 발표 · 시연 · 내빈 응대"]],
@@ -1439,8 +1438,8 @@ const DIARY = [
       ["중앙일보 · 2026. 11. 11", "한국부동산마케팅협회 4명, ‘부동산산업의 날’ 국토부 장관 표창", "서울시 매력일자리 참여자 김유빈 씨가 개발한 ‘집캐치(ZIPCATCH)’도 소개됐다.", "https://www.joongang.co.kr/article/25477695"]],
     press: [["서울파이낸스 · 집캐치 소개", "https://www.seoulfn.com/news/articleView.html?idxno=642571"], ["헤럴드경제 · 행사", "https://biz.heraldcorp.com/article/10933818"]],
     href: "gallery.html#rei-day", cta: "현장 사진 · 보도 보기" },
-  { id: "moef-youth", date: "10.27", day: "TUE", tone: "sage", chip: "간담회 참석",
-    eyebrow: "Field Diary — 2026. 10. 27", title: "재정경제부 제1차관 청년 현장방문 및 간담회",
+  { id: "moef-youth", date: "10.27", day: "화", tone: "sage", chip: "간담회 참석",
+    eyebrow: "현장 일지 — 2026. 10. 27", title: "재정경제부 제1차관 청년 현장방문 및 간담회",
     body: "권대영 재정경제부 제1차관의 취임 후 첫 현장 행보로 마련된 청년 간담회에 참석했습니다. 간담회에 앞서 SVC Seoul 입주 청년 창업기업의 AI 기반 주거지 탐색 · 공공사업 검색·매칭 서비스 시연 참관이 있었고, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융에 대한 현장 의견을 전했습니다.",
     facts: [["주최", "재정경제부"], ["장소", "SVC Seoul · 서울 마포구"], ["함께", "권대영 재정경제부 제1차관 · 조영학 재정경제부 청년보좌역"], ["주제", "주거 · 일자리 · 서민금융"]],
     main: { name: "moef-group", alt: "김유빈 활동 기록 — 권대영 재정경제부 제1차관 청년 현장방문 및 간담회 단체 사진(2026. 10. 27 · SVC Seoul)", pos: "50% 45%", w: 1600, h: 777 },
@@ -1522,7 +1521,7 @@ function TlSub({ e }) {
 function OrgRecord({ org }) {
   return (
     <div className="org">
-      <p className="org__bar"><b className="font-ko">경력 사항</b><span className="font-sans" lang="en">Employment Record</span></p>
+      <p className="org__bar"><b className="font-ko">경력 사항</b></p>
       <div className="org__body">
         <table className="org__t font-ko"><tbody>
           {org.rows.map(([k, v]) => (
@@ -1630,7 +1629,7 @@ function Trajectory() {
               sizes="(max-width: 900px) 92vw, 52vw" alt="김유빈 활동 기록 — 2026 청년의날 기념행사 현장 (연합뉴스 보도사진)" loading="lazy" width="860" height="592" />
           </a>
           <figcaption className="tl-feature__body">
-            <p className="eyebrow">Highlight — 2026</p>
+            <p className="eyebrow font-ko">주요 장면 — 2026</p>
             <h3 className="font-ko">청와대 · 대통령 주관 2026 청년의날 기념행사 참석</h3>
             <p className="font-ko">
               청년 대표로 초청되어 ‘2026 청년의 날 오픈마이크’ 현장에 참석했습니다. 청년 정책의 방향과 현장의 과제를
@@ -1649,7 +1648,7 @@ function Trajectory() {
         <ol className="tl-ribbon font-ko" aria-label="이력 한눈에">
           {TRAJ_GROUPS.map((g) => {
             const n = g.order ? g.order.length : TRAJECTORY.filter((e) => e.group === g.key).length;
-            return <li key={g.key} data-tlx="chip"><a href={"#tlg-" + g.key}><b className="font-serif">{n}</b><span>{g.ko}</span><i className="font-sans" lang="en">{g.en}</i></a></li>;
+            return <li key={g.key} data-tlx="chip"><a href={"#tlg-" + g.key}><b className="font-serif">{n}</b><span>{g.ko}</span></a></li>;
           })}
         </ol>
         <div className="tl-groups">
@@ -1661,8 +1660,7 @@ function Trajectory() {
             return (
               <div key={g.key} id={"tlg-" + g.key} className="tl-group reveal" data-kind={g.key}>
                 <div className="tl-group__label">
-                  <p className="eyebrow">{g.en}</p>
-                  <h3 className="font-ko">{g.ko}</h3>
+                                    <h3 className="font-ko">{g.ko}</h3>
                   <p className="tl-dial" aria-hidden="true"><b className="font-serif">01</b><i className="font-sans">/ {String(rows.length).padStart(2, "0")}</i></p>
                   <span className="tl-meter" aria-hidden="true"><i /></span>
                 </div>
@@ -1996,7 +1994,7 @@ function AtelierSection() {
     <section id="atelier" ref={ref} className="atl" aria-labelledby="atl-h">
       <div className="wrap">
         <header className="atl__head reveal">
-          <p className="atl__k font-ko"><span className="atl__badge">개인사업</span> 직접 운영하는 AX 컨설팅 스튜디오 <span className="font-sans" lang="en">Atelier AX</span></p>
+          <p className="atl__k font-ko"><span className="atl__badge">개인사업</span> 직접 운영하는 AX 컨설팅 스튜디오</p>
           <h2 id="atl-h" className="atl__t font-ko">아뜰리에 AX — 업무를 다시 설계하고,<br />작동하는 AI까지.</h2>
           <p className="atl__lead font-ko">2026년 서울에서 개인사업자로 출범한 1인 AX 컨설팅 스튜디오의 대표입니다. 기업의 업무를 진단하고, AI와 자동화를 결합해 실제로 운영할 수 있는 시스템으로 구현합니다.</p>
           <p className="atl__motto font-myeongjo">“기획한 사람이 만들고, 만든 사람이 설명합니다.”</p>
@@ -2019,10 +2017,10 @@ function AtelierSection() {
             <a href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer" aria-label="Atelier AX Studio Demo 열기">
               <img src="images/atelier/studio-1280.jpg" alt="Atelier AX Studio Demo — 아이디어를 설명하면 AI 팀이 기획부터 검증까지 단계별로 보여 주는 공개 시연" width="1280" height="800" loading="lazy" decoding="async" />
             </a>
-            <figcaption className="font-ko">Studio Demo · 공개 시연(가상 데이터)</figcaption>
+            <figcaption className="font-ko">스튜디오 시연 · 가상 데이터</figcaption>
           </figure>
           <div className="atl__studio-txt">
-            <p className="atl__k2 font-sans">STUDIO DEMO</p>
+            <p className="atl__k2 font-ko">스튜디오 시연</p>
             <h3 className="font-ko">AI 팀이 일하는 과정을 직접 조작해 보는 시연</h3>
             <ol className="atl__steps font-ko">{ATELIER.steps.map((s, i) => <li key={s}><i className="font-sans">{i + 1}</i>{s}</li>)}</ol>
             <p className="atl__gate font-ko"><b>사람이 승인하는 관문 4곳</b> — AI는 실행하고, 사람은 승인하며, 모든 단계가 기록으로 남습니다.</p>
@@ -2033,7 +2031,7 @@ function AtelierSection() {
         </dl>
         <p className="atl__acts reveal">
           <a className="btn atl__go" href={ATELIER.url} target="_blank" rel="noreferrer">공식 사이트 <ArrowUpRight size={14} /></a>
-          <a className="btn btn--ghost" href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer">Studio Demo <ArrowUpRight size={14} /></a>
+          <a className="btn btn--ghost" href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer">스튜디오 시연 보기 <ArrowUpRight size={14} /></a>
           <a className="btn btn--ghost" href={ATELIER.url + "contact/"} target="_blank" rel="noreferrer">AX 상담 신청 <ArrowUpRight size={14} /></a>
         </p>
       </div>
@@ -2066,8 +2064,8 @@ function AXCommand() {
     <section id="ax-desk" className="axc axc--brief" aria-labelledby="axc-title">
       <div className="wrap axc__wrap">
         <header className="axc__mast">
-          <p className="axc__k font-ko">03 법률 AI 전환 · AX <span className="font-sans" lang="en">Legal AX · Overview</span></p>
-          <h2 id="axc-title" className="axc__title"><span className="font-ko">반복은 프로그램에, 판단은 사람에게 —<br />업무의 구조를 바꾸는 AX</span><span className="font-serif" lang="en">Legal Operations · AI Transformation</span></h2>
+          <p className="axc__k font-ko">03 법률 AI 전환 · AX</p>
+          <h2 id="axc-title" className="axc__title"><span className="font-ko">반복은 프로그램에, 판단은 사람에게 —<br />업무의 구조를 바꾸는 AX</span></h2>
           <div className="axc__lead font-ko">
             <p><b>실무 AX 3종 공식 도입 · 공개 시연 4종 · 범용 확장 3종.</b> 법률 실무의 반복 대조는 프로그램이 맡고, 판단은 담당자에게 남기는 방향으로 업무 구조를 바꿨습니다.</p>
           </div>
@@ -2088,7 +2086,7 @@ function AXCommand() {
               <p className="axb__h font-ko"><b className={"axc__st axc__st--" + g.k.toLowerCase()}>{g.k}</b><span><strong>{g.ko}</strong><em>{g.sub}</em></span></p>
               <ol>
                 {g.items().map(([n, t, en, id]) => (
-                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong><em className="font-sans" lang="en">{en}</em>{g.lock && <i className="axb__veil font-ko" aria-label="구조 · 결과는 비공개"><u aria-hidden="true">구조 · 결과 ▮▮▮▮▮▮ ▮▮▮▮</u><small>메일로 요청</small></i>}</span></li>
+                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong>{g.lock && <i className="axb__veil font-ko" aria-label="구조 · 결과는 비공개"><u aria-hidden="true">구조 · 결과 ▮▮▮▮▮▮ ▮▮▮▮</u><small>메일로 요청</small></i>}</span></li>
                 ))}
               </ol>
             </div>
@@ -2516,10 +2514,10 @@ function Sys06In() {
 }
 
 const AX_SUPPORT = [
-  { id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "공익사업 실무 자료 구조화", kind: "분석 · 발표 자료 — 세부 비공개",
+  { id: "ax-compensation", tag: "실무 01", title: "Compensation Analysis", ko: "공익사업 실무 자료 구조화", kind: "분석 · 발표 자료 — 세부 비공개",
     desc: "감정평가 → 보상협의 → 재결로 이어지는 절차와 쟁점을 구조화했습니다.",
     steps: [["필지 확인", "Parcel"], ["감정평가 자료", "Appraisal"], ["보상협의", "Consultation"], ["재결", "Adjudication"]] },
-  { id: "ed-07", tag: "실무 02 · Practice", title: "Dispatch Automation", ko: "반복 발송 업무 자동화", kind: "사내 운영 · 세부 비공개",
+  { id: "ed-07", tag: "실무 02", title: "Dispatch Automation", ko: "반복 발송 업무 자동화", kind: "사내 운영 · 세부 비공개",
     desc: "반복되던 발송 절차를 자동화 · 표준화했습니다.",
     steps: [["명세서 준비", "Prepare"], ["표준 양식", "Standardize"], ["메일 발송", "Send"], ["처리 완료", "Complete"]] },
 ];
@@ -2565,7 +2563,7 @@ function PracticeText({ item, step, go, extra }) {
       <p className="axp__kind font-ko">{item.kind}</p>
       <ol className="axp__steps font-ko">
         {item.steps.map(([ko, en], i) => (
-          <li key={ko}><button type="button" aria-current={i === step ? "step" : undefined} className={i <= step ? "is-done" : ""} onClick={() => go(i)}><b className="font-sans">{pad2(i + 1)}</b>{ko}<em className="font-sans" lang="en">{en}</em></button></li>
+          <li key={ko}><button type="button" aria-current={i === step ? "step" : undefined} className={i <= step ? "is-done" : ""} onClick={() => go(i)}><b className="font-sans">{pad2(i + 1)}</b>{ko}</button></li>
         ))}
       </ol>
       <p className="axp__desc font-ko">{item.desc}</p>
@@ -2583,7 +2581,7 @@ function OpsMail({ e }) {
     <div id="work-systems" className={"axo" + (on ? " is-on" : "")} ref={box}>
       <article id={"ed-" + e.n} className="axo__card">
         <div className="axo__txt">
-          <p className="axc__k font-ko">운영 흐름 <span className="font-sans" lang="en">Operational Workflow</span></p>
+          <p className="axc__k font-ko">운영 흐름</p>
           <h4 className="font-ko">{t1}<small>{t2.replace(/^—\s*/, "")}</small></h4>
           <p className="axo__desc font-ko">{e.desc}</p>
           <dl className="axp__work font-ko">{e.work.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -2995,9 +2993,9 @@ function ArtifactsSection() {
                   <span className="wk__shot" aria-hidden="true"><TheaterShot name={THEATERS[e.n].layers[0].img} alt="" /></span>
                   <span className="wk__no font-serif" aria-hidden="true">{e.no}</span>
                   <span className="wk__k font-ko">{e.title.split("\n")[0]}</span>
-                  <span className="wk__t"><strong className="font-ko">{M.name}</strong><em className="font-sans" lang="en">{M.env}</em></span>
+                  <span className="wk__t"><strong className="font-ko">{M.name}</strong></span>
                   <span className="wk__l font-ko">{M.line}</span>
-                  <span className="wk__fig font-sans">Fig. {e.no} — {M.extra}</span>
+                  <span className="wk__fig font-ko">그림 {e.no} — {M.extra}</span>
                 </button>
               </li>
             );
@@ -3047,7 +3045,7 @@ function PolicySection() {
     <section id="policy" ref={ref} className="pol" aria-labelledby="pol-title">
       <div className="wrap">
         <header className="pol__head reveal">
-          <p className="sh__no font-ko">공공 · 정책 트랙 <span className="font-sans" lang="en">Public Policy Track</span></p>
+          <p className="sh__no font-ko">공공 · 정책 트랙</p>
           <h2 id="pol-title" className="pol__t font-ko">현장에서 본 문제를<br />제도의 언어로 옮겨 적었다</h2>
           <p className="pol__lead font-ko">법률과 부동산의 현장에서 마주한 문제는 끝내 제도와 이해관계의 문제로 이어졌다. 그래서 코드를 쓰는 데서 멈추지 않고,
             정책이 논의되는 자리로 나아가 듣고, 제안하고, 운영의 한 축을 맡았다.</p>
@@ -3055,7 +3053,7 @@ function PolicySection() {
         <div className="pol__grid">
           {POLICY.map((g) => (
             <div key={g.k} className={"pol__col pol__col--" + g.k + " reveal"}>
-              <h3 className="pol__h"><b className="pol__n font-serif" aria-hidden="true">{pad2(POLICY.indexOf(g) + 1)}</b><em className="font-sans" lang="en">{g.en}</em><span className="font-ko">{g.ko}</span></h3>
+              <h3 className="pol__h"><b className="pol__n font-serif" aria-hidden="true">{pad2(POLICY.indexOf(g) + 1)}</b><span className="font-ko">{g.ko}</span></h3>
               <ul>
                 {g.items.map((it) => (
                   <li key={it.t}>
@@ -3093,7 +3091,7 @@ function GrowthPath() {
         <li key={g.en} className={g.aim ? "grow__aim" : ""} data-tlx="step" style={{ "--i": i }}>
           <a href={g.href}>
             <b className="font-serif">{pad2(i + 1)}</b>
-            <h3><span className="font-ko">{g.ko}</span><em className="font-sans" lang="en">{g.en}</em></h3>
+            <h3><span className="font-ko">{g.ko}</span></h3>
             <p className="font-ko">{g.ev}</p>
             {g.aim && <span className="grow__tag font-ko">지향 · 진행 중</span>}
           </a>
@@ -3175,7 +3173,7 @@ function ResearchArchive() {
     <section id="research" className="ra" aria-labelledby="ra-title">
       <div className="wrap">
         <header className="ra__head">
-          <p className="ra__k font-ko">연구 · 실험 기록 <span className="font-sans" lang="en">Research Archive</span></p>
+          <p className="ra__k font-ko">연구 · 실험 기록</p>
           <h2 id="ra-title" className="font-ko">그 밖의 바이브코딩 작업 <em className="font-serif">{ARCHIVE.length}</em></h2>
           <p className="ra__sub font-ko">AI와 함께 직접 만든 부가 작업입니다. 분류를 누르면 목록이 열립니다.</p>
         </header>
@@ -3238,7 +3236,7 @@ function Lectures() {
         <SectionHead no="강의 · 소통" ko="기술을 이해하는 것에서, 이해시키는 것으로" en="AI Education & Knowledge Translation"
           lead="쓸모 있는 시스템은 쓰는 사람이 이해해야 자리 잡습니다. 실무에서 만든 것을 가르칠 수 있는 단위로 옮긴 제안 커리큘럼입니다." />
 
-        <p className="lec-pre font-ko reveal"><span className="side-note__badge font-sans">In Preparation</span>
+        <p className="lec-pre font-ko reveal"><span className="side-note__badge font-ko">준비 중</span>
           <span>실무에서 만든 것을 옮긴 <strong>제안 커리큘럼</strong>입니다 — 아직 출강 이력은 없고, 첫 강의가 열리면 연도와 함께 적겠습니다.</span></p>
         <ol className="wk wk--3 reveal" aria-label="강의 트랙 3개">
           {LECTURE_TRACKS.map((tr, i) => {
@@ -3331,11 +3329,11 @@ const ABOUT_SCAN = [
 const STORY_LINES = ["조직에서 반복되는 문제를 찾고,", "기술로 풀 수 있는 부분을", "시스템으로 옮깁니다."];
 const STORY_SHOTS = [
   { name: "profile-main", src: "images/profile-main-450.jpg", srcSet: "images/profile-main-450.jpg 450w, images/profile-main-700.jpg 700w, images/profile-main.jpg 1086w",
-    alt: "김유빈 공식 프로필 사진", chip: "Profile", cap: "김유빈 · Yubin Kim" },
+    alt: "김유빈 공식 프로필 사진", chip: "공식 프로필", cap: "김유빈" },
   { name: "ssafy-presentation", src: "images/ssafy-presentation-700.jpg", srcSet: "images/ssafy-presentation-500.jpg 500w, images/ssafy-presentation-700.jpg 700w, images/ssafy-presentation.jpg 1016w",
     alt: "김유빈 활동 기록 — 삼성청년SW·AI아카데미(SSAFY) 13기 프로젝트 발표", chip: "SSAFY 13기", cap: "프로젝트 아키텍처 발표" },
   { name: "youth-day-selfie", src: "images/youth-day-selfie-600.jpg", pos: "30% 50%",
-    alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "Youth Day 2026", cap: "청와대 청년의날 — 대통령과 함께" },
+    alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "청년의날 2026", cap: "청와대 청년의날 — 대통령과 함께" },
 ];
 
 /* 소개 — 한 편의 다큐멘터리처럼. 진행도 --p(0~1) 하나로 세 장면이 이어진다.
@@ -3407,7 +3405,7 @@ function About() {
       <div className="story__sticky">
         <div className="wrap story__grid">
           <div className="story__copy">
-            <p className="sh__no font-ko">01 소개 <span className="font-sans" lang="en">Profile</span></p>
+            <p className="sh__no font-ko">01 소개</p>
             <h3 className="story__lead font-myeongjo">
               {STORY_LINES.map((l, i) => <span key={l} className={"story__line" + (lineOn(i) ? " on" : "")}>{l}</span>)}
             </h3>
@@ -3469,14 +3467,14 @@ function Contact() {
           <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" strokeWidth="1.3" />
           <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" strokeWidth="0.9" />
           <text fontSize="9.2" letterSpacing="2.2" fill="currentColor" fontFamily="Inter, Pretendard, sans-serif" fontWeight="600">
-            <textPath href="#sealArc">AI STRATEGY · CONSULTING · SEOUL · YUBIN KIM ·</textPath>
+            <textPath href="#sealArc">AI × 정책 · 현장 실무 · 서울 · 김유빈 · 아뜰리에 AX ·</textPath>
           </text>
           <text x="60" y="68.5" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontWeight="600" fontSize="26" fill="currentColor">YK</text>
         </svg>
       </div>
       <div className="wrap reveal" style={{ position: "relative", zIndex: 2, textAlign: "center", paddingBottom: "clamp(70px,10vw,120px)" }}>
         <p className="signature signature--light font-script" aria-hidden="true">Yubin Kim</p>
-        <p className="contact-eyebrow font-ko">채용 · 협업 제안 <span className="font-sans" lang="en">Inquiries</span></p>
+        <p className="contact-eyebrow font-ko">채용 · 협업 제안</p>
         <h2 className="contact-title contact-title--ko font-myeongjo">
           다음에 풀 문제를<br /><em>함께 정의하고 싶습니다.</em>
         </h2>
@@ -3725,7 +3723,7 @@ function SectionHead({ no, ko, en, lead }) {
     <header className="sh reveal" data-no={no && /^\d+/.test(no) ? no.match(/^\d+/)[0] : undefined}>
       <div className="menu-rule" style={{ marginBottom: 22 }}><i /></div>
       {no && <p className="sh__no font-ko">{no}</p>}
-      <h2 className="sh__t"><span className="sh__ko font-ko">{ko.includes(", ") ? <><span className="sh__ka">{ko.slice(0, ko.indexOf(", ") + 1)}</span> <span className="sh__kb">{ko.slice(ko.indexOf(", ") + 2)}</span></> : ko}</span>{en && <span className="sh__en font-serif" lang="en">{en}</span>}</h2>
+      <h2 className="sh__t"><span className="sh__ko font-ko">{ko.includes(", ") ? <><span className="sh__ka">{ko.slice(0, ko.indexOf(", ") + 1)}</span> <span className="sh__kb">{ko.slice(ko.indexOf(", ") + 2)}</span></> : ko}</span></h2>
       {lead && <p className="sh__lead font-ko">{lead}</p>}
     </header>
   );
