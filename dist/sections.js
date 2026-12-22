@@ -370,7 +370,7 @@ function IntroSequence() {
     React.createElement("circle", { className: "ix__alpha-dot ix__alpha--n", cx: "628", cy: "300", r: "3.2" })
     ), /*#__PURE__*/
 
-    React.createElement("p", { className: "ix__brand font-sans", "aria-hidden": "true" }, "Yubin Kim", /*#__PURE__*/React.createElement("span", null, "Portfolio 2026")), /*#__PURE__*/
+    React.createElement("p", { className: "ix__brand font-sans", "aria-hidden": "true" }, "Yubin Kim", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uD3EC\uD2B8\uD3F4\uB9AC\uC624 2026")), /*#__PURE__*/
 
     React.createElement("div", { className: "ix__scene ix__s1" }, /*#__PURE__*/React.createElement("p", { className: "ix__year font-serif" }, "2027"), /*#__PURE__*/React.createElement("p", { className: "ix__year-sub font-myeongjo" }, "\uC2DC\uB300\uAC00 \uBC14\uB00C\uB294 \uC21C\uAC04")), /*#__PURE__*/
     React.createElement("div", { className: "ix__scene ix__s2" }, /*#__PURE__*/React.createElement("p", { className: "ix__tk" }, /*#__PURE__*/React.createElement("i", { className: "ix__guide", "aria-hidden": "true" }), /*#__PURE__*/React.createElement("span", { className: "font-sans" }, "TREND KOREA"), " ", /*#__PURE__*/React.createElement("b", { className: "font-serif" }, "2027"), /*#__PURE__*/React.createElement("i", { className: "ix__guide", "aria-hidden": "true" }))), /*#__PURE__*/
@@ -392,10 +392,10 @@ function IntroSequence() {
     ), /*#__PURE__*/
     React.createElement("div", { className: "ix__scene ix__s6" }, /*#__PURE__*/
     React.createElement("div", { className: "ix__id" }, /*#__PURE__*/
-    React.createElement("p", { className: "ix__ko font-ko" }, "\uAE40\uC720\uBE48"), /*#__PURE__*/
-    React.createElement("p", { className: "ix__en font-serif", lang: "en" }, "KIM YUBIN"), /*#__PURE__*/
+    React.createElement("p", { className: "ix__ko font-serif", lang: "en" }, /*#__PURE__*/React.createElement("span", null, "YUBIN"), " ", /*#__PURE__*/React.createElement("span", null, "KIM")), /*#__PURE__*/
+    React.createElement("p", { className: "ix__en font-myeongjo" }, "\uAE40\uC720\uBE48"), /*#__PURE__*/
     React.createElement("i", { className: "ix__rule", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("p", { className: "ix__tag font-ko" }, "\uC804\uB7B5\uC744 \uC124\uACC4\uD558\uACE0, \uAE30\uC220\uB85C \uC2E4\uD589\uD569\uB2C8\uB2E4.")
+    React.createElement("p", { className: "ix__tag font-myeongjo" }, "\uC2E4\uD589\uC740 \uAE30\uC220\uB85C, \uBC29\uD5A5\uC740 \uD310\uB2E8\uC73C\uB85C.")
     )
     ), /*#__PURE__*/
 
