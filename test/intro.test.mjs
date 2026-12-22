@@ -114,7 +114,9 @@ test("보조 문장 · 선 경로 — 문장을 가로지르지 않는 줄, 넓�
 });
 
 test("시간 기반 재생 — 스크롤 속도와 분리, 정지 구간 · 이름 장면은 가속하지 않는다", () => {
-  assert.ok(/const IX_T = \{ end: 13\.75, name: 11\.05, rate: 1\.25, boost: [\d.]+, hold: \d+ \}/.test(jsx), "시간표");
+  assert.ok(/const IX_T = \{ end: 13\.75, name: 11\.05, rate: 1\.5, flow: 1\.85, boost: [\d.]+, hold: \d+ \}/.test(jsx), "시간표");
+  /* V42: 실제 재생 ≈ 9초(정지 구간 · 이름 장면 ÷ rate + 나머지 ÷ flow) */
+  { const held = [[0.6, 1.5], [2.0, 2.9], [3.4, 4.12], [5.6, 6.75], [7.75, 8.8], [9.95, 10.8]].reduce((s, [a, b]) => s + b - a, 0) + (13.75 - 11.05); const sec = held / 1.5 + (13.75 - held) / 1.85; assert.ok(sec > 8 && sec < 9.5, "재생 " + sec.toFixed(2) + "초"); }
   assert.ok(/const IX_HOLD = \[\[/.test(jsx) && /t >= IX_T\.name \|\| IX_HOLD\.some/.test(jsx), "정지 구간 · 이름 장면 가속 없음");
   assert.ok(/now < fastUntil && !ixHeld\(t\) \? IX_T\.boost : 1/.test(block), "입력은 가속만");
   assert.ok(/e\.deltaY > 0 \|\| e\.deltaX > 0\) fast\(\)/.test(block) && !/deltaY\s*[*/]/.test(block), "delta 크기를 장면 이동량으로 쓰지 않는다");
