@@ -1084,3 +1084,13 @@ html.yk-dark .cx__ask{border-color:rgba(236,230,218,.28);background:rgba(255,255
 #g-dyl-1213-assembly img{object-position:50% 70%}
 @media (max-width:760px){.ev-row{flex-wrap:wrap;gap:10px}.ev-row .g-card{flex:1 1 calc(50% - 5px)}.ev-row .g-card:first-child,.ev-row .g-card:nth-child(2):last-child{flex-basis:100%}.ev-row .g-card:nth-child(2):last-child a{aspect-ratio:4/3}.ev-row figcaption{font-size:.74rem}}
 #g-krema-coal-carry img{object-position:50% 12%}
+/* V40 디테일 — 영문 장식을 걷어 낸 자리의 한글 자간 · 폰 첫 화면 단추 정리 */
+html body .btn{letter-spacing:.03em}
+html body #manifesto .hero-eyebrow.font-ko{letter-spacing:.14em!important;font-variant:normal;font-weight:700}
+.hero-classic .scroll-cue span.font-ko{letter-spacing:.12em}
+.wcase__lbl.font-ko,.fw__eyebrow.font-ko{letter-spacing:.06em}
+.exs__k,.cbk__k{letter-spacing:.08em;font-weight:800}
+.hex__k,.atl__k2,.wk__fig,.side-note__badge.font-ko,.tl-tag{letter-spacing:.04em}
+.whyc__en.font-myeongjo{font-style:normal;letter-spacing:.01em}
+@media (max-width:760px){html.ix-off .hero-classic .ix-replay{display:none}}
+html body .eyebrow{letter-spacing:.1em}

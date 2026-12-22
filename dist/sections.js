@@ -65,7 +65,7 @@ function AdminNavBtn() {
 
     React.createElement("svg", { className: "hnav__lock", viewBox: "0 0 14 14", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/React.createElement("rect", { x: "2.5", y: "6.2", width: "9", height: "6.3", rx: "1", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }), /*#__PURE__*/React.createElement("path", { d: unlocked ? "M4.6 6.2V4.4a2.4 2.4 0 0 1 4.6-1" : "M4.6 6.2V4.4a2.4 2.4 0 0 1 4.8 0v1.8", fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round" })), /*#__PURE__*/
     React.createElement("i", { "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("span", { className: "hnav__admin-t" }, unlocked ? "Admin · 해금" : "Admin")
+    React.createElement("span", { className: "hnav__admin-t" }, unlocked ? "관리 · 해금" : "관리")
     ));
 
 }
@@ -103,7 +103,7 @@ function Nav() {
     playing ? /*#__PURE__*/React.createElement(IxSwitch, { className: "hnav__ix" }) : /*#__PURE__*/React.createElement(AdminNavBtn, null), /*#__PURE__*/
     React.createElement("span", { className: "hnav__cta" }, /*#__PURE__*/
     React.createElement("a", { href: "resume.html", className: "hnav__cv", lang: "fr" }, "R\xE9sum\xE9"), /*#__PURE__*/
-    React.createElement("a", { href: "#contact", className: "btn hnav__contact" }, "Contact ", /*#__PURE__*/
+    React.createElement("a", { href: "#contact", className: "btn hnav__contact" }, "\uC5F0\uB77D\uD558\uAE30 ", /*#__PURE__*/
     React.createElement(ArrowUpRight, { size: 14 })
     )
     ), /*#__PURE__*/
@@ -444,7 +444,7 @@ function Signature() {
     React.createElement("section", { id: "signature", ref: ref, className: "sig", "aria-labelledby": "sig-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "sig__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "sig__k font-sans" }, /*#__PURE__*/React.createElement("span", { lang: "en" }, "Signature"), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, "\uBD80\uB3D9\uC0B0 \xD7 AI")), /*#__PURE__*/
+    React.createElement("p", { className: "sig__k font-sans" }, /*#__PURE__*/React.createElement("b", { className: "font-ko" }, "\uBD80\uB3D9\uC0B0 \xD7 AI")), /*#__PURE__*/
     React.createElement("h2", { id: "sig-title", className: "sig__t font-ko" }, /*#__PURE__*/React.createElement("span", { className: "sig__ta" }, "\uBD80\uB3D9\uC0B0 \uD604\uC7A5\uC758 \uC9C8\uBB38\uC5D0,"), " ", /*#__PURE__*/React.createElement("span", { className: "sig__tb" }, "\uC9C1\uC811 \uB9CC\uB4E0 \uC81C\uD488\uC73C\uB85C \uB2F5\uD569\uB2C8\uB2E4")), /*#__PURE__*/
     React.createElement("p", { className: "sig__lead font-ko" }, "KREMA AI \uC804\uC2DC\uAD00\uACFC \uBD80\uB3D9\uC0B0\uC0B0\uC5C5\uC758 \uB0A0\uC5D0\uC11C \uC9C1\uC811 \uC2DC\uC5F0\uD55C \uB450 \uC791\uD488. \uAC19\uC740 \uD310\uB2E8\uC774 \uCEE8\uC124\uD305\uACFC \uC815\uCC45\uC73C\uB85C \uC774\uC5B4\uC9D1\uB2C8\uB2E4.")
     ), /*#__PURE__*/
@@ -494,7 +494,7 @@ function HeroClassic() {
 
     React.createElement("div", { className: "wrap reveal hero-copy" }, /*#__PURE__*/
     React.createElement("div", { className: "menu-rule hero-rule" }, /*#__PURE__*/React.createElement("i", null)), /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow hero-eyebrow" }, "AI \xD7 Public Policy \xB7 Field Operator"), /*#__PURE__*/
+    React.createElement("p", { className: "eyebrow hero-eyebrow font-ko" }, "AI \xD7 \uC815\uCC45 \xB7 \uD604\uC7A5 \uC2E4\uBB34"), /*#__PURE__*/
     React.createElement("h1", { id: "hero-title", className: "font-serif hero-name" }, /*#__PURE__*/
     React.createElement("span", { className: "sr-only" }, "\uAE40\uC720\uBE48 Yubin Kim \u2014 AI \xD7 \uC815\uCC45 \uC804\uBB38\uAC00 "), /*#__PURE__*/
     React.createElement("span", { "aria-hidden": "true", className: "hero-name__rows" }, /*#__PURE__*/
@@ -513,14 +513,14 @@ function HeroClassic() {
     React.createElement("a", { href: "#ax-desk", className: "btn btn--ghost" }, "AI \xB7 \uBC95\uB960 AX")
     ), /*#__PURE__*/
     React.createElement("p", { className: "hero-alt" }, /*#__PURE__*/
-    React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hero-brief font-ko" }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 12 12", width: "14", height: "14", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("rect", { x: "1", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "1", y: "7", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "7", width: "4", height: "4", fill: "currentColor" })), /*#__PURE__*/React.createElement("b", null, "\uD55C\uB208\uC5D0 \uBCF4\uAE30"), /*#__PURE__*/React.createElement("small", null, "\uAC04\uACB0 \uBAA8\uB4DC \xB7 Executive Brief")), /*#__PURE__*/
+    React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hero-brief font-ko" }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 12 12", width: "14", height: "14", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("rect", { x: "1", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "1", y: "7", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "7", width: "4", height: "4", fill: "currentColor" })), /*#__PURE__*/React.createElement("b", null, "\uD55C\uB208\uC5D0 \uBCF4\uAE30"), /*#__PURE__*/React.createElement("small", null, "\uAC04\uACB0 \uBAA8\uB4DC")), /*#__PURE__*/
     React.createElement("a", { href: "story.html", className: "hero-story font-ko" }, "\u2733 3\uBD84 \uC774\uC57C\uAE30\uB85C \uBCF4\uAE30 ", /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "\u2192"))
     )
     ), /*#__PURE__*/
 
     React.createElement("button", { type: "button", className: "ix-replay font-ko", onClick: () => ykIntro.replay() }, "\u25B6 \uC778\uD2B8\uB85C \uB2E4\uC2DC \uBCF4\uAE30"), /*#__PURE__*/
     React.createElement("a", { href: "#hub", className: "scroll-cue", "aria-label": "\uB2E4\uC74C \uB0B4\uC6A9\uC73C\uB85C" }, /*#__PURE__*/
-    React.createElement("span", { className: "font-sans" }, "SCROLL"), /*#__PURE__*/
+    React.createElement("span", { className: "font-ko" }, "\uC544\uB798\uB85C"), /*#__PURE__*/
     React.createElement("i", null)
     )
     )
@@ -598,7 +598,7 @@ function CaseIndex() {
     React.createElement("section", { id: "cases", ref: ref, className: "cx", "aria-labelledby": "cx-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "cx__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "cx__k font-ko" }, "\uC8FC\uC694 \uC2E4\uBB34 \uC0AC\uB840 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Case Studies")), /*#__PURE__*/
+    React.createElement("p", { className: "cx__k font-ko" }, "\uC8FC\uC694 \uC2E4\uBB34 \uC0AC\uB840"), /*#__PURE__*/
     React.createElement("h2", { id: "cx-title", className: "cx__t font-myeongjo" }, "\uBC95\uB960 \uC2E4\uBB34\uB97C \uC774\uD574\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uC5C5\uBB34\uCCB4\uACC4\uB97C \uB2E4\uC2DC \uC124\uACC4\uD558\uB2E4."), /*#__PURE__*/
     React.createElement("p", { className: "cx__s font-ko" }, "\uBC95\uB960 AI \uC804\uD658 \xB7 \uD504\uB85C\uC138\uC2A4 \uAC1C\uC120 \xB7 \uC2DC\uC2A4\uD15C \uAD6C\uD604 \u2014 \uB300\uD45C \uC0AC\uB840 8\uC120")
     ), /*#__PURE__*/
@@ -625,7 +625,7 @@ function MobileReel() {
     React.createElement("section", { className: "mreel", "aria-labelledby": "mreel-h" }, /*#__PURE__*/
     React.createElement("div", { className: "mreel__head" }, /*#__PURE__*/
     React.createElement("h2", { id: "mreel-h", className: "font-ko" }, "\uC0AC\uC9C4\uC73C\uB85C \uBCF4\uB294 \uAE30\uB85D"), /*#__PURE__*/
-    React.createElement("span", { className: "font-sans", "aria-hidden": "true" }, "SWIPE \u2192")
+    React.createElement("span", { className: "font-ko", "aria-hidden": "true" }, "\uC606\uC73C\uB85C \uB118\uAE30\uAE30 \u2192")
     ), /*#__PURE__*/
     React.createElement("ol", { className: "mreel__list" },
     JOURNAL.map((j) => /*#__PURE__*/
@@ -664,9 +664,9 @@ const HONORS = [
 const LAUREL = /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("path", { d: "M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }));
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
-{ k: "POLICY", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
-{ k: "REGRAM", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
-{ k: "PRESS", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" }];
+{ k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
+{ k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
+{ k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" }];
 
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
@@ -698,7 +698,7 @@ const EXEC = {
 function ExecSummary() {
   return (/*#__PURE__*/
     React.createElement("div", { className: "exs reveal", "aria-labelledby": "exs-h" }, /*#__PURE__*/
-    React.createElement("p", { className: "exs__k font-sans" }, "Executive Summary ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uC694\uC57D")), /*#__PURE__*/
+    React.createElement("p", { className: "exs__k font-ko" }, "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC694\uC57D"), /*#__PURE__*/
     React.createElement("h2", { id: "exs-h", className: "exs__lead font-ko" }, EXEC.lead), /*#__PURE__*/
     React.createElement("p", { className: "exs__sub font-ko" }, EXEC.sub), /*#__PURE__*/
     React.createElement("p", { className: "exs__id font-ko" }, EXEC.id), /*#__PURE__*/
@@ -710,7 +710,6 @@ function ExecSummary() {
     React.createElement("div", { className: "exs__pil" },
     EXEC.pillars.map((p) => /*#__PURE__*/
     React.createElement("div", { key: p.t, className: "exs__p" }, /*#__PURE__*/
-    React.createElement("p", { className: "exs__pk font-sans", lang: "en" }, p.k), /*#__PURE__*/
     React.createElement("h3", { className: "font-ko" }, /*#__PURE__*/React.createElement("a", { href: p.href }, p.t)), /*#__PURE__*/
     React.createElement("ul", { className: "font-ko" }, p.items.map((x) => /*#__PURE__*/React.createElement("li", { key: x }, x)))
     )
@@ -753,7 +752,7 @@ function Casebook() {
     React.createElement("section", { id: "casebook", ref: ref, className: "cbk", "aria-labelledby": "cbk-t" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "cbk__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "cbk__k font-sans" }, "Case Studies ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uB300\uD45C \uCF00\uC774\uC2A4 3\uC120")), /*#__PURE__*/
+    React.createElement("p", { className: "cbk__k font-ko" }, "\uB300\uD45C \uCF00\uC774\uC2A4 3\uC120"), /*#__PURE__*/
     React.createElement("h2", { id: "cbk-t", className: "cbk__t font-ko" }, "\uC138 \uAC1C\uC758 \uD604\uC7A5, \uD558\uB098\uC758 \uBC29\uC2DD"), /*#__PURE__*/
     React.createElement("p", { className: "cbk__lead font-ko" }, "\uBC30\uACBD\uACFC \uBB38\uC81C\uB97C \uBA3C\uC800 \uC801\uACE0, AI \xB7 \uB370\uC774\uD130\uB85C \uC811\uADFC\uD55C \uBC29\uBC95\uACFC \uC815\uCC45 \xB7 \uD604\uC7A5\uC5D0 \uB0A8\uB294 \uC2DC\uC0AC\uC810\uAE4C\uC9C0 \uAC19\uC740 \uC21C\uC11C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.")
     ), /*#__PURE__*/
@@ -765,7 +764,7 @@ function Casebook() {
     React.createElement("dl", { className: "cbk__steps" },
     CB_STEPS.map(([n, ko, en], j) => /*#__PURE__*/
     React.createElement("div", { key: n, className: "cbk__step" }, /*#__PURE__*/
-    React.createElement("dt", { className: "font-ko" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, n), ko, /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, en)), /*#__PURE__*/
+    React.createElement("dt", { className: "font-ko" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, n), ko), /*#__PURE__*/
     React.createElement("dd", { className: "font-ko" }, c.rows[j])
     )
     )
@@ -803,7 +802,7 @@ function CategoryHub() {
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "hub__honors reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "hub__news-k font-ko" }, "\uC218\uC0C1 \xB7 \uC120\uC815 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Honors")), /*#__PURE__*/
+    React.createElement("p", { className: "hub__news-k font-ko" }, "\uC218\uC0C1 \xB7 \uC120\uC815"), /*#__PURE__*/
     React.createElement("ol", null,
     HONORS.map((h) => /*#__PURE__*/
     React.createElement("li", { key: h.t }, /*#__PURE__*/
@@ -816,7 +815,7 @@ function CategoryHub() {
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "hub__news reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "hub__news-k font-ko" }, "\uCD5C\uADFC \uC18C\uC2DD ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "News")), /*#__PURE__*/
+    React.createElement("p", { className: "hub__news-k font-ko" }, "\uCD5C\uADFC \uC18C\uC2DD"), /*#__PURE__*/
     React.createElement("ol", null,
     NEWS.map((x) => /*#__PURE__*/
     React.createElement("li", { key: x.k }, /*#__PURE__*/
@@ -843,7 +842,7 @@ function EntryTracks() {
   return (/*#__PURE__*/
     React.createElement("section", { id: "entry", className: "entry", "aria-labelledby": "entry-h" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
-    React.createElement("h2", { id: "entry-h", className: "entry__h font-ko" }, "\uC5B4\uB514\uC11C\uBD80\uD130 \uBCF4\uC2DC\uACA0\uC5B4\uC694? ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Start Here")), /*#__PURE__*/
+    React.createElement("h2", { id: "entry-h", className: "entry__h font-ko" }, "\uC5B4\uB514\uC11C\uBD80\uD130 \uBCF4\uC2DC\uACA0\uC5B4\uC694?"), /*#__PURE__*/
     React.createElement("ol", { className: "entry__list" },
     ENTRY.map((e) => /*#__PURE__*/
     React.createElement("li", { key: e.k, className: "entry__item" }, /*#__PURE__*/
@@ -884,13 +883,13 @@ function Ledger() {
   return (/*#__PURE__*/
     React.createElement("section", { id: "glance", ref: ref, className: "ledger glance", "aria-labelledby": "glance-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap reveal" }, /*#__PURE__*/
-    React.createElement("h2", { id: "glance-title", className: "glance__h" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uC774\uB807\uAC8C \uC77C\uD569\uB2C8\uB2E4"), /*#__PURE__*/React.createElement("span", { className: "font-serif", lang: "en" }, "How I Work")), /*#__PURE__*/
+    React.createElement("h2", { id: "glance-title", className: "glance__h" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uC774\uB807\uAC8C \uC77C\uD569\uB2C8\uB2E4")), /*#__PURE__*/
     React.createElement("ol", { className: "glance__list" },
     GLANCE.map((g) => /*#__PURE__*/
     React.createElement("li", { key: g.n }, /*#__PURE__*/
     React.createElement("a", { href: g.href, className: "glance__item" }, /*#__PURE__*/
     React.createElement("b", { className: "font-serif" }, g.n), /*#__PURE__*/
-    React.createElement("h3", null, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko), /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, g.en)), /*#__PURE__*/
+    React.createElement("h3", null, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko)), /*#__PURE__*/
     React.createElement("p", { className: "glance__d font-ko" }, g.d), /*#__PURE__*/
     React.createElement("p", { className: "glance__ev font-ko" }, /*#__PURE__*/React.createElement("span", null, "\uADFC\uAC70"), g.ev)
     )
@@ -1029,7 +1028,7 @@ function HexMap() {
     HEX.flatMap((x) => (x.alias || []).map((a) => /*#__PURE__*/React.createElement("span", { key: a, id: a, className: "hex__alias", "aria-hidden": "true" })))
     ), /*#__PURE__*/
     React.createElement("div", { id: "hex-panel", role: "tabpanel", "aria-labelledby": cur.id, className: "hex__panel", key: cur.id }, /*#__PURE__*/
-    React.createElement("p", { className: "hex__k font-sans" }, String(act + 1).padStart(2, "0"), " / 06 \xB7 ", /*#__PURE__*/React.createElement("span", { lang: "en" }, cur.en)), /*#__PURE__*/
+    React.createElement("p", { className: "hex__k font-sans" }, String(act + 1).padStart(2, "0"), " / 06"), /*#__PURE__*/
     React.createElement("h3", { className: "hex__t font-ko" }, cur.ko), /*#__PURE__*/
     React.createElement("p", { className: "hex__line font-myeongjo" }, cur.line), /*#__PURE__*/
     React.createElement("p", { className: "hex__h font-ko" }, "\uB300\uD45C \uC2E4\uC801"), /*#__PURE__*/
@@ -1181,7 +1180,7 @@ const CREDS = [
 
 
 const CASES = [
-{ n: "01", title: "감정평가사 필드워크", tag: "Three.js · 실지조사 시뮬레이션", feature: true,
+{ n: "01", title: "감정평가사 필드워크", tag: "3D 실지조사 시뮬레이션", feature: true,
   manual: "실지조사 절차와 감정평가·공간정보 관련 조문, 지목 28종을 교재로 읽고 외우던 학습.",
   auto: "3D로 옮긴 서울을 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 직접 수행하고, 조문 카드와 지목을 장소에서 수집.",
   judge: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지, 어느 조문을 어느 현장에 붙여야 기억되는지는 감정평가 실무를 알아야 설계할 수 있습니다." },
@@ -1207,7 +1206,7 @@ function Composite() {
     React.createElement("details", { className: "arsenal fold", id: "arsenal" }, /*#__PURE__*/
     React.createElement("summary", null, /*#__PURE__*/
     React.createElement("span", { className: "fold__t" }, /*#__PURE__*/
-    React.createElement("span", { className: "eyebrow" }, "The Arsenal"), /*#__PURE__*/
+    React.createElement("span", { className: "eyebrow font-ko" }, "\uC4F0\uB294 \uB3C4\uAD6C"), /*#__PURE__*/
     React.createElement("strong", { className: "font-ko" }, "\uC2E4\uBB34\uC5D0\uC11C \uB2E4\uB8E8\uB294 \uB3C4\uAD6C")
     ), /*#__PURE__*/
     React.createElement("i", { className: "fold__icon", "aria-hidden": "true" })
@@ -1227,7 +1226,7 @@ function Composite() {
     React.createElement("details", { className: "creds fold", id: "credentials" }, /*#__PURE__*/
     React.createElement("summary", null, /*#__PURE__*/
     React.createElement("span", { className: "fold__t" }, /*#__PURE__*/
-    React.createElement("span", { className: "eyebrow" }, "The Credentials"), /*#__PURE__*/
+    React.createElement("span", { className: "eyebrow font-ko" }, "\uC790\uACA9 \xB7 \uC778\uC99D"), /*#__PURE__*/
     React.createElement("strong", { className: "font-ko" }, "\uBCF4\uC720 \uC790\uACA9 ", /*#__PURE__*/React.createElement("em", null, CREDS.length, "\uAC74"))
     ), /*#__PURE__*/
     React.createElement("i", { className: "fold__icon", "aria-hidden": "true" })
@@ -1252,13 +1251,13 @@ function Composite() {
     React.createElement("section", { className: "whyc", ref: bandRef }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("div", { className: "menu-rule reveal", style: { marginBottom: 26 } }, /*#__PURE__*/React.createElement("i", null)), /*#__PURE__*/
-    React.createElement("p", { className: "whyc__k font-ko reveal" }, "\uC804\uB7B5 \uD310\uB2E8\uC758 \uAE30\uB85D ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Strategy Cases")), /*#__PURE__*/
+    React.createElement("p", { className: "whyc__k font-ko reveal" }, "\uC804\uB7B5 \uD310\uB2E8\uC758 \uAE30\uB85D"), /*#__PURE__*/
 
     React.createElement("h2", { className: "whyc__lead font-myeongjo reveal" }, "AI\uAC00 \uB2F5\uC744 \uB9CC\uB4DC\uB294 \uC2DC\uB300,", /*#__PURE__*/
     React.createElement("br", null), /*#__PURE__*/
     React.createElement("em", null, "\uBB34\uC5C7\uC744 \uBB3C\uC744\uC9C0 \uACB0\uC815\uD558\uB294 \uC0AC\uB78C\uC774 \uB418\uACA0\uC2B5\uB2C8\uB2E4.")
     ), /*#__PURE__*/
-    React.createElement("p", { className: "whyc__en font-serif reveal", lang: "en" }, "Technology for Execution. Judgment for Direction."), /*#__PURE__*/
+    React.createElement("p", { className: "whyc__en font-myeongjo reveal" }, "\uC2E4\uD589\uC740 \uAE30\uC220\uB85C, \uBC29\uD5A5\uC740 \uD310\uB2E8\uC73C\uB85C."), /*#__PURE__*/
 
     React.createElement("p", { className: "whyc__intro font-ko reveal" }, "\uC2DC\uC2A4\uD15C\uC740 \uBD84\uC11D\uACFC \uC2E4\uD589\uC744 \uB3D5\uC2B5\uB2C8\uB2E4. \uADF8\uB7EC\uB098 \uACB0\uACFC\uAC00 \uD070 \uACB0\uC815 \u2014 \uBB34\uC5C7\uC744 \uBB38\uC81C\uB85C \uC0BC\uC744\uC9C0, \uC774\uD574\uAD00\uACC4\uAC00 \uBD80\uB52A\uCE60 \uB54C \uBB34\uC5C7\uC744 \uC55E\uC138\uC6B8\uC9C0, \uC5B4\uB5A4 \uC704\uD5D8\uC744 \uBC1B\uC544\uB4E4\uC77C\uC9C0 \u2014 \uC740 \uADF8 \uACB0\uC815\uC5D0 \uCC45\uC784\uC9C0\uB294 \uC0AC\uB78C\uC774 \uB0B4\uB9BD\uB2C8\uB2E4. \uC9C1\uC811 \uB9CC\uB4E0 \uB450 \uC2DC\uC2A4\uD15C\uC5D0\uC11C \uADF8 \uACBD\uACC4\uAC00 \uC5B4\uB514\uC778\uC9C0 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4."
 
@@ -1269,22 +1268,22 @@ function Composite() {
     CASES.map((c, i) => /*#__PURE__*/
     React.createElement("article", { key: c.n, className: "wcase reveal" + (c.feature ? " wcase--feature" : ""), style: { transitionDelay: `${i * 80}ms` } }, /*#__PURE__*/
     React.createElement("div", { className: "wcase__head" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__n font-serif" }, "Case ", c.n), /*#__PURE__*/
+    React.createElement("span", { className: "wcase__n font-serif" }, "\uC0AC\uB840 ", c.n), /*#__PURE__*/
     React.createElement("h3", { className: "wcase__t font-ko" }, c.title),
-    c.feature && /*#__PURE__*/React.createElement("span", { className: "wcase__badge font-sans" }, "Featured \xB7 \uAC10\uC815\uD3C9\uAC00"), /*#__PURE__*/
+    c.feature && /*#__PURE__*/React.createElement("span", { className: "wcase__badge font-sans" }, "\uB300\uD45C \xB7 \uAC10\uC815\uD3C9\uAC00"), /*#__PURE__*/
     React.createElement("span", { className: "wcase__tag font-sans" }, c.tag)
     ), /*#__PURE__*/
     React.createElement("div", { className: "wcase__flow" }, /*#__PURE__*/
     React.createElement("div", { className: "wcase__cell" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-sans" }, "As-Is \xB7 \uAE30\uC874 \uBC29\uC2DD"), /*#__PURE__*/
+    React.createElement("span", { className: "wcase__lbl font-ko" }, "\uAE30\uC874 \uBC29\uC2DD"), /*#__PURE__*/
     React.createElement("p", { className: "font-ko" }, c.manual)
     ), /*#__PURE__*/
     React.createElement("div", { className: "wcase__cell wcase__cell--auto" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-sans" }, "To-Be \xB7 AI \uC801\uC6A9"), /*#__PURE__*/
+    React.createElement("span", { className: "wcase__lbl font-ko" }, "AI \uC801\uC6A9"), /*#__PURE__*/
     React.createElement("p", { className: "font-ko" }, c.auto)
     ), /*#__PURE__*/
     React.createElement("div", { className: "wcase__cell wcase__cell--judge" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-sans" }, "Judgment \xB7 \uC804\uB7B5 \uD310\uB2E8"), /*#__PURE__*/
+    React.createElement("span", { className: "wcase__lbl font-ko" }, "\uC804\uB7B5 \uD310\uB2E8"), /*#__PURE__*/
     React.createElement("p", { className: "font-ko" }, c.judge)
     )
     ),
@@ -1316,7 +1315,7 @@ function FieldworkStrip() {
     React.createElement("div", { className: "fw reveal" }, /*#__PURE__*/
     React.createElement("div", { className: "fw__head" }, /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow fw__eyebrow" }, "Playable \u2014 \uC9C1\uC811 \uB9CC\uB4E0 \uAC83\uC744 \uC9C1\uC811 \uD574\uBCF4\uAE30"), /*#__PURE__*/
+    React.createElement("p", { className: "eyebrow fw__eyebrow font-ko" }, "\uC9C1\uC811 \uB9CC\uB4E0 \uAC83\uC744 \uC9C1\uC811 \uD574 \uBCF4\uAE30"), /*#__PURE__*/
     React.createElement("h3", { className: "fw__title font-ko" }, "\uC77D\uB294 \uB300\uC2E0 \uAC78\uC5B4\uC11C \uC775\uD788\uB294 \uAC10\uC815\uD3C9\uAC00 \uD544\uB4DC\uC6CC\uD06C"), /*#__PURE__*/
     React.createElement("p", { className: "fw__sub font-ko" }, "\uAC10\uC815\uD3C9\uAC00 \uC2E4\uBB34\uB97C \uADF8\uB300\uB85C \uC62E\uACBC\uC2B5\uB2C8\uB2E4. \uC808\uCC28\uB97C \uC124\uBA85\uD558\uB294 \uB300\uC2E0 \uC808\uCC28\uB97C \uAC77\uAC8C \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4."
 
@@ -1349,7 +1348,7 @@ function FieldworkStrip() {
 
 /* ============================================================ TRAJECTORY */
 const TRAJECTORY = [
-{ id: "tl-lawfirm", group: "work", year: "2026", tag: "CONTRACT", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 12)",
+{ id: "tl-lawfirm", group: "work", year: "2026", tag: "계약직", color: "var(--sky)", title: "법무법인 전략기획실 — 사원 (2026. 6 – 12)",
   desc: "", proof: "cases.html", proofLabel: "실무 사례 개요",
   /* V33 — 기관 이력서 서식(개조식 · 표). 소속은 글이 아니라 사진(공식 프로필 · 간담회 명패)으로 표기 — 사진 게재는 법무법인 동의 */
   org: {
@@ -1418,7 +1417,7 @@ const TRAJECTORY = [
   desc: "기초군사훈련 과정에서 분대의 통솔과 임무 수행 성과를 인정받아 최우수 분대로 선정되었으며, 육군훈련소장(소장)의 상장을 수상." },
 { id: "tl-army-signal", group: "honor", year: "2022", color: "var(--lilac)", title: "육군정보통신학교장 상장 수상",
   desc: "軍 특성화고 현장실습 기간 중 희생정신과 학업성적 우수로 타의 모범이 되어 육군정보통신학교장(준장)으로부터 상장을 수상(2022. 7. 1, 제183호)." },
-{ id: "tl-vattenfall", group: "work", year: "2022", tag: "INTERNSHIP", color: "var(--butter)", title: "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십 (2022. 10. 4 ~ 11. 21)",
+{ id: "tl-vattenfall", group: "work", year: "2022", tag: "인턴십", color: "var(--butter)", title: "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십 (2022. 10. 4 ~ 11. 21)",
   desc: "독일 베를린 소재 Vattenfall Wärme Berlin AG 기술교육부서(Technical Training Department)에서 전기공학 · 배선 · 보호설비 · 기술기준 관련 실습에 참여했습니다. 2022년 11월 발급된 추천서에는 업무의 신뢰성, 성실한 수행과 팀워크에 대한 긍정적인 평가가 담겨 있습니다. 정규직 재직이 아닌 인턴십이며, 회사명은 2022년 당시 기준입니다.", proof: "career.html#cv-vattenfall", proofLabel: "인턴십 상세 · 증빙 요약" },
 { id: "tl-osz-tiem", group: "edu", year: "2022", color: "var(--butter)", title: "독일 OSZ TIEM 전기기술 · 직업교육 참여 (2022. 9. 6 ~ 9. 30)",
   desc: "독일 베를린 OSZ TIEM(Technische Informatik, Industrieelektronik und Energiemanagement)에서 전기공학 · 기술실습과 독일어 · 영어, 수학, 경제 · 사회 분야 수업에 참여했습니다. 교육 참여 증명서에는 과제 수행과 교육 현장에서의 성실한 태도에 대한 긍정적인 평가가 기재돼 있습니다. 학위 · 자격이 아닌 교육 참여 증명입니다.", proof: "gallery.html#germany-2022", proofLabel: "베를린 2022 기록 보기" }];
@@ -1426,8 +1425,8 @@ const TRAJECTORY = [
 
 /* 현장 일지 — 청와대 청년의날 다음 장. 날짜 도장으로 잇는다 (성평등 공론장은 대외활동 목록에만) */
 const DIARY = [
-{ id: "rei-day", date: "11.11", day: "WED", tone: "brick", chip: "집캐치 발표 · 내빈 응대",
-  eyebrow: "Field Diary — 2026. 11. 11", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
+{ id: "rei-day", date: "11.11", day: "수", tone: "brick", chip: "집캐치 발표 · 내빈 응대",
+  eyebrow: "현장 일지 — 2026. 11. 11", title: "제11회 부동산산업의 날 — KREMA 홍보부스 집캐치 발표 · 시연 · 내빈 응대",
   body: "제11회 부동산산업의 날에서 한국부동산마케팅협회(KREMA) 홍보부스에 참여해, 직접 개발한 청약 · 공공임대 공고 탐색 서비스 집캐치를 발표 · 시연하고 찾아온 내빈을 응대했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다. 보도에 따르면 국토교통부 관계자와 9개 부동산경제단체 대표, 프롭테크 기업인, 학계 전문가 등 400여 명이 참석했습니다.",
   quote: "새로운 가치, 함께하는 부동산! 변화와 혁신으로 미래를 열다!",
   facts: [["주최·주관", "한국부동산경제단체연합회 · 한국공인중개사협회"], ["후원", "국토교통부 · 한국부동산원 · 주택도시보증공사"], ["장소", "건설회관 · 서울 강남구"], ["역할", "KREMA 홍보부스 · 집캐치 발표 · 시연 · 내빈 응대"]],
@@ -1440,8 +1439,8 @@ const DIARY = [
   ["중앙일보 · 2026. 11. 11", "한국부동산마케팅협회 4명, ‘부동산산업의 날’ 국토부 장관 표창", "서울시 매력일자리 참여자 김유빈 씨가 개발한 ‘집캐치(ZIPCATCH)’도 소개됐다.", "https://www.joongang.co.kr/article/25477695"]],
   press: [["서울파이낸스 · 집캐치 소개", "https://www.seoulfn.com/news/articleView.html?idxno=642571"], ["헤럴드경제 · 행사", "https://biz.heraldcorp.com/article/10933818"]],
   href: "gallery.html#rei-day", cta: "현장 사진 · 보도 보기" },
-{ id: "moef-youth", date: "10.27", day: "TUE", tone: "sage", chip: "간담회 참석",
-  eyebrow: "Field Diary — 2026. 10. 27", title: "재정경제부 제1차관 청년 현장방문 및 간담회",
+{ id: "moef-youth", date: "10.27", day: "화", tone: "sage", chip: "간담회 참석",
+  eyebrow: "현장 일지 — 2026. 10. 27", title: "재정경제부 제1차관 청년 현장방문 및 간담회",
   body: "권대영 재정경제부 제1차관의 취임 후 첫 현장 행보로 마련된 청년 간담회에 참석했습니다. 간담회에 앞서 SVC Seoul 입주 청년 창업기업의 AI 기반 주거지 탐색 · 공공사업 검색·매칭 서비스 시연 참관이 있었고, 대학생 · 창업가 · 직장인 청년들이 주거 · 일자리 · 서민금융에 대한 현장 의견을 전했습니다.",
   facts: [["주최", "재정경제부"], ["장소", "SVC Seoul · 서울 마포구"], ["함께", "권대영 재정경제부 제1차관 · 조영학 재정경제부 청년보좌역"], ["주제", "주거 · 일자리 · 서민금융"]],
   main: { name: "moef-group", alt: "김유빈 활동 기록 — 권대영 재정경제부 제1차관 청년 현장방문 및 간담회 단체 사진(2026. 10. 27 · SVC Seoul)", pos: "50% 45%", w: 1600, h: 777 },
@@ -1523,7 +1522,7 @@ function TlSub({ e }) {
 function OrgRecord({ org }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "org" }, /*#__PURE__*/
-    React.createElement("p", { className: "org__bar" }, /*#__PURE__*/React.createElement("b", { className: "font-ko" }, "\uACBD\uB825 \uC0AC\uD56D"), /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Employment Record")), /*#__PURE__*/
+    React.createElement("p", { className: "org__bar" }, /*#__PURE__*/React.createElement("b", { className: "font-ko" }, "\uACBD\uB825 \uC0AC\uD56D")), /*#__PURE__*/
     React.createElement("div", { className: "org__body" }, /*#__PURE__*/
     React.createElement("table", { className: "org__t font-ko" }, /*#__PURE__*/React.createElement("tbody", null,
     org.rows.map(([k, v]) => /*#__PURE__*/
@@ -1631,7 +1630,7 @@ function Trajectory() {
       sizes: "(max-width: 900px) 92vw, 52vw", alt: "\uAE40\uC720\uBE48 \uD65C\uB3D9 \uAE30\uB85D \u2014 2026 \uCCAD\uB144\uC758\uB0A0 \uAE30\uB150\uD589\uC0AC \uD604\uC7A5 (\uC5F0\uD569\uB274\uC2A4 \uBCF4\uB3C4\uC0AC\uC9C4)", loading: "lazy", width: "860", height: "592" })
     ), /*#__PURE__*/
     React.createElement("figcaption", { className: "tl-feature__body" }, /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow" }, "Highlight \u2014 2026"), /*#__PURE__*/
+    React.createElement("p", { className: "eyebrow font-ko" }, "\uC8FC\uC694 \uC7A5\uBA74 \u2014 2026"), /*#__PURE__*/
     React.createElement("h3", { className: "font-ko" }, "\uCCAD\uC640\uB300 \xB7 \uB300\uD1B5\uB839 \uC8FC\uAD00 2026 \uCCAD\uB144\uC758\uB0A0 \uAE30\uB150\uD589\uC0AC \uCC38\uC11D"), /*#__PURE__*/
     React.createElement("p", { className: "font-ko" }, "\uCCAD\uB144 \uB300\uD45C\uB85C \uCD08\uCCAD\uB418\uC5B4 \u20182026 \uCCAD\uB144\uC758 \uB0A0 \uC624\uD508\uB9C8\uC774\uD06C\u2019 \uD604\uC7A5\uC5D0 \uCC38\uC11D\uD588\uC2B5\uB2C8\uB2E4. \uCCAD\uB144 \uC815\uCC45\uC758 \uBC29\uD5A5\uACFC \uD604\uC7A5\uC758 \uACFC\uC81C\uB97C \uAD6D\uC815 \uCD5C\uACE0 \uC758\uC0AC\uACB0\uC815 \uB2E8\uC704\uC5D0\uC11C \uC9C1\uC811 \uB4E3\uACE0 \uAD50\uB958\uD55C \uAE30\uB85D\uC785\uB2C8\uB2E4."
 
@@ -1650,7 +1649,7 @@ function Trajectory() {
     React.createElement("ol", { className: "tl-ribbon font-ko", "aria-label": "\uC774\uB825 \uD55C\uB208\uC5D0" },
     TRAJ_GROUPS.map((g) => {
       const n = g.order ? g.order.length : TRAJECTORY.filter((e) => e.group === g.key).length;
-      return /*#__PURE__*/React.createElement("li", { key: g.key, "data-tlx": "chip" }, /*#__PURE__*/React.createElement("a", { href: "#tlg-" + g.key }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n), /*#__PURE__*/React.createElement("span", null, g.ko), /*#__PURE__*/React.createElement("i", { className: "font-sans", lang: "en" }, g.en)));
+      return /*#__PURE__*/React.createElement("li", { key: g.key, "data-tlx": "chip" }, /*#__PURE__*/React.createElement("a", { href: "#tlg-" + g.key }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n), /*#__PURE__*/React.createElement("span", null, g.ko)));
     })
     ), /*#__PURE__*/
     React.createElement("div", { className: "tl-groups" },
@@ -1662,7 +1661,6 @@ function Trajectory() {
       return (/*#__PURE__*/
         React.createElement("div", { key: g.key, id: "tlg-" + g.key, className: "tl-group reveal", "data-kind": g.key }, /*#__PURE__*/
         React.createElement("div", { className: "tl-group__label" }, /*#__PURE__*/
-        React.createElement("p", { className: "eyebrow" }, g.en), /*#__PURE__*/
         React.createElement("h3", { className: "font-ko" }, g.ko), /*#__PURE__*/
         React.createElement("p", { className: "tl-dial", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, "01"), /*#__PURE__*/React.createElement("i", { className: "font-sans" }, "/ ", String(rows.length).padStart(2, "0"))), /*#__PURE__*/
         React.createElement("span", { className: "tl-meter", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("i", null))
@@ -1997,7 +1995,7 @@ function AtelierSection() {
     React.createElement("section", { id: "atelier", ref: ref, className: "atl", "aria-labelledby": "atl-h" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "atl__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "atl__k font-ko" }, /*#__PURE__*/React.createElement("span", { className: "atl__badge" }, "\uAC1C\uC778\uC0AC\uC5C5"), " \uC9C1\uC811 \uC6B4\uC601\uD558\uB294 AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Atelier AX")), /*#__PURE__*/
+    React.createElement("p", { className: "atl__k font-ko" }, /*#__PURE__*/React.createElement("span", { className: "atl__badge" }, "\uAC1C\uC778\uC0AC\uC5C5"), " \uC9C1\uC811 \uC6B4\uC601\uD558\uB294 AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624"), /*#__PURE__*/
     React.createElement("h2", { id: "atl-h", className: "atl__t font-ko" }, "\uC544\uB730\uB9AC\uC5D0 AX \u2014 \uC5C5\uBB34\uB97C \uB2E4\uC2DC \uC124\uACC4\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 AI\uAE4C\uC9C0."), /*#__PURE__*/
     React.createElement("p", { className: "atl__lead font-ko" }, "2026\uB144 \uC11C\uC6B8\uC5D0\uC11C \uAC1C\uC778\uC0AC\uC5C5\uC790\uB85C \uCD9C\uBC94\uD55C 1\uC778 AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624\uC758 \uB300\uD45C\uC785\uB2C8\uB2E4. \uAE30\uC5C5\uC758 \uC5C5\uBB34\uB97C \uC9C4\uB2E8\uD558\uACE0, AI\uC640 \uC790\uB3D9\uD654\uB97C \uACB0\uD569\uD574 \uC2E4\uC81C\uB85C \uC6B4\uC601\uD560 \uC218 \uC788\uB294 \uC2DC\uC2A4\uD15C\uC73C\uB85C \uAD6C\uD604\uD569\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("p", { className: "atl__motto font-myeongjo" }, "\u201C\uAE30\uD68D\uD55C \uC0AC\uB78C\uC774 \uB9CC\uB4E4\uACE0, \uB9CC\uB4E0 \uC0AC\uB78C\uC774 \uC124\uBA85\uD569\uB2C8\uB2E4.\u201D")
@@ -2020,10 +2018,10 @@ function AtelierSection() {
     React.createElement("a", { href: ATELIER.url + "studio/", target: "_blank", rel: "noreferrer", "aria-label": "Atelier AX Studio Demo \uC5F4\uAE30" }, /*#__PURE__*/
     React.createElement("img", { src: "images/atelier/studio-1280.jpg", alt: "Atelier AX Studio Demo \u2014 \uC544\uC774\uB514\uC5B4\uB97C \uC124\uBA85\uD558\uBA74 AI \uD300\uC774 \uAE30\uD68D\uBD80\uD130 \uAC80\uC99D\uAE4C\uC9C0 \uB2E8\uACC4\uBCC4\uB85C \uBCF4\uC5EC \uC8FC\uB294 \uACF5\uAC1C \uC2DC\uC5F0", width: "1280", height: "800", loading: "lazy", decoding: "async" })
     ), /*#__PURE__*/
-    React.createElement("figcaption", { className: "font-ko" }, "Studio Demo \xB7 \uACF5\uAC1C \uC2DC\uC5F0(\uAC00\uC0C1 \uB370\uC774\uD130)")
+    React.createElement("figcaption", { className: "font-ko" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0 \xB7 \uAC00\uC0C1 \uB370\uC774\uD130")
     ), /*#__PURE__*/
     React.createElement("div", { className: "atl__studio-txt" }, /*#__PURE__*/
-    React.createElement("p", { className: "atl__k2 font-sans" }, "STUDIO DEMO"), /*#__PURE__*/
+    React.createElement("p", { className: "atl__k2 font-ko" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0"), /*#__PURE__*/
     React.createElement("h3", { className: "font-ko" }, "AI \uD300\uC774 \uC77C\uD558\uB294 \uACFC\uC815\uC744 \uC9C1\uC811 \uC870\uC791\uD574 \uBCF4\uB294 \uC2DC\uC5F0"), /*#__PURE__*/
     React.createElement("ol", { className: "atl__steps font-ko" }, ATELIER.steps.map((s, i) => /*#__PURE__*/React.createElement("li", { key: s }, /*#__PURE__*/React.createElement("i", { className: "font-sans" }, i + 1), s))), /*#__PURE__*/
     React.createElement("p", { className: "atl__gate font-ko" }, /*#__PURE__*/React.createElement("b", null, "\uC0AC\uB78C\uC774 \uC2B9\uC778\uD558\uB294 \uAD00\uBB38 4\uACF3"), " \u2014 AI\uB294 \uC2E4\uD589\uD558\uACE0, \uC0AC\uB78C\uC740 \uC2B9\uC778\uD558\uBA70, \uBAA8\uB4E0 \uB2E8\uACC4\uAC00 \uAE30\uB85D\uC73C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4.")
@@ -2034,7 +2032,7 @@ function AtelierSection() {
     ), /*#__PURE__*/
     React.createElement("p", { className: "atl__acts reveal" }, /*#__PURE__*/
     React.createElement("a", { className: "btn atl__go", href: ATELIER.url, target: "_blank", rel: "noreferrer" }, "\uACF5\uC2DD \uC0AC\uC774\uD2B8 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/
-    React.createElement("a", { className: "btn btn--ghost", href: ATELIER.url + "studio/", target: "_blank", rel: "noreferrer" }, "Studio Demo ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/
+    React.createElement("a", { className: "btn btn--ghost", href: ATELIER.url + "studio/", target: "_blank", rel: "noreferrer" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/
     React.createElement("a", { className: "btn btn--ghost", href: ATELIER.url + "contact/", target: "_blank", rel: "noreferrer" }, "AX \uC0C1\uB2F4 \uC2E0\uCCAD ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 }))
     )
     )
@@ -2067,8 +2065,8 @@ function AXCommand() {
     React.createElement("section", { id: "ax-desk", className: "axc axc--brief", "aria-labelledby": "axc-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap axc__wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "axc__mast" }, /*#__PURE__*/
-    React.createElement("p", { className: "axc__k font-ko" }, "03 \uBC95\uB960 AI \uC804\uD658 \xB7 AX ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Legal AX \xB7 Overview")), /*#__PURE__*/
-    React.createElement("h2", { id: "axc-title", className: "axc__title" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uBC18\uBCF5\uC740 \uD504\uB85C\uADF8\uB7A8\uC5D0, \uD310\uB2E8\uC740 \uC0AC\uB78C\uC5D0\uAC8C \u2014", /*#__PURE__*/React.createElement("br", null), "\uC5C5\uBB34\uC758 \uAD6C\uC870\uB97C \uBC14\uAFB8\uB294 AX"), /*#__PURE__*/React.createElement("span", { className: "font-serif", lang: "en" }, "Legal Operations \xB7 AI Transformation")), /*#__PURE__*/
+    React.createElement("p", { className: "axc__k font-ko" }, "03 \uBC95\uB960 AI \uC804\uD658 \xB7 AX"), /*#__PURE__*/
+    React.createElement("h2", { id: "axc-title", className: "axc__title" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uBC18\uBCF5\uC740 \uD504\uB85C\uADF8\uB7A8\uC5D0, \uD310\uB2E8\uC740 \uC0AC\uB78C\uC5D0\uAC8C \u2014", /*#__PURE__*/React.createElement("br", null), "\uC5C5\uBB34\uC758 \uAD6C\uC870\uB97C \uBC14\uAFB8\uB294 AX")), /*#__PURE__*/
     React.createElement("div", { className: "axc__lead font-ko" }, /*#__PURE__*/
     React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uC2E4\uBB34 AX 3\uC885 \uACF5\uC2DD \uB3C4\uC785 \xB7 \uACF5\uAC1C \uC2DC\uC5F0 4\uC885 \xB7 \uBC94\uC6A9 \uD655\uC7A5 3\uC885."), " \uBC95\uB960 \uC2E4\uBB34\uC758 \uBC18\uBCF5 \uB300\uC870\uB294 \uD504\uB85C\uADF8\uB7A8\uC774 \uB9E1\uACE0, \uD310\uB2E8\uC740 \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uB0A8\uAE30\uB294 \uBC29\uD5A5\uC73C\uB85C \uC5C5\uBB34 \uAD6C\uC870\uB97C \uBC14\uAFE8\uC2B5\uB2C8\uB2E4.")
     )
@@ -2089,7 +2087,7 @@ function AXCommand() {
     React.createElement("p", { className: "axb__h font-ko" }, /*#__PURE__*/React.createElement("b", { className: "axc__st axc__st--" + g.k.toLowerCase() }, g.k), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, g.ko), /*#__PURE__*/React.createElement("em", null, g.sub))), /*#__PURE__*/
     React.createElement("ol", null,
     g.items().map(([n, t, en, id]) => /*#__PURE__*/
-    React.createElement("li", { key: t, id: id }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", { className: "font-ko" }, t), /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, en), g.lock && /*#__PURE__*/React.createElement("i", { className: "axb__veil font-ko", "aria-label": "\uAD6C\uC870 \xB7 \uACB0\uACFC\uB294 \uBE44\uACF5\uAC1C" }, /*#__PURE__*/React.createElement("u", { "aria-hidden": "true" }, "\uAD6C\uC870 \xB7 \uACB0\uACFC \u25AE\u25AE\u25AE\u25AE\u25AE\u25AE \u25AE\u25AE\u25AE\u25AE"), /*#__PURE__*/React.createElement("small", null, "\uBA54\uC77C\uB85C \uC694\uCCAD"))))
+    React.createElement("li", { key: t, id: id }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", { className: "font-ko" }, t), g.lock && /*#__PURE__*/React.createElement("i", { className: "axb__veil font-ko", "aria-label": "\uAD6C\uC870 \xB7 \uACB0\uACFC\uB294 \uBE44\uACF5\uAC1C" }, /*#__PURE__*/React.createElement("u", { "aria-hidden": "true" }, "\uAD6C\uC870 \xB7 \uACB0\uACFC \u25AE\u25AE\u25AE\u25AE\u25AE\u25AE \u25AE\u25AE\u25AE\u25AE"), /*#__PURE__*/React.createElement("small", null, "\uBA54\uC77C\uB85C \uC694\uCCAD"))))
     )
     )
     )
@@ -2517,10 +2515,10 @@ function Sys06In() {
 }
 
 const AX_SUPPORT = [
-{ id: "ax-compensation", tag: "실무 01 · Practice", title: "Compensation Analysis", ko: "공익사업 실무 자료 구조화", kind: "분석 · 발표 자료 — 세부 비공개",
+{ id: "ax-compensation", tag: "실무 01", title: "Compensation Analysis", ko: "공익사업 실무 자료 구조화", kind: "분석 · 발표 자료 — 세부 비공개",
   desc: "감정평가 → 보상협의 → 재결로 이어지는 절차와 쟁점을 구조화했습니다.",
   steps: [["필지 확인", "Parcel"], ["감정평가 자료", "Appraisal"], ["보상협의", "Consultation"], ["재결", "Adjudication"]] },
-{ id: "ed-07", tag: "실무 02 · Practice", title: "Dispatch Automation", ko: "반복 발송 업무 자동화", kind: "사내 운영 · 세부 비공개",
+{ id: "ed-07", tag: "실무 02", title: "Dispatch Automation", ko: "반복 발송 업무 자동화", kind: "사내 운영 · 세부 비공개",
   desc: "반복되던 발송 절차를 자동화 · 표준화했습니다.",
   steps: [["명세서 준비", "Prepare"], ["표준 양식", "Standardize"], ["메일 발송", "Send"], ["처리 완료", "Complete"]] }];
 
@@ -2566,7 +2564,7 @@ function PracticeText({ item, step, go, extra }) {
     React.createElement("p", { className: "axp__kind font-ko" }, item.kind), /*#__PURE__*/
     React.createElement("ol", { className: "axp__steps font-ko" },
     item.steps.map(([ko, en], i) => /*#__PURE__*/
-    React.createElement("li", { key: ko }, /*#__PURE__*/React.createElement("button", { type: "button", "aria-current": i === step ? "step" : undefined, className: i <= step ? "is-done" : "", onClick: () => go(i) }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, pad2(i + 1)), ko, /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, en)))
+    React.createElement("li", { key: ko }, /*#__PURE__*/React.createElement("button", { type: "button", "aria-current": i === step ? "step" : undefined, className: i <= step ? "is-done" : "", onClick: () => go(i) }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, pad2(i + 1)), ko))
     )
     ), /*#__PURE__*/
     React.createElement("p", { className: "axp__desc font-ko" }, item.desc),
@@ -2584,7 +2582,7 @@ function OpsMail({ e }) {
     React.createElement("div", { id: "work-systems", className: "axo" + (on ? " is-on" : ""), ref: box }, /*#__PURE__*/
     React.createElement("article", { id: "ed-" + e.n, className: "axo__card" }, /*#__PURE__*/
     React.createElement("div", { className: "axo__txt" }, /*#__PURE__*/
-    React.createElement("p", { className: "axc__k font-ko" }, "\uC6B4\uC601 \uD750\uB984 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Operational Workflow")), /*#__PURE__*/
+    React.createElement("p", { className: "axc__k font-ko" }, "\uC6B4\uC601 \uD750\uB984"), /*#__PURE__*/
     React.createElement("h4", { className: "font-ko" }, t1, /*#__PURE__*/React.createElement("small", null, t2.replace(/^—\s*/, ""))), /*#__PURE__*/
     React.createElement("p", { className: "axo__desc font-ko" }, e.desc), /*#__PURE__*/
     React.createElement("dl", { className: "axp__work font-ko" }, e.work.map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k }, /*#__PURE__*/React.createElement("dt", null, k), /*#__PURE__*/React.createElement("dd", null, v)))), /*#__PURE__*/
@@ -2996,9 +2994,9 @@ function ArtifactsSection() {
         React.createElement("span", { className: "wk__shot", "aria-hidden": "true" }, /*#__PURE__*/React.createElement(TheaterShot, { name: THEATERS[e.n].layers[0].img, alt: "" })), /*#__PURE__*/
         React.createElement("span", { className: "wk__no font-serif", "aria-hidden": "true" }, e.no), /*#__PURE__*/
         React.createElement("span", { className: "wk__k font-ko" }, e.title.split("\n")[0]), /*#__PURE__*/
-        React.createElement("span", { className: "wk__t" }, /*#__PURE__*/React.createElement("strong", { className: "font-ko" }, M.name), /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, M.env)), /*#__PURE__*/
+        React.createElement("span", { className: "wk__t" }, /*#__PURE__*/React.createElement("strong", { className: "font-ko" }, M.name)), /*#__PURE__*/
         React.createElement("span", { className: "wk__l font-ko" }, M.line), /*#__PURE__*/
-        React.createElement("span", { className: "wk__fig font-sans" }, "Fig. ", e.no, " \u2014 ", M.extra)
+        React.createElement("span", { className: "wk__fig font-ko" }, "\uADF8\uB9BC ", e.no, " \u2014 ", M.extra)
         )
         ));
 
@@ -3048,7 +3046,7 @@ function PolicySection() {
     React.createElement("section", { id: "policy", ref: ref, className: "pol", "aria-labelledby": "pol-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "pol__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "sh__no font-ko" }, "\uACF5\uACF5 \xB7 \uC815\uCC45 \uD2B8\uB799 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Public Policy Track")), /*#__PURE__*/
+    React.createElement("p", { className: "sh__no font-ko" }, "\uACF5\uACF5 \xB7 \uC815\uCC45 \uD2B8\uB799"), /*#__PURE__*/
     React.createElement("h2", { id: "pol-title", className: "pol__t font-ko" }, "\uD604\uC7A5\uC5D0\uC11C \uBCF8 \uBB38\uC81C\uB97C", /*#__PURE__*/React.createElement("br", null), "\uC81C\uB3C4\uC758 \uC5B8\uC5B4\uB85C \uC62E\uACA8 \uC801\uC5C8\uB2E4"), /*#__PURE__*/
     React.createElement("p", { className: "pol__lead font-ko" }, "\uBC95\uB960\uACFC \uBD80\uB3D9\uC0B0\uC758 \uD604\uC7A5\uC5D0\uC11C \uB9C8\uC8FC\uD55C \uBB38\uC81C\uB294 \uB05D\uB0B4 \uC81C\uB3C4\uC640 \uC774\uD574\uAD00\uACC4\uC758 \uBB38\uC81C\uB85C \uC774\uC5B4\uC84C\uB2E4. \uADF8\uB798\uC11C \uCF54\uB4DC\uB97C \uC4F0\uB294 \uB370\uC11C \uBA48\uCD94\uC9C0 \uC54A\uACE0, \uC815\uCC45\uC774 \uB17C\uC758\uB418\uB294 \uC790\uB9AC\uB85C \uB098\uC544\uAC00 \uB4E3\uACE0, \uC81C\uC548\uD558\uACE0, \uC6B4\uC601\uC758 \uD55C \uCD95\uC744 \uB9E1\uC558\uB2E4."
     )
@@ -3056,7 +3054,7 @@ function PolicySection() {
     React.createElement("div", { className: "pol__grid" },
     POLICY.map((g) => /*#__PURE__*/
     React.createElement("div", { key: g.k, className: "pol__col pol__col--" + g.k + " reveal" }, /*#__PURE__*/
-    React.createElement("h3", { className: "pol__h" }, /*#__PURE__*/React.createElement("b", { className: "pol__n font-serif", "aria-hidden": "true" }, pad2(POLICY.indexOf(g) + 1)), /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, g.en), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko)), /*#__PURE__*/
+    React.createElement("h3", { className: "pol__h" }, /*#__PURE__*/React.createElement("b", { className: "pol__n font-serif", "aria-hidden": "true" }, pad2(POLICY.indexOf(g) + 1)), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko)), /*#__PURE__*/
     React.createElement("ul", null,
     g.items.map((it) => /*#__PURE__*/
     React.createElement("li", { key: it.t }, /*#__PURE__*/
@@ -3094,7 +3092,7 @@ function GrowthPath() {
     React.createElement("li", { key: g.en, className: g.aim ? "grow__aim" : "", "data-tlx": "step", style: { "--i": i } }, /*#__PURE__*/
     React.createElement("a", { href: g.href }, /*#__PURE__*/
     React.createElement("b", { className: "font-serif" }, pad2(i + 1)), /*#__PURE__*/
-    React.createElement("h3", null, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko), /*#__PURE__*/React.createElement("em", { className: "font-sans", lang: "en" }, g.en)), /*#__PURE__*/
+    React.createElement("h3", null, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, g.ko)), /*#__PURE__*/
     React.createElement("p", { className: "font-ko" }, g.ev),
     g.aim && /*#__PURE__*/React.createElement("span", { className: "grow__tag font-ko" }, "\uC9C0\uD5A5 \xB7 \uC9C4\uD589 \uC911")
     )
@@ -3176,7 +3174,7 @@ function ResearchArchive() {
     React.createElement("section", { id: "research", className: "ra", "aria-labelledby": "ra-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "ra__head" }, /*#__PURE__*/
-    React.createElement("p", { className: "ra__k font-ko" }, "\uC5F0\uAD6C \xB7 \uC2E4\uD5D8 \uAE30\uB85D ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Research Archive")), /*#__PURE__*/
+    React.createElement("p", { className: "ra__k font-ko" }, "\uC5F0\uAD6C \xB7 \uC2E4\uD5D8 \uAE30\uB85D"), /*#__PURE__*/
     React.createElement("h2", { id: "ra-title", className: "font-ko" }, "\uADF8 \uBC16\uC758 \uBC14\uC774\uBE0C\uCF54\uB529 \uC791\uC5C5 ", /*#__PURE__*/React.createElement("em", { className: "font-serif" }, ARCHIVE.length)), /*#__PURE__*/
     React.createElement("p", { className: "ra__sub font-ko" }, "AI\uC640 \uD568\uAED8 \uC9C1\uC811 \uB9CC\uB4E0 \uBD80\uAC00 \uC791\uC5C5\uC785\uB2C8\uB2E4. \uBD84\uB958\uB97C \uB204\uB974\uBA74 \uBAA9\uB85D\uC774 \uC5F4\uB9BD\uB2C8\uB2E4.")
     ), /*#__PURE__*/
@@ -3239,7 +3237,7 @@ function Lectures() {
     React.createElement(SectionHead, { no: "\uAC15\uC758 \xB7 \uC18C\uD1B5", ko: "\uAE30\uC220\uC744 \uC774\uD574\uD558\uB294 \uAC83\uC5D0\uC11C, \uC774\uD574\uC2DC\uD0A4\uB294 \uAC83\uC73C\uB85C", en: "AI Education & Knowledge Translation",
       lead: "\uC4F8\uBAA8 \uC788\uB294 \uC2DC\uC2A4\uD15C\uC740 \uC4F0\uB294 \uC0AC\uB78C\uC774 \uC774\uD574\uD574\uC57C \uC790\uB9AC \uC7A1\uC2B5\uB2C8\uB2E4. \uC2E4\uBB34\uC5D0\uC11C \uB9CC\uB4E0 \uAC83\uC744 \uAC00\uB974\uCE60 \uC218 \uC788\uB294 \uB2E8\uC704\uB85C \uC62E\uAE34 \uC81C\uC548 \uCEE4\uB9AC\uD058\uB7FC\uC785\uB2C8\uB2E4." }), /*#__PURE__*/
 
-    React.createElement("p", { className: "lec-pre font-ko reveal" }, /*#__PURE__*/React.createElement("span", { className: "side-note__badge font-sans" }, "In Preparation"), /*#__PURE__*/
+    React.createElement("p", { className: "lec-pre font-ko reveal" }, /*#__PURE__*/React.createElement("span", { className: "side-note__badge font-ko" }, "\uC900\uBE44 \uC911"), /*#__PURE__*/
     React.createElement("span", null, "\uC2E4\uBB34\uC5D0\uC11C \uB9CC\uB4E0 \uAC83\uC744 \uC62E\uAE34 ", /*#__PURE__*/React.createElement("strong", null, "\uC81C\uC548 \uCEE4\uB9AC\uD058\uB7FC"), "\uC785\uB2C8\uB2E4 \u2014 \uC544\uC9C1 \uCD9C\uAC15 \uC774\uB825\uC740 \uC5C6\uACE0, \uCCAB \uAC15\uC758\uAC00 \uC5F4\uB9AC\uBA74 \uC5F0\uB3C4\uC640 \uD568\uAED8 \uC801\uACA0\uC2B5\uB2C8\uB2E4.")), /*#__PURE__*/
     React.createElement("ol", { className: "wk wk--3 reveal", "aria-label": "\uAC15\uC758 \uD2B8\uB799 3\uAC1C" },
     LECTURE_TRACKS.map((tr, i) => {
@@ -3332,11 +3330,11 @@ const ABOUT_SCAN = [
 const STORY_LINES = ["조직에서 반복되는 문제를 찾고,", "기술로 풀 수 있는 부분을", "시스템으로 옮깁니다."];
 const STORY_SHOTS = [
 { name: "profile-main", src: "images/profile-main-450.jpg", srcSet: "images/profile-main-450.jpg 450w, images/profile-main-700.jpg 700w, images/profile-main.jpg 1086w",
-  alt: "김유빈 공식 프로필 사진", chip: "Profile", cap: "김유빈 · Yubin Kim" },
+  alt: "김유빈 공식 프로필 사진", chip: "공식 프로필", cap: "김유빈" },
 { name: "ssafy-presentation", src: "images/ssafy-presentation-700.jpg", srcSet: "images/ssafy-presentation-500.jpg 500w, images/ssafy-presentation-700.jpg 700w, images/ssafy-presentation.jpg 1016w",
   alt: "김유빈 활동 기록 — 삼성청년SW·AI아카데미(SSAFY) 13기 프로젝트 발표", chip: "SSAFY 13기", cap: "프로젝트 아키텍처 발표" },
 { name: "youth-day-selfie", src: "images/youth-day-selfie-600.jpg", pos: "30% 50%",
-  alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "Youth Day 2026", cap: "청와대 청년의날 — 대통령과 함께" }];
+  alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "청년의날 2026", cap: "청와대 청년의날 — 대통령과 함께" }];
 
 
 /* 소개 — 한 편의 다큐멘터리처럼. 진행도 --p(0~1) 하나로 세 장면이 이어진다.
@@ -3408,7 +3406,7 @@ function About() {
     React.createElement("div", { className: "story__sticky" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap story__grid" }, /*#__PURE__*/
     React.createElement("div", { className: "story__copy" }, /*#__PURE__*/
-    React.createElement("p", { className: "sh__no font-ko" }, "01 \uC18C\uAC1C ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Profile")), /*#__PURE__*/
+    React.createElement("p", { className: "sh__no font-ko" }, "01 \uC18C\uAC1C"), /*#__PURE__*/
     React.createElement("h3", { className: "story__lead font-myeongjo" },
     STORY_LINES.map((l, i) => /*#__PURE__*/React.createElement("span", { key: l, className: "story__line" + (lineOn(i) ? " on" : "") }, l))
     ), /*#__PURE__*/
@@ -3470,14 +3468,14 @@ function Contact() {
     React.createElement("circle", { cx: "60", cy: "60", r: "57", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }), /*#__PURE__*/
     React.createElement("circle", { cx: "60", cy: "60", r: "32", fill: "none", stroke: "currentColor", strokeWidth: "0.9" }), /*#__PURE__*/
     React.createElement("text", { fontSize: "9.2", letterSpacing: "2.2", fill: "currentColor", fontFamily: "Inter, Pretendard, sans-serif", fontWeight: "600" }, /*#__PURE__*/
-    React.createElement("textPath", { href: "#sealArc" }, "AI STRATEGY \xB7 CONSULTING \xB7 SEOUL \xB7 YUBIN KIM \xB7")
+    React.createElement("textPath", { href: "#sealArc" }, "AI \xD7 \uC815\uCC45 \xB7 \uD604\uC7A5 \uC2E4\uBB34 \xB7 \uC11C\uC6B8 \xB7 \uAE40\uC720\uBE48 \xB7 \uC544\uB730\uB9AC\uC5D0 AX \xB7")
     ), /*#__PURE__*/
     React.createElement("text", { x: "60", y: "68.5", textAnchor: "middle", fontFamily: "Cormorant Garamond, serif", fontWeight: "600", fontSize: "26", fill: "currentColor" }, "YK")
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "wrap reveal", style: { position: "relative", zIndex: 2, textAlign: "center", paddingBottom: "clamp(70px,10vw,120px)" } }, /*#__PURE__*/
     React.createElement("p", { className: "signature signature--light font-script", "aria-hidden": "true" }, "Yubin Kim"), /*#__PURE__*/
-    React.createElement("p", { className: "contact-eyebrow font-ko" }, "\uCC44\uC6A9 \xB7 \uD611\uC5C5 \uC81C\uC548 ", /*#__PURE__*/React.createElement("span", { className: "font-sans", lang: "en" }, "Inquiries")), /*#__PURE__*/
+    React.createElement("p", { className: "contact-eyebrow font-ko" }, "\uCC44\uC6A9 \xB7 \uD611\uC5C5 \uC81C\uC548"), /*#__PURE__*/
     React.createElement("h2", { className: "contact-title contact-title--ko font-myeongjo" }, "\uB2E4\uC74C\uC5D0 \uD480 \uBB38\uC81C\uB97C", /*#__PURE__*/
     React.createElement("br", null), /*#__PURE__*/React.createElement("em", null, "\uD568\uAED8 \uC815\uC758\uD558\uACE0 \uC2F6\uC2B5\uB2C8\uB2E4.")
     ), /*#__PURE__*/
@@ -3726,7 +3724,7 @@ function SectionHead({ no, ko, en, lead }) {
     React.createElement("header", { className: "sh reveal", "data-no": no && /^\d+/.test(no) ? no.match(/^\d+/)[0] : undefined }, /*#__PURE__*/
     React.createElement("div", { className: "menu-rule", style: { marginBottom: 22 } }, /*#__PURE__*/React.createElement("i", null)),
     no && /*#__PURE__*/React.createElement("p", { className: "sh__no font-ko" }, no), /*#__PURE__*/
-    React.createElement("h2", { className: "sh__t" }, /*#__PURE__*/React.createElement("span", { className: "sh__ko font-ko" }, ko.includes(", ") ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", { className: "sh__ka" }, ko.slice(0, ko.indexOf(", ") + 1)), " ", /*#__PURE__*/React.createElement("span", { className: "sh__kb" }, ko.slice(ko.indexOf(", ") + 2))) : ko), en && /*#__PURE__*/React.createElement("span", { className: "sh__en font-serif", lang: "en" }, en)),
+    React.createElement("h2", { className: "sh__t" }, /*#__PURE__*/React.createElement("span", { className: "sh__ko font-ko" }, ko.includes(", ") ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", { className: "sh__ka" }, ko.slice(0, ko.indexOf(", ") + 1)), " ", /*#__PURE__*/React.createElement("span", { className: "sh__kb" }, ko.slice(ko.indexOf(", ") + 2))) : ko)),
     lead && /*#__PURE__*/React.createElement("p", { className: "sh__lead font-ko" }, lead)
     ));
 

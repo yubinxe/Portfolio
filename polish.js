@@ -10,7 +10,7 @@
   /* ---------- 1) 장면 전환 막 ---------- */
   var cur = D.createElement("div");
   cur.className = "pl-curtain"; cur.setAttribute("aria-hidden", "true");
-  cur.innerHTML = "<b>Yubin Kim</b><small>Real estate · AI · Policy</small><i></i>";
+  cur.innerHTML = "<b>김유빈</b><small>AI × 정책 · 현장 실무</small><i></i>";
   D.body.appendChild(cur);
   function lift() {
     if (!H.classList.contains("pl-enter")) return;
