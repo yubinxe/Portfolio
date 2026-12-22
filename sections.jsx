@@ -221,7 +221,8 @@ const IX_ROWS = [0, 1, 2, 3].map((r) => {
 /* 재생 시간표(초 · 기본 속도 기준) — intro.css 의 장면 창과 같은 숫자. 1.25배속으로 약 11초, 스크롤로 가속하면 약 8.5초
  * V7.2 — ALPHA SHEEP 뒤에 ‘2004년생의 선두에 서다’ 장면. V8 — 그 장면에 우상향 차트(봉 22개 · 추세선)가 그려지고(7.0~9.1),
  *   선언 · 이름은 0.45초 뒤로. 해 질 녘 색(호박 · 장밋빛 지평선) · 가로 렌즈 플레어 · 필름 낟알로 도입부의 밀도를 높였다 */
-const IX_T = { end: 13.75, name: 11.05, rate: 1.25, boost: 1.6, hold: 650 };
+/* V42 — 약 9초: 문장이 완전히 보이는 정지 구간 · 이름 장면은 1.5배(읽을 시간 유지), 장면 사이 전환은 1.85배로 압축 */
+const IX_T = { end: 13.75, name: 11.05, rate: 1.5, flow: 1.85, boost: 1.6, hold: 650 };
 /* 정지 구간 — 장면 문장이 완전히 보이는 동안. 여기서는 입력이 있어도 가속하지 않는다(최소 노출 시간 보장). 이름 장면은 통째로 가속 없음 */
 const IX_HOLD = [[0.6, 1.5], [2.0, 2.9], [3.4, 4.12], [5.6, 6.75], [7.75, 8.8], [9.95, 10.8]];
 /* 우상향 차트 — 실제 시세가 아닌 상징 그래픽(데이터 · 수익률 표기 없음). 눌림(음봉)을 지나며 오른쪽 위로 올라간다.
@@ -283,7 +284,7 @@ function IntroSequence() {
     const frame = (now) => {
       if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now; /* 탭이 숨었다 돌아와도 한 번에 건너뛰지 않게 */
-      t = Math.min(IX_T.end, t + dt * IX_T.rate * (now < fastUntil && !ixHeld(t) ? IX_T.boost : 1));
+      t = Math.min(IX_T.end, t + dt * (ixHeld(t) ? IX_T.rate : IX_T.flow) * (now < fastUntil && !ixHeld(t) ? IX_T.boost : 1));
       write();
       if (t >= IX_T.end) { stop(false); return; }
       raf = requestAnimationFrame(frame);
