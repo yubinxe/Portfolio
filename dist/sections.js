@@ -618,33 +618,86 @@ function CaseIndex() {
 
 }
 
-/* V46 최근 활동 — 첫 화면 바로 아래 사진 띠(최신순 · 옆으로 넘김). 첫 화면에서 윗부분이 이미 보인다 */
+/* V47 최근 활동 — 첫 화면 바로 아래 캐러셀. 활동이 왼쪽에서 들어와 오른쪽으로 지나간다(row-reverse: 문서 순서 = 최신순, 화면 = 오른쪽이 최신).
+ * 손대면 멈추고 손 떼면 이어 간다 · 멈춤 단추(WCAG 2.2.2) · 움직임 줄이기면 자동 흐름 없음 · 복제 묶음은 보조기기에서 숨김 */
+const REEL_SPEED = 48; /* 초당 px */
 function RecentReel() {
-  const list = React.useRef(null);
-  const move = (d) => {const n = list.current;if (n) n.scrollBy({ left: d * n.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });};
+  const list = React.useRef(null),hold = React.useRef(0),glide = React.useRef(null);
+  const [on, setOn] = React.useState(true),[loop, setLoop] = React.useState(false);
+  const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+  React.useEffect(() => {if (calm()) setOn(false);setLoop(true);}, []);
+  React.useEffect(() => {
+    const n = list.current;
+    if (!n || !loop) return;
+    let raf = 0,last = 0,pos = n.scrollLeft,seen = false,over = false,down = false;
+    const span = () => {const k = n.children;return k[0].getBoundingClientRect().left - k[JOURNAL.length].getBoundingClientRect().left;};
+    let P = span();
+    const wrap = (x) => x <= -P ? x + P : x;
+    const step = (t) => {
+      raf = requestAnimationFrame(step);
+      const dt = Math.min(50, t - (last || t));last = t;
+      const g = glide.current;
+      if (g) {/* 단추 — 카드 한 칸씩 */
+        if (g.t0 === undefined) {g.t0 = t;g.from = n.scrollLeft;if (g.d > 0 && g.from > -g.w) g.from -= P;}
+        const u = Math.min(1, (t - g.t0) / 520),e = 1 - Math.pow(1 - u, 3);
+        pos = g.from + g.d * g.w * e;
+        if (u === 1) {glide.current = null;hold.current = t + 2600;}
+      } else if (on && seen && !over && !down && !document.hidden && t > hold.current) pos -= REEL_SPEED * dt / 1000;else
+      {pos = n.scrollLeft;if (pos <= -P && !down) n.scrollLeft = pos = pos + P;return;}
+      pos = wrap(pos);
+      n.scrollLeft = pos;
+    };
+    const wait = () => {hold.current = performance.now() + 2600;};
+    const enter = (e) => {if (e.pointerType === "mouse") over = true;},leave = () => {over = false;};
+    const press = () => {down = true;glide.current = null;if (n.scrollLeft > -40 && P > n.clientWidth) n.scrollLeft = pos = n.scrollLeft - P;};
+    const lift = () => {down = false;wait();};
+    const focus = () => {over = n.contains(document.activeElement) && document.activeElement.matches(":focus-visible");};
+    const size = () => {P = span();};
+    const io = new IntersectionObserver(([x]) => {seen = x.isIntersecting;}, { threshold: 0.15 });
+    io.observe(n);
+    const ro = new ResizeObserver(size);ro.observe(n);
+    n.addEventListener("pointerenter", enter);n.addEventListener("pointerleave", leave);
+    n.addEventListener("touchstart", press, { passive: true });n.addEventListener("touchend", lift);n.addEventListener("touchcancel", lift);
+    n.addEventListener("wheel", wait, { passive: true });
+    n.addEventListener("focusin", focus);n.addEventListener("focusout", leave);
+    raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(raf);io.disconnect();ro.disconnect();
+      n.removeEventListener("pointerenter", enter);n.removeEventListener("pointerleave", leave);
+      n.removeEventListener("touchstart", press);n.removeEventListener("touchend", lift);n.removeEventListener("touchcancel", lift);
+      n.removeEventListener("wheel", wait);n.removeEventListener("focusin", focus);n.removeEventListener("focusout", leave);
+    };
+  }, [on, loop]);
+  /* d = 1: 카드가 왼쪽으로(더 최근) · -1: 카드가 오른쪽으로(이전 활동) */
+  const move = (d) => {
+    const n = list.current;if (!n) return;
+    const w = n.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(n).columnGap || 0);
+    if (calm()) n.scrollBy({ left: d * w });else glide.current = { d, w };
+  };
+  const card = (j, i, copy) => /*#__PURE__*/
+  React.createElement("li", { key: (copy ? "c-" : "") + j.t, "aria-hidden": copy || undefined }, /*#__PURE__*/
+  React.createElement("a", { href: j.links[0].h, className: "mreel__card", tabIndex: copy ? -1 : undefined, draggable: "false" }, /*#__PURE__*/
+  React.createElement("span", { className: "mreel__img" }, /*#__PURE__*/React.createElement("img", { src: j.img, alt: "", width: "880", height: "660", draggable: "false", loading: i < 5 && !copy ? "eager" : "lazy", decoding: "async" })), /*#__PURE__*/
+  React.createElement("span", { className: "mreel__cap" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, j.when), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, j.t), j.press && /*#__PURE__*/React.createElement("em", { className: "font-ko" }, j.press))
+  )
+  );
+
   return (/*#__PURE__*/
     React.createElement("section", { id: "recent", className: "mreel", "aria-labelledby": "mreel-h" }, /*#__PURE__*/
     React.createElement("div", { className: "mreel__head" }, /*#__PURE__*/
     React.createElement("h2", { id: "mreel-h", className: "font-ko" }, "\uCD5C\uADFC \uD65C\uB3D9"), /*#__PURE__*/
-    React.createElement("span", { className: "font-ko" }, "\uCD5C\uC2E0\uC21C"), /*#__PURE__*/
     React.createElement("a", { href: "gallery.html", className: "font-ko" }, "\uC804\uCCB4 \uAC24\uB7EC\uB9AC"), /*#__PURE__*/
     React.createElement("p", { className: "mreel__nav" }, /*#__PURE__*/
-    React.createElement("button", { type: "button", onClick: () => move(-1), "aria-label": "\uC774\uC804 \uC0AC\uC9C4" }, "\u2190"), /*#__PURE__*/
-    React.createElement("button", { type: "button", onClick: () => move(1), "aria-label": "\uB2E4\uC74C \uC0AC\uC9C4" }, "\u2192")
+    React.createElement("button", { type: "button", onClick: () => move(-1), "aria-label": "\uC774\uC804 \uD65C\uB3D9" }, "\u2190"), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "mreel__play", onClick: () => {hold.current = 0;setOn(!on);}, "aria-label": on ? "자동 넘김 멈추기" : "자동 넘김 켜기" }, /*#__PURE__*/
+    React.createElement("svg", { viewBox: "0 0 16 16", width: "14", height: "14", "aria-hidden": "true" }, on ? /*#__PURE__*/React.createElement("path", { d: "M4.5 3v10M11.5 3v10", stroke: "currentColor", strokeWidth: "1.6", fill: "none" }) : /*#__PURE__*/React.createElement("path", { d: "M4.5 2.8v10.4L13 8z", fill: "currentColor" }))
+    ), /*#__PURE__*/
+    React.createElement("button", { type: "button", onClick: () => move(1), "aria-label": "\uB354 \uCD5C\uADFC \uD65C\uB3D9" }, "\u2192")
     )
     ), /*#__PURE__*/
     React.createElement("ol", { className: "mreel__list", ref: list },
-    JOURNAL.map((j, i) => /*#__PURE__*/
-    React.createElement("li", { key: j.t }, /*#__PURE__*/
-    React.createElement("a", { href: j.links[0].h, className: "mreel__card" }, /*#__PURE__*/
-    React.createElement("span", { className: "mreel__img" },
-    j.name ? /*#__PURE__*/React.createElement(Pic, { name: j.name, fallback: j.src, sizes: "(max-width: 760px) 72vw, 24vw", alt: "", loading: i < 5 ? "eager" : "lazy" }) : /*#__PURE__*/
-    React.createElement("img", { src: j.img, alt: "", style: j.pos ? { objectPosition: j.pos } : undefined, loading: i < 5 ? "eager" : "lazy", decoding: "async" })
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "mreel__cap" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, j.when), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, j.t))
-    )
-    )
-    )
+    JOURNAL.map((j, i) => card(j, i, false)),
+    loop && JOURNAL.map((j, i) => card(j, i, true))
     ), /*#__PURE__*/
     React.createElement("p", { className: "mreel__note font-ko" }, "\uAE00\uC774 \uAE34 \uC124\uBA85\uC740 \uC811\uC5C8\uC2B5\uB2C8\uB2E4 \u2014 \uC804\uCCB4 \uAE00\uC740 ", /*#__PURE__*/React.createElement("button", { type: "button", "data-view-toggle": "pc" }, "PC \uD654\uBA74\uC73C\uB85C \uBCF4\uAE30"))
     ));
@@ -662,6 +715,7 @@ const HONORS = [
 const LAUREL = /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("path", { d: "M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }));
 /* V44 언론 보도 · 공적 검증 — 제3자(언론 · 기관)가 확인한 것만. 개인 SNS 활동은 싣지 않는다 */
 const PRESS = [
+{ k: "보도 · 나눔", t: "조선비즈 · 중앙일보, 사랑의 연탄 나눔 참여자로 실명 보도", d: "2026. 12. 1 · 서울 노원구 상계동", img: "images/reel/2026-12-01-coal.jpg", pos: "30% 30%", href: "gallery.html#krema-coal" },
 { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 제11회 부동산산업의 날", img: "images/opt/rei-day-800.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
 { k: "선정", t: "국민통합위원회 국민 대토론회 자산분과 참여 팀 중 1위", d: "2026. 9. 29 · 팀 제안 · 발표", img: "images/debate-pitch-600.jpg", pos: "60% 72%", href: "gallery.html#national-debate" },
 { k: "시연", t: "KREMA AI 전시관 · 부동산산업의 날에서 집캐치 공식 시연", d: "2026. 9. 30 코엑스 · 11. 11 건설회관", img: "images/zipconomy-demo-600.jpg", pos: "50% 40%", href: "gallery.html#zipconomy" }];
@@ -1348,7 +1402,7 @@ const TRAJECTORY = [
   ["tl-krema-intern", "AI 마케팅 기획자 양성 과정 3기 수료", "2026. 4 – 6", "서울시 매력일자리 3기 교육생으로 참여했습니다(교육과정 · 경력 아님). 수료 후 회원사 매칭으로 실무에 진출했습니다."],
   ["tl-claude-rag", "‘클로드 코드로 완성하는 상담 RAG 챗봇 구축’ 실습 이수", "2026. 7. 25 · 1일 6시간", "문서 검색 · 벡터 DB · 서버리스 RAG API · 상담 화면을 하나로 잇는 구축 실습입니다."],
   ["tl-krema-seminar", "KREMA 월례 세미나", "매월 · 빠짐없이 참석", "협회가 매달 여는 세미나에 꾸준히 참석해 업계의 흐름을 따라가고 있습니다."],
-  ["tl-krema-coal", "〈2026 사랑의 연탄 나눔〉 참여", "2026. 12. 1 · 서울 노원구", "협회 회원들과 함께 연탄 3,000장을 골목 가정에 직접 날랐습니다(한국부동산분석학회 · 밥상공동체 연탄은행 공동)."]]
+  ["tl-krema-coal", "〈2026 사랑의 연탄 나눔〉 참여", "2026. 12. 1 · 서울 노원구", "연탄 3,000장 나눔에 참여해 골목 가정에 연탄을 직접 배달했습니다(1,000장 배달 · 2,000장 분량 기부 · 한국부동산분석학회 공동 주최). 조선비즈 · 중앙일보가 참여자로 실명 보도했습니다."]]
 },
 { id: "tl-snu-aied", group: "edu", year: "2026", color: "var(--sky)", title: "서울대학교 AI 교육 전문가 과정 (AIED) 4기 수료",
   desc: "인공지능 메커니즘의 비즈니스 도메인 최적화 적용, 구조화된 프롬프트 엔지니어링 아키텍처의 이해와 교수법 체화." },
@@ -3351,41 +3405,44 @@ const CHANNELS = [
   tags: ["AI 카드뉴스", "시네마틱 영상", "브랜드 필름"],
   posts: [["6·3 지방선거 AI 카드뉴스 6종 & 내레이션 영상 — GPT Image-2 · Suno AI · ElevenLabs", "작업물", "#ed-01"]] }];
 
-/* 현장 기록 — 본인 사진만, 최신순(새 사진은 맨 앞에). 첫 화면 바로 아래 RecentReel 이 쓴다 */
+/* 현장 기록 — 본인 얼굴과 역할이 보이는 4:3 컷만(images/reel · 880×660), 최신순(새 사진은 맨 앞에). 첫 화면 바로 아래 RecentReel 이 쓴다 */
 const JOURNAL = [
-{ date: "2026-12-13", img: "images/dyl-1213-dome.jpg", src: "images/dyl-1213-assembly.jpg", t: "2026 민주청년지도자 양성과정 — 수료", when: "2026. 12. 13 · 국회의원회관",
+{ date: "2026-12-13", img: "images/reel/2026-12-13-dome.jpg", src: "images/dyl-1213-assembly.jpg", t: "2026 민주청년지도자 양성과정 — 수료", when: "2026. 12. 13 · 국회의원회관",
   d: "민주연구원이 주최 · 주관한 8주 과정을 마치고 수료증을 받았습니다. 수료식을 마친 뒤 국회의사당 앞에서 남긴 사진입니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1213" }] },
-{ date: "2026-12-06", pos: "50% 82%", img: "images/dyl-1206-podium-600.jpg", src: "images/dyl-1206-podium.jpg", t: "정책발표회 — 〈동네문화 UP〉 제안 발표", when: "2026. 12. 6 · 국회의원회관",
+{ date: "2026-12-06", img: "images/reel/2026-12-06-podium.jpg", src: "images/dyl-1206-podium.jpg", t: "정책발표회 — 〈동네문화 UP〉 제안 발표", when: "2026. 12. 6 · 국회의원회관",
   d: "민주청년지도자 양성과정 정책발표회 연단에서 정책 제안 〈동네문화 UP〉을 발표했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1206" }] },
-{ date: "2026-12-01", pos: "50% 6%", img: "images/krema-1201-carry-600.jpg", src: "images/krema-1201-carry.jpg", t: "2026 사랑의 연탄 나눔 — 연탄 3,000장", when: "2026. 12. 1 · 서울 노원구",
-  d: "한국부동산마케팅협회(KREMA) 회원들과 함께 연탄 3,000장을 골목 가정에 직접 날랐습니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#krema-coal" }] },
-{ date: "2026-11-11", name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관",
+{ date: "2026-12-01", img: "images/reel/2026-12-01-coal.jpg", src: "images/krema-1201-yubin.jpg", press: "조선비즈 · 중앙일보 실명 보도", t: "2026 사랑의 연탄 나눔 — 연탄 3,000장", when: "2026. 12. 1 · 서울 노원구",
+  d: "한국부동산마케팅협회(KREMA) · 한국부동산분석학회가 마련한 연탄 3,000장 나눔에 참여해, 골목 가정에 연탄을 직접 배달했습니다(1,000장 배달 · 2,000장 분량 기부).",
+  links: [{ l: "보도 · 현장 보기", h: "gallery.html#krema-coal" }, { l: "조선비즈 보도", h: "https://biz.chosun.com/real_estate/real_estate_general/2026/12/01/LF4IJHCZPBCX7HJBAXTUZHYGPQ/" }, { l: "중앙일보 보도", h: "https://www.joongang.co.kr/article/25483598" }] },
+{ date: "2026-11-14", img: "images/reel/2026-11-14-qa.jpg", src: "images/dyl-1114-qa.jpg", t: "민주청년지도자 양성과정 — 질의 · 발표 세션 발언", when: "2026. 11. 14",
+  d: "질의 · 발표 세션에서 마이크를 잡고 발언했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl" }] },
+{ date: "2026-11-11", press: "한국경제 · 중앙일보 실명 보도", img: "images/reel/2026-11-11-rei-day.jpg", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관",
   d: "KREMA 홍보부스에서 직접 만든 집캐치를 발표 · 시연했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#rei-day" }, { l: "한국경제 보도", h: "https://www.hankyung.com/article/202611110211i" }] },
-{ date: "2026-10-27", name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul",
+{ date: "2026-10-27", img: "images/reel/2026-10-27-moef.jpg", src: "images/moef-talk.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul",
   d: "권대영 재정경제부 제1차관의 청년 현장방문 및 간담회에 참석했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#moef-youth" }, { l: "보도 · 노컷뉴스", h: "https://nocutnews.co.kr/news/6597825" }] },
-{ date: "2026-09-30", img: "images/zipconomy-demo-600.jpg", src: "images/zipconomy-demo.jpg", t: "한경 집코노미 박람회 — 집캐치 시연", when: "2026. 9. 30 · 코엑스 D홀",
+{ date: "2026-10-25", img: "images/reel/2026-10-25-gf.jpg", src: "images/gf-stage.jpg", t: "성평등가족부 공개형 공론장 〈모두의 성평등〉", when: "2026. 10. 25 · 연세대 백양누리",
+  d: "‘청년이 생각하는 성평등정책, 어디까지?’를 주제로 열린 공론장에 참석했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#gender-forum" }] },
+{ date: "2026-09-30", img: "images/reel/2026-09-30-zipconomy.jpg", src: "images/zipconomy-fieldwork.jpg", t: "한경 집코노미 박람회 — 집캐치 시연", when: "2026. 9. 30 · 코엑스 D홀",
   d: "KREMA AI 전시관 부스에서 직접 만든 집캐치와 감정평가사 필드워크를 시연하고 질문을 받았습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#zipconomy" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224446565096" }] },
-{ date: "2026-09-29", img: "images/debate-pitch-600.jpg", src: "images/debate-pitch.jpg", t: "국민 대토론회 — 자산분과 정책 제안 발표", when: "2026. 9. 29 · aT센터",
+{ date: "2026-09-29", img: "images/reel/2026-09-29-debate.jpg", src: "images/debate-pitch.jpg", t: "국민 대토론회 — 자산분과 정책 제안 발표", when: "2026. 9. 29 · aT센터",
   d: "청년 미래배당펀드팀으로 자산분과 본무대에서 발표했습니다 — 참여 팀 중 1위. 제안이며 정책 채택이 아닙니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#national-debate" }] },
-{ name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대",
+{ img: "images/reel/2026-09-youth-day.jpg", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대",
   d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] },
-{ date: "2026-09-09", img: "images/seocho-appoint-600.jpg", src: "images/seocho-appoint.jpg", t: "제9기 서초청년네트워크 — 부위원장 위촉", when: "2026. 9. 9 · 서초구 발대식",
+{ date: "2026-09-09", img: "images/reel/2026-09-09-seocho.jpg", src: "images/seocho-appoint.jpg", t: "제9기 서초청년네트워크 — 부위원장 위촉", when: "2026. 9. 9 · 서초구 발대식",
   d: "제9기 서초청년네트워크 발대식에서 전성수 서초구청장에게 부위원장 위촉장을 받았습니다. 위촉 기간은 2027. 6. 30까지입니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#seocho-youth" }] },
-{ name: "fw-gwanghwamun", src: "images/fw-gwanghwamun.jpg", t: "감정평가사 필드워크 — 광화문에서 시작", when: "직접 만든 3D 실지조사 시뮬레이터",
-  d: "서울을 직접 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 수행하는 3D 학습 게임의 첫 장면입니다.",
-  links: [{ l: "작업 카드", h: "#ed-10" }, { l: "필드워크 체험", h: "https://appraiser-fieldwork.vercel.app/" }] },
-{ name: "ssafy-presentation", src: "images/ssafy-presentation.jpg", t: "SSAFY 13기 — 프로젝트 아키텍처 발표", when: "삼성청년SW·AI아카데미",
-  d: "삼성청년SW·AI아카데미 13기에서 프로젝트 아키텍처를 발표했습니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#g-ssafy-presentation" }] }];
+{ img: "images/reel/yonhap.jpg", src: "images/press-yonhap.jpg", t: "연합뉴스TV 인터뷰 — 〈함께 빚어낸 특별한 밥상〉", when: "강남1인가구센터 취재",
+  d: "강남1인가구센터 프로그램 참여자로 연합뉴스TV와 인터뷰했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#g-yonhap" }] }];
 
 
 /* Instagram 피드 미리보기 대신 — 채널 카드는 소개만, 사진은 아래 현장 기록으로 */

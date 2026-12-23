@@ -84,6 +84,7 @@ html header.hnav:not(.is-solid) .mnav-btn{color:var(--ivory);background:rgba(8,1
 .hub__honors a:hover b,.hub__grid a:hover b,.hub__news a:hover b{color:var(--gold-text)}
 .hub__laurel{width:28px;height:28px;background:none;place-items:start}
 .hub__news ol{gap:var(--s5)}
+@media (min-width:901px){.hub__news ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hub__news a,.hub__news a:hover{grid-template-columns:1fr;align-content:start;padding:0;background:none;border:0;transform:none}
 .hub__news-img{width:100%;height:auto;aspect-ratio:16/10}
 .hub__news-img img,.cbk__plate img,.pol__photo img{transition:transform var(--m-slow) var(--e-out)}
@@ -265,22 +266,24 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
 .mreel__nav{display:flex;gap:6px;margin:0}
 .mreel__nav button{width:44px;height:44px;font-size:1rem;color:var(--ivory);background:none;border:1px solid rgba(226,196,140,.4);cursor:pointer}
 .mreel__nav button:hover{background:rgba(226,196,140,.16)}
-.mreel__list{display:flex;gap:14px;margin:0;padding:0 max(24px,calc((100vw - 1192px)/2)) 4px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 max(24px,calc((100vw - 1192px)/2));scrollbar-width:none}
+.mreel__list{display:flex;flex-direction:row-reverse;column-gap:16px;margin:0;padding:0 0 4px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:none;scrollbar-width:none;-webkit-user-select:none;user-select:none}
 .mreel__list::-webkit-scrollbar{display:none}
-.mreel__list li{flex:0 0 clamp(250px,23vw,330px);scroll-snap-align:start}
+.mreel__list li{flex:0 0 clamp(268px,25vw,372px);scroll-snap-align:none}
 .mreel__card{display:block;color:var(--ivory);text-decoration:none;background:none;border:0;box-shadow:none}
 .mreel__img{display:block;aspect-ratio:4/3;overflow:hidden;background:#13284B}
-.mreel__img img,.mreel__img picture{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.mreel__img img,.mreel__img picture{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .mreel__img img{transition:transform .24s ease-out}
 .mreel__card:hover img{transform:scale(1.03)}
 .mreel__cap{display:grid;gap:4px;padding:12px 2px 0}
 .mreel__cap small{font-size:.8125rem;font-weight:600;letter-spacing:0;color:var(--champagne)}
 .mreel__cap b{font-size:1rem;font-weight:700;line-height:1.45;word-break:keep-all;color:var(--ivory)}
+.mreel__cap em{justify-self:start;margin-top:2px;padding-bottom:2px;font-size:.8125rem;font-style:normal;font-weight:700;color:var(--champagne);border-bottom:1px solid rgba(226,196,140,.45)}
+.mreel__nav button{display:grid;place-items:center;padding:0}
 .mreel a:focus-visible,.mreel button:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
 @media (min-width:761px){.mreel__note{display:none}}
 @media (max-width:760px){
   #manifesto.hero-classic .hero-scene__sticky{min-height:0;padding-bottom:10px!important}
-  .mreel{padding:12px 0 36px}.mreel__head{padding:0 18px 10px;gap:10px}.mreel__nav{display:none}
-  .mreel__list{padding:0 18px 4px;gap:12px;scroll-padding:0 18px}.mreel__list li{flex-basis:72%}
+  .mreel{padding:12px 0 36px}.mreel__head{padding:0 18px 10px;gap:10px}.mreel__nav{display:flex}.mreel__nav button:not(.mreel__play){display:none}
+  .mreel__list{padding:0 0 4px;column-gap:12px;scroll-snap-type:none}.mreel__list li{flex-basis:72%}
   .mreel__note{color:rgba(247,241,228,.78)}.mreel__note button{color:var(--champagne)}
 }

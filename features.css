@@ -471,7 +471,8 @@ header.hnav .wrap{gap:18px}
 .clip__more{margin:2px 0 0;font-size:.76rem;color:var(--ink-soft)}.clip__more a{color:var(--navy)}
 .diary__clips{display:grid;gap:8px;margin:14px 0 0}.diary__clips .clip{padding:12px 14px}.diary__clips .clip__t{font-size:.9rem}.diary__clips .clip__q{font-size:.84rem}
 .dyl-day{margin-top:clamp(28px,4vw,44px);padding-top:clamp(18px,2.6vw,26px);border-top:1px solid rgba(17,17,17,.14)}
-@media (max-width:760px){.clipset{grid-template-columns:1fr}}
+.clipset__press--row{grid-template-columns:1fr 1fr;margin-top:clamp(12px,1.6vw,20px)}.clipset__press--row .clip__more{grid-column:1/-1}
+@media (max-width:760px){.clipset,.clipset__press--row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.clip{transition:none}.clip:hover{transform:none}}
 /* 부동산산업의 날 — 세로 사진 2장(부스 · 세미나 배너), 같은 사진 반복 없이 */
 .clipset__pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
