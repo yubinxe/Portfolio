@@ -719,6 +719,19 @@ const PRESS = [
   { k: "선정", t: "국민통합위원회 국민 대토론회 자산분과 참여 팀 중 1위", d: "2026. 9. 29 · 팀 제안 · 발표", img: "images/debate-pitch-600.jpg", pos: "60% 72%", href: "gallery.html#national-debate" },
   { k: "시연", t: "KREMA AI 전시관 · 부동산산업의 날에서 집캐치 공식 시연", d: "2026. 9. 30 코엑스 · 11. 11 건설회관", img: "images/zipconomy-demo-600.jpg", pos: "50% 40%", href: "gallery.html#zipconomy" },
 ];
+/* V48 함께한 공적 현장 — 장관 · 기관장 · 정치인. 직함과 행사명은 갤러리 설명과 같은 사실만(순서 = 직위) */
+const PEOPLE = [
+  { img: "images/people/president.jpg", n: "대통령", e: "2026 청년의날 기념행사 · 청와대", href: "gallery.html#g-youth-day-selfie" },
+  { img: "images/people/pm.jpg", n: "한성숙 국무총리", e: "2026 청년의날 기념행사 · 청와대", href: "gallery.html#g-youth-day-hall" },
+  { img: "images/people/moef-minister.jpg", n: "박홍근 기획예산처 장관", e: "민주청년지도자 양성과정 · 민주연구원", href: "gallery.html#g-dyl-course" },
+  { img: "images/people/gender-minister.jpg", n: "성평등가족부 장관", e: "〈모두의 성평등〉 공론장", href: "gallery.html#g-gf-minister-selfie" },
+  { img: "images/people/vice-minister.jpg", n: "권대영 재정경제부 제1차관", e: "청년 현장방문 및 간담회", href: "gallery.html#g-moef-talk" },
+  { img: "images/people/party-leader.jpg", n: "김민석 더불어민주당 대표", e: "민주청년지도자 양성과정 입학식", href: "gallery.html#g-dyl-entrance" },
+  { img: "images/people/ai-committee.jpg", n: "하정우 부위원장", e: "국가인공지능전략위원회 · 특강", href: "gallery.html#g-dyl-1114-selfie" },
+  { img: "images/people/budget-chair.jpg", n: "이광재 예산결산특별위원장", e: "민주청년지도자 양성과정 특강", href: "gallery.html#g-dyl-lecture" },
+  { img: "images/people/institute.jpg", n: "강득구 민주연구원장", e: "민주청년지도자 양성과정 · 민주연구원", href: "gallery.html#g-dyl-library" },
+  { img: "images/people/seocho-mayor.jpg", n: "전성수 서초구청장", e: "제9기 서초청년네트워크 부위원장 위촉", href: "gallery.html#g-seocho-appoint" },
+];
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
   lead: ["법률 실무, AI, 공공 정책을\u00a0", "한 흐름으로 다뤄 왔습니다."],
@@ -873,6 +886,17 @@ function CategoryHub() {
                   <span className="hub__news-txt"><small className="font-sans">{x.k} · <span className="font-ko">{x.d}</span></small><b className="font-ko">{x.t}</b></span>
                 </a>
               </li>
+            ))}
+          </ol>
+        </div>
+        <div className="ppl reveal" id="people">
+          <h2 className="hub__news-k font-ko">함께한 공적 현장</h2>
+          <ol>
+            {PEOPLE.map((x) => (
+              <li key={x.img}><a href={x.href}>
+                <span className="ppl__img"><img src={x.img} alt={"김유빈과 " + x.n} width="640" height="640" loading="lazy" decoding="async" /></span>
+                <b className="font-ko">{x.n}</b><small className="font-ko">{x.e}</small>
+              </a></li>
             ))}
           </ol>
         </div>
@@ -3424,7 +3448,7 @@ const JOURNAL = [
   { date: "2026-10-27", img: "images/reel/2026-10-27-moef.jpg", src: "images/moef-talk.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul",
     d: "권대영 재정경제부 제1차관의 청년 현장방문 및 간담회에 참석했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#moef-youth" }, { l: "보도 · 노컷뉴스", h: "https://nocutnews.co.kr/news/6597825" }] },
-  { date: "2026-10-25", img: "images/reel/2026-10-25-gf.jpg", src: "images/gf-stage.jpg", t: "성평등가족부 공개형 공론장 〈모두의 성평등〉", when: "2026. 10. 25 · 연세대 백양누리",
+  { date: "2026-10-25", img: "images/reel/2026-10-25-gf.jpg", src: "images/gf-minister.jpg", t: "〈모두의 성평등〉 공론장 — 성평등가족부 장관과 함께", when: "2026. 10. 25 · 연세대 백양누리",
     d: "‘청년이 생각하는 성평등정책, 어디까지?’를 주제로 열린 공론장에 참석했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#gender-forum" }] },
   { date: "2026-09-30", img: "images/reel/2026-09-30-zipconomy.jpg", src: "images/zipconomy-fieldwork.jpg", t: "한경 집코노미 박람회 — 집캐치 시연", when: "2026. 9. 30 · 코엑스 D홀",

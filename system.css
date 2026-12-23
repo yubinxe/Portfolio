@@ -287,3 +287,19 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
   .mreel__list{padding:0 0 4px;column-gap:12px;scroll-snap-type:none}.mreel__list li{flex-basis:72%}
   .mreel__note{color:rgba(247,241,228,.78)}.mreel__note button{color:var(--champagne)}
 }
+
+/* V48 함께한 공적 현장 — 장식 없는 정사각 사진과 직함. 폰은 옆으로 넘김 */
+.ppl{margin-top:var(--s8)}
+.ppl h2{margin-top:0}
+.ppl ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px;margin:0;padding:0;list-style:none}
+.ppl a{display:block;color:var(--ink);text-decoration:none}
+.ppl__img{display:block;aspect-ratio:1/1;margin-bottom:12px;overflow:hidden;background:#13284B}
+.ppl__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .24s ease-out}
+.ppl a:hover img{transform:scale(1.03)}
+.ppl b{display:block;font-size:1rem;font-weight:700;line-height:1.45;word-break:keep-all}
+.ppl small{display:block;margin-top:4px;font-size:.8125rem;line-height:1.5;word-break:keep-all;color:var(--gold-text)}
+.ppl a:hover b{color:var(--gold-text)}
+.ppl a:focus-visible{outline:2px solid var(--gold-text);outline-offset:4px}
+@media (max-width:1000px){.ppl ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.ppl ol{display:flex;gap:12px;margin:0 -20px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}.ppl ol::-webkit-scrollbar{display:none}.ppl li{flex:0 0 58%;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.ppl__img img{transition:none}}
