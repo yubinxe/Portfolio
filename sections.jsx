@@ -77,7 +77,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const links = [
-    ["요약", "#hub"], ["법률 · AX 사례", "#cases"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"],
+    ["요약", "#hub"], ["법률 AX", "#ax-desk"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"],
   ];
   return (
     <header className={"hnav" + (solid ? " is-solid" : "")} style={{
@@ -2002,61 +2002,27 @@ const laxCase = (fid) => { const D = window.LAX_DATA; return D.cases.find((c) =>
  * 고객 실적 · 성과 수치 · 후기는 싣지 않는다(공식 사이트 원칙과 같음). 이전 근무처(법무법인)는 아뜰리에 AX 의 고객 · 협력 기관이 아니다 */
 const ATELIER = {
   url: "https://atelier-ax.vercel.app/",
-  facts: [["상호", "아뜰리에 AX (Atelier AX)"], ["형태", "개인사업자 · 2026년 사업자등록"], ["주요 사업", "경영컨설팅 · AI 전환(AX) · 프로세스 혁신(PI) · 업무 자동화 · AI 소프트웨어 개발"], ["소재지", "서울"]],
-  services: [
-    ["01", "AX 전략 · 업무 진단", "어디부터 AI를 적용해야 하는지, 근거를 갖고 정합니다."],
-    ["02", "AI 워크플로 자동화", "반복되는 정리 · 전달 · 입력을, 기록이 남는 자동화로 바꿉니다."],
-    ["03", "AI 제품 · 소프트웨어 개발", "업무에 맞는 도구가 없을 때, 직접 만들어 운영까지 넘깁니다."],
-    ["04", "AI 거버넌스 · 운영 신뢰성", "AI가 한 일을 누가 확인했는지, 어디서 멈추는지 정해 둡니다."],
-  ],
-  steps: ["기획", "설계", "제작", "검증", "검토", "공개"],
+  services: ["AX 전략 · 업무 진단", "AI 워크플로 자동화", "AI 제품 · 소프트웨어 개발", "AI 거버넌스 · 운영 신뢰성"],
 };
+/* V49 핵심만 — 한 줄 소개 · 하는 일 네 가지 이름 · 공식 사이트. 자세한 설명은 공식 사이트가 맡는다 */
 function AtelierSection() {
   const ref = useReveal();
   return (
-    <section id="atelier" ref={ref} className="atl" aria-labelledby="atl-h">
-      <div className="wrap">
-        <header className="atl__head reveal">
-          <p className="atl__k font-ko">독립 AX 프로젝트 랩</p>
-          <h2 id="atl-h" className="atl__t font-ko">아뜰리에 AX — 업무를 다시 설계하고,<br />작동하는 AI까지.</h2>
-          <p className="atl__lead font-ko">2026년 서울에서 시작한 독립 AX 프로젝트 랩입니다. 업무를 진단하고, AI와 자동화를 결합해 실제로 운영할 수 있는 시스템으로 구현합니다.</p>
-          <p className="atl__motto font-myeongjo">“기획한 사람이 만들고, 만든 사람이 설명합니다.”</p>
-        </header>
-        <div className="atl__grid">
-          <figure className="atl__shot atl__shot--home reveal">
-            <a href={ATELIER.url} target="_blank" rel="noreferrer" aria-label="아뜰리에 AX 공식 사이트 열기">
-              <img src="images/atelier/home-1280.jpg" alt="아뜰리에 AX 공식 사이트 첫 화면 — ‘업무를 다시 설계하고, 작동하는 AI까지.’" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <figcaption className="font-ko">공식 사이트 · atelier-ax.vercel.app</figcaption>
-          </figure>
-          <ol className="atl__svc reveal">
-            {ATELIER.services.map(([n, t, d]) => (
-              <li key={n}><b className="font-sans">{n}</b><h3 className="font-ko">{t}</h3><p className="font-ko">{d}</p></li>
-            ))}
-          </ol>
+    <section id="atelier" ref={ref} className="atl atl--min" aria-labelledby="atl-h">
+      <div className="wrap atl__min reveal">
+        <div>
+          <h2 id="atl-h" className="atl__t font-ko">아뜰리에 AX</h2>
+          <p className="atl__lead font-ko">업무를 진단하고, 실제로 운영할 수 있는 AI 시스템으로 구현하는 독립 프로젝트 랩입니다. 2026년 서울에서 시작했습니다.</p>
+          <ul className="atl__names font-ko">{ATELIER.services.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="atl__acts">
+            <a className="btn atl__go" href={ATELIER.url} target="_blank" rel="noreferrer">공식 사이트 <ArrowUpRight size={14} /></a>
+          </p>
         </div>
-        <div className="atl__studio reveal">
-          <figure className="atl__shot">
-            <a href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer" aria-label="Atelier AX Studio Demo 열기">
-              <img src="images/atelier/studio-1280.jpg" alt="Atelier AX Studio Demo — 아이디어를 설명하면 AI 팀이 기획부터 검증까지 단계별로 보여 주는 공개 시연" width="1280" height="800" loading="lazy" decoding="async" />
-            </a>
-            <figcaption className="font-ko">스튜디오 시연 · 가상 데이터</figcaption>
-          </figure>
-          <div className="atl__studio-txt">
-            <p className="atl__k2 font-ko">스튜디오 시연</p>
-            <h3 className="font-ko">AI 팀이 일하는 과정을 직접 조작해 보는 시연</h3>
-            <ol className="atl__steps font-ko">{ATELIER.steps.map((s, i) => <li key={s}><i className="font-sans">{i + 1}</i>{s}</li>)}</ol>
-            <p className="atl__gate font-ko"><b>사람이 승인하는 관문 4곳</b> — AI는 실행하고, 사람은 승인하며, 모든 단계가 기록으로 남습니다.</p>
-          </div>
-        </div>
-        <dl className="atl__facts font-ko reveal">
-          {ATELIER.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
-        <p className="atl__acts reveal">
-          <a className="btn atl__go" href={ATELIER.url} target="_blank" rel="noreferrer">공식 사이트 <ArrowUpRight size={14} /></a>
-          <a className="btn btn--ghost" href={ATELIER.url + "studio/"} target="_blank" rel="noreferrer">스튜디오 시연 보기 <ArrowUpRight size={14} /></a>
-          <a className="btn btn--ghost" href={ATELIER.url + "contact/"} target="_blank" rel="noreferrer">AX 상담 신청 <ArrowUpRight size={14} /></a>
-        </p>
+        <figure className="atl__shot">
+          <a href={ATELIER.url} target="_blank" rel="noreferrer" aria-label="아뜰리에 AX 공식 사이트 열기">
+            <img src="images/atelier/home-1280.jpg" alt="아뜰리에 AX 공식 사이트 첫 화면 — ‘업무를 다시 설계하고, 작동하는 AI까지.’" width="1280" height="800" loading="lazy" decoding="async" />
+          </a>
+        </figure>
       </div>
     </section>
   );
@@ -2066,15 +2032,13 @@ function AtelierSection() {
  * 아래 Sys01–06 · AXCWindow · TrialBriefFeature · 실무 칸은 코드만 남기고 화면에는 올리지 않는다 */
 const AX_ASK_MAIL = "mailto:yubin120866@gmail.com?subject=" + encodeURIComponent("[AX 상세 자료 요청] 김유빈 포트폴리오")
   + "&body=" + encodeURIComponent("소속 · 성함:\n관심 있는 시스템:\n요청 목적(채용 · 협업 · 자문 등):\n");
-const AX_BRIEF_GROUPS = [
-  { k: "A", ko: "실무 적용", sub: "2026. 6 – 12 · 법률 AX 3종 공식 도입", items: () => [
-    ["01", "법령 · 고시 변화 검토", "Regulatory change", "ax-reintel"],
-    ["02", "의결 서류 요건 점검", "Resolution check", "ax-assembly"],
-    ["03", "계약 변경 조항 비교", "Contract change", "ax-contract"],
-    ["04", "반복 운영 업무 자동화", "Operations", "ax-ops"]] },
-  { k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 공개 시연", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
-  { k: "C", ko: "범용 AX 확장", sub: AX_C_LABEL, items: () => AX_C.map((c) => [c.code, c.ko, c.en.split(" · ")[0], "ax-" + c.id]) },
+const AX_CORE = [
+  ["법령 · 고시 변화 검토", "ax-reintel"],
+  ["의결 서류 요건 점검", "ax-assembly"],
+  ["계약 변경 조항 비교", "ax-contract"],
 ];
+/* 챗봇 · 외부 링크가 쓰는 예전 딥링크 — 모두 이 구역으로 떨어진다 */
+const AX_ANCHORS = ["cases", "ax-ops", "tb"].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => x.id), AX_C.map((c) => "ax-" + c.id));
 function AXCommand() {
   const [adminData, setAdminData] = React.useState(null);
   React.useEffect(() => {
@@ -2084,14 +2048,13 @@ function AXCommand() {
     return () => window.removeEventListener("yk:admin-change", sync);
   }, []);
   return (
-    <section id="ax-desk" className="axc axc--brief" aria-labelledby="axc-title">
+    <section id="ax-desk" className="axc axc--brief axc--min" aria-labelledby="axc-title">
+      <div className="axc__anchors" aria-hidden="true"><span id="ax-c" /><span id="trial-brief" />{AX_ANCHORS.map((id) => <span key={id} id={id} />)}</div>
       <div className="wrap axc__wrap">
         <header className="axc__mast">
-          <p className="axc__k font-ko">법률 AI 전환 · AX</p>
-          <h2 id="axc-title" className="axc__title"><span className="font-ko">반복은 프로그램에, 판단은 사람에게 —<br />업무의 구조를 바꾸는 AX</span></h2>
-          <div className="axc__lead font-ko">
-            <p><b>실무 AX 3종 공식 도입 · 공개 시연 4종 · 범용 확장 3종.</b> 법률 실무의 반복 대조는 프로그램이 맡고, 판단은 담당자에게 남기는 방향으로 업무 구조를 바꿨습니다.</p>
-          </div>
+          <h2 id="axc-title" className="axc__title"><span className="font-ko">반복은 프로그램에,<br />판단은 사람에게.</span></h2>
+          <p className="axc__lead font-ko">법률 AX 3종을 설계해 공식 도입했습니다. 전 구성원이 씁니다.</p>
+          <p className="axc__more font-ko"><a href="cases.html">실무 사례집 <ArrowUpRight size={14} /></a><a href="trial-brief.html">Trial Brief 공개 시연 <ArrowUpRight size={14} /></a></p>
         </header>
         {adminData && (
           <div className="axc__admin-bar font-ko" role="region" aria-label="관리자 해금 실무 데이터 요약">
@@ -2102,19 +2065,9 @@ function AXCommand() {
             </div>
           </div>
         )}
-        <div className="axb" id="trial-brief">
-          {AX_BRIEF_GROUPS.map((g) => (
-            <div key={g.k} className={"axb__col axb__col--" + g.k.toLowerCase()}>
-              {g.k === "C" && <span id="ax-c" className="axb__anchor" aria-hidden="true" />}
-              <p className="axb__h font-ko"><b className={"axc__st axc__st--" + g.k.toLowerCase()}>{g.k}</b><span><strong>{g.ko}</strong><em>{g.sub}</em></span></p>
-              <ol>
-                {g.items().map(([n, t, en, id]) => (
-                  <li key={t} id={id}><b className="font-serif">{n}</b><span><strong className="font-ko">{t}</strong>{g.lock && <i className="axb__veil font-ko" aria-label="구조 · 결과는 비공개"><u aria-hidden="true">구조 · 결과 ▮▮▮▮▮▮ ▮▮▮▮</u><small>메일로 요청</small></i>}</span></li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
+        <ol className="axm">
+          {AX_CORE.map(([t, id], i) => <li key={id} id={id}><b className="font-serif">{i + 1}</b><span className="font-ko">{t}</span></li>)}
+        </ol>
       </div>
     </section>
   );

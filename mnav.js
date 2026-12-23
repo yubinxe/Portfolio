@@ -11,7 +11,7 @@
   var onIndex = path === "index.html";
   var base = onIndex ? "" : "index.html";
   var LINKS = [
-    ["요약", base + "#hub"], ["법률 · AX 사례", base + "#cases"], ["프로덕트", base + "#signature"], ["정책 · 보도", base + "#policy"], ["이력", base + "#trajectory"],
+    ["요약", base + "#hub"], ["법률 AX", base + "#ax-desk"], ["프로덕트", base + "#signature"], ["정책 · 보도", base + "#policy"], ["이력", base + "#trajectory"],
     ["경력 상세", "career.html"], ["갤러리", "gallery.html"], ["강의", onIndex ? "#lectures" : "lecture.html"], ["한눈에 보기(간결 모드)", "brief.html"], ["이야기(3분)", "story.html"], ["연락", base + "#contact"],
   ];
   var current = { "brief.html": "한눈에 보기(간결 모드)", "story.html": "이야기(3분)", "gallery.html": "갤러리", "lecture.html": "강의", "career.html": "경력 상세" }[path];

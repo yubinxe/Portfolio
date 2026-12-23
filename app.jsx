@@ -22,7 +22,6 @@ function App() {
         <RecentReel />
         <CategoryHub />
         <Casebook />
-        <CaseIndex />
         <AXCommand />
         <Signature />
         <ArtifactsSection />

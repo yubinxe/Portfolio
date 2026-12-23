@@ -78,7 +78,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const links = [
-  ["요약", "#hub"], ["법률 · AX 사례", "#cases"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"]];
+  ["요약", "#hub"], ["법률 AX", "#ax-desk"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"]];
 
   return (/*#__PURE__*/
     React.createElement("header", { className: "hnav" + (solid ? " is-solid" : ""), style: {
@@ -2003,60 +2003,26 @@ const laxCase = (fid) => {const D = window.LAX_DATA;return D.cases.find((c) => c
  * 고객 실적 · 성과 수치 · 후기는 싣지 않는다(공식 사이트 원칙과 같음). 이전 근무처(법무법인)는 아뜰리에 AX 의 고객 · 협력 기관이 아니다 */
 const ATELIER = {
   url: "https://atelier-ax.vercel.app/",
-  facts: [["상호", "아뜰리에 AX (Atelier AX)"], ["형태", "개인사업자 · 2026년 사업자등록"], ["주요 사업", "경영컨설팅 · AI 전환(AX) · 프로세스 혁신(PI) · 업무 자동화 · AI 소프트웨어 개발"], ["소재지", "서울"]],
-  services: [
-  ["01", "AX 전략 · 업무 진단", "어디부터 AI를 적용해야 하는지, 근거를 갖고 정합니다."],
-  ["02", "AI 워크플로 자동화", "반복되는 정리 · 전달 · 입력을, 기록이 남는 자동화로 바꿉니다."],
-  ["03", "AI 제품 · 소프트웨어 개발", "업무에 맞는 도구가 없을 때, 직접 만들어 운영까지 넘깁니다."],
-  ["04", "AI 거버넌스 · 운영 신뢰성", "AI가 한 일을 누가 확인했는지, 어디서 멈추는지 정해 둡니다."]],
-
-  steps: ["기획", "설계", "제작", "검증", "검토", "공개"]
+  services: ["AX 전략 · 업무 진단", "AI 워크플로 자동화", "AI 제품 · 소프트웨어 개발", "AI 거버넌스 · 운영 신뢰성"]
 };
+/* V49 핵심만 — 한 줄 소개 · 하는 일 네 가지 이름 · 공식 사이트. 자세한 설명은 공식 사이트가 맡는다 */
 function AtelierSection() {
   const ref = useReveal();
   return (/*#__PURE__*/
-    React.createElement("section", { id: "atelier", ref: ref, className: "atl", "aria-labelledby": "atl-h" }, /*#__PURE__*/
-    React.createElement("div", { className: "wrap" }, /*#__PURE__*/
-    React.createElement("header", { className: "atl__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "atl__k font-ko" }, "\uB3C5\uB9BD AX \uD504\uB85C\uC81D\uD2B8 \uB7A9"), /*#__PURE__*/
-    React.createElement("h2", { id: "atl-h", className: "atl__t font-ko" }, "\uC544\uB730\uB9AC\uC5D0 AX \u2014 \uC5C5\uBB34\uB97C \uB2E4\uC2DC \uC124\uACC4\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 AI\uAE4C\uC9C0."), /*#__PURE__*/
-    React.createElement("p", { className: "atl__lead font-ko" }, "2026\uB144 \uC11C\uC6B8\uC5D0\uC11C \uC2DC\uC791\uD55C \uB3C5\uB9BD AX \uD504\uB85C\uC81D\uD2B8 \uB7A9\uC785\uB2C8\uB2E4. \uC5C5\uBB34\uB97C \uC9C4\uB2E8\uD558\uACE0, AI\uC640 \uC790\uB3D9\uD654\uB97C \uACB0\uD569\uD574 \uC2E4\uC81C\uB85C \uC6B4\uC601\uD560 \uC218 \uC788\uB294 \uC2DC\uC2A4\uD15C\uC73C\uB85C \uAD6C\uD604\uD569\uB2C8\uB2E4."), /*#__PURE__*/
-    React.createElement("p", { className: "atl__motto font-myeongjo" }, "\u201C\uAE30\uD68D\uD55C \uC0AC\uB78C\uC774 \uB9CC\uB4E4\uACE0, \uB9CC\uB4E0 \uC0AC\uB78C\uC774 \uC124\uBA85\uD569\uB2C8\uB2E4.\u201D")
+    React.createElement("section", { id: "atelier", ref: ref, className: "atl atl--min", "aria-labelledby": "atl-h" }, /*#__PURE__*/
+    React.createElement("div", { className: "wrap atl__min reveal" }, /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
+    React.createElement("h2", { id: "atl-h", className: "atl__t font-ko" }, "\uC544\uB730\uB9AC\uC5D0 AX"), /*#__PURE__*/
+    React.createElement("p", { className: "atl__lead font-ko" }, "\uC5C5\uBB34\uB97C \uC9C4\uB2E8\uD558\uACE0, \uC2E4\uC81C\uB85C \uC6B4\uC601\uD560 \uC218 \uC788\uB294 AI \uC2DC\uC2A4\uD15C\uC73C\uB85C \uAD6C\uD604\uD558\uB294 \uB3C5\uB9BD \uD504\uB85C\uC81D\uD2B8 \uB7A9\uC785\uB2C8\uB2E4. 2026\uB144 \uC11C\uC6B8\uC5D0\uC11C \uC2DC\uC791\uD588\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
+    React.createElement("ul", { className: "atl__names font-ko" }, ATELIER.services.map((t) => /*#__PURE__*/React.createElement("li", { key: t }, t))), /*#__PURE__*/
+    React.createElement("p", { className: "atl__acts" }, /*#__PURE__*/
+    React.createElement("a", { className: "btn atl__go", href: ATELIER.url, target: "_blank", rel: "noreferrer" }, "\uACF5\uC2DD \uC0AC\uC774\uD2B8 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 }))
+    )
     ), /*#__PURE__*/
-    React.createElement("div", { className: "atl__grid" }, /*#__PURE__*/
-    React.createElement("figure", { className: "atl__shot atl__shot--home reveal" }, /*#__PURE__*/
+    React.createElement("figure", { className: "atl__shot" }, /*#__PURE__*/
     React.createElement("a", { href: ATELIER.url, target: "_blank", rel: "noreferrer", "aria-label": "\uC544\uB730\uB9AC\uC5D0 AX \uACF5\uC2DD \uC0AC\uC774\uD2B8 \uC5F4\uAE30" }, /*#__PURE__*/
     React.createElement("img", { src: "images/atelier/home-1280.jpg", alt: "\uC544\uB730\uB9AC\uC5D0 AX \uACF5\uC2DD \uC0AC\uC774\uD2B8 \uCCAB \uD654\uBA74 \u2014 \u2018\uC5C5\uBB34\uB97C \uB2E4\uC2DC \uC124\uACC4\uD558\uACE0, \uC791\uB3D9\uD558\uB294 AI\uAE4C\uC9C0.\u2019", width: "1280", height: "800", loading: "lazy", decoding: "async" })
-    ), /*#__PURE__*/
-    React.createElement("figcaption", { className: "font-ko" }, "\uACF5\uC2DD \uC0AC\uC774\uD2B8 \xB7 atelier-ax.vercel.app")
-    ), /*#__PURE__*/
-    React.createElement("ol", { className: "atl__svc reveal" },
-    ATELIER.services.map(([n, t, d]) => /*#__PURE__*/
-    React.createElement("li", { key: n }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, n), /*#__PURE__*/React.createElement("h3", { className: "font-ko" }, t), /*#__PURE__*/React.createElement("p", { className: "font-ko" }, d))
     )
-    )
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "atl__studio reveal" }, /*#__PURE__*/
-    React.createElement("figure", { className: "atl__shot" }, /*#__PURE__*/
-    React.createElement("a", { href: ATELIER.url + "studio/", target: "_blank", rel: "noreferrer", "aria-label": "Atelier AX Studio Demo \uC5F4\uAE30" }, /*#__PURE__*/
-    React.createElement("img", { src: "images/atelier/studio-1280.jpg", alt: "Atelier AX Studio Demo \u2014 \uC544\uC774\uB514\uC5B4\uB97C \uC124\uBA85\uD558\uBA74 AI \uD300\uC774 \uAE30\uD68D\uBD80\uD130 \uAC80\uC99D\uAE4C\uC9C0 \uB2E8\uACC4\uBCC4\uB85C \uBCF4\uC5EC \uC8FC\uB294 \uACF5\uAC1C \uC2DC\uC5F0", width: "1280", height: "800", loading: "lazy", decoding: "async" })
-    ), /*#__PURE__*/
-    React.createElement("figcaption", { className: "font-ko" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0 \xB7 \uAC00\uC0C1 \uB370\uC774\uD130")
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "atl__studio-txt" }, /*#__PURE__*/
-    React.createElement("p", { className: "atl__k2 font-ko" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0"), /*#__PURE__*/
-    React.createElement("h3", { className: "font-ko" }, "AI \uD300\uC774 \uC77C\uD558\uB294 \uACFC\uC815\uC744 \uC9C1\uC811 \uC870\uC791\uD574 \uBCF4\uB294 \uC2DC\uC5F0"), /*#__PURE__*/
-    React.createElement("ol", { className: "atl__steps font-ko" }, ATELIER.steps.map((s, i) => /*#__PURE__*/React.createElement("li", { key: s }, /*#__PURE__*/React.createElement("i", { className: "font-sans" }, i + 1), s))), /*#__PURE__*/
-    React.createElement("p", { className: "atl__gate font-ko" }, /*#__PURE__*/React.createElement("b", null, "\uC0AC\uB78C\uC774 \uC2B9\uC778\uD558\uB294 \uAD00\uBB38 4\uACF3"), " \u2014 AI\uB294 \uC2E4\uD589\uD558\uACE0, \uC0AC\uB78C\uC740 \uC2B9\uC778\uD558\uBA70, \uBAA8\uB4E0 \uB2E8\uACC4\uAC00 \uAE30\uB85D\uC73C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4.")
-    )
-    ), /*#__PURE__*/
-    React.createElement("dl", { className: "atl__facts font-ko reveal" },
-    ATELIER.facts.map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k }, /*#__PURE__*/React.createElement("dt", null, k), /*#__PURE__*/React.createElement("dd", null, v)))
-    ), /*#__PURE__*/
-    React.createElement("p", { className: "atl__acts reveal" }, /*#__PURE__*/
-    React.createElement("a", { className: "btn atl__go", href: ATELIER.url, target: "_blank", rel: "noreferrer" }, "\uACF5\uC2DD \uC0AC\uC774\uD2B8 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/
-    React.createElement("a", { className: "btn btn--ghost", href: ATELIER.url + "studio/", target: "_blank", rel: "noreferrer" }, "\uC2A4\uD29C\uB514\uC624 \uC2DC\uC5F0 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/
-    React.createElement("a", { className: "btn btn--ghost", href: ATELIER.url + "contact/", target: "_blank", rel: "noreferrer" }, "AX \uC0C1\uB2F4 \uC2E0\uCCAD ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 }))
     )
     )
     ));
@@ -2067,15 +2033,13 @@ function AtelierSection() {
  * 아래 Sys01–06 · AXCWindow · TrialBriefFeature · 실무 칸은 코드만 남기고 화면에는 올리지 않는다 */
 const AX_ASK_MAIL = "mailto:yubin120866@gmail.com?subject=" + encodeURIComponent("[AX 상세 자료 요청] 김유빈 포트폴리오") +
 "&body=" + encodeURIComponent("소속 · 성함:\n관심 있는 시스템:\n요청 목적(채용 · 협업 · 자문 등):\n");
-const AX_BRIEF_GROUPS = [
-{ k: "A", ko: "실무 적용", sub: "2026. 6 – 12 · 법률 AX 3종 공식 도입", items: () => [
-  ["01", "법령 · 고시 변화 검토", "Regulatory change", "ax-reintel"],
-  ["02", "의결 서류 요건 점검", "Resolution check", "ax-assembly"],
-  ["03", "계약 변경 조항 비교", "Contract change", "ax-contract"],
-  ["04", "반복 운영 업무 자동화", "Operations", "ax-ops"]] },
-{ k: "B", ko: "개인 구현 · 공개 시연", sub: "가상 사건 · 규칙 기반 공개 시연", items: () => [["TB", "Trial Brief — 기일 전 1페이지 사건 브리핑", "Flagship prototype", "tb"]].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => [x.number, x.koreanTitle, x.englishName.split(" · ")[0], x.id])) },
-{ k: "C", ko: "범용 AX 확장", sub: AX_C_LABEL, items: () => AX_C.map((c) => [c.code, c.ko, c.en.split(" · ")[0], "ax-" + c.id]) }];
+const AX_CORE = [
+["법령 · 고시 변화 검토", "ax-reintel"],
+["의결 서류 요건 점검", "ax-assembly"],
+["계약 변경 조항 비교", "ax-contract"]];
 
+/* 챗봇 · 외부 링크가 쓰는 예전 딥링크 — 모두 이 구역으로 떨어진다 */
+const AX_ANCHORS = ["cases", "ax-ops", "tb"].concat(AX_SYSTEMS.filter((x) => x.group === "B").map((x) => x.id), AX_C.map((c) => "ax-" + c.id));
 function AXCommand() {
   const [adminData, setAdminData] = React.useState(null);
   React.useEffect(() => {
@@ -2085,14 +2049,13 @@ function AXCommand() {
     return () => window.removeEventListener("yk:admin-change", sync);
   }, []);
   return (/*#__PURE__*/
-    React.createElement("section", { id: "ax-desk", className: "axc axc--brief", "aria-labelledby": "axc-title" }, /*#__PURE__*/
+    React.createElement("section", { id: "ax-desk", className: "axc axc--brief axc--min", "aria-labelledby": "axc-title" }, /*#__PURE__*/
+    React.createElement("div", { className: "axc__anchors", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("span", { id: "ax-c" }), /*#__PURE__*/React.createElement("span", { id: "trial-brief" }), AX_ANCHORS.map((id) => /*#__PURE__*/React.createElement("span", { key: id, id: id }))), /*#__PURE__*/
     React.createElement("div", { className: "wrap axc__wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "axc__mast" }, /*#__PURE__*/
-    React.createElement("p", { className: "axc__k font-ko" }, "\uBC95\uB960 AI \uC804\uD658 \xB7 AX"), /*#__PURE__*/
-    React.createElement("h2", { id: "axc-title", className: "axc__title" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uBC18\uBCF5\uC740 \uD504\uB85C\uADF8\uB7A8\uC5D0, \uD310\uB2E8\uC740 \uC0AC\uB78C\uC5D0\uAC8C \u2014", /*#__PURE__*/React.createElement("br", null), "\uC5C5\uBB34\uC758 \uAD6C\uC870\uB97C \uBC14\uAFB8\uB294 AX")), /*#__PURE__*/
-    React.createElement("div", { className: "axc__lead font-ko" }, /*#__PURE__*/
-    React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uC2E4\uBB34 AX 3\uC885 \uACF5\uC2DD \uB3C4\uC785 \xB7 \uACF5\uAC1C \uC2DC\uC5F0 4\uC885 \xB7 \uBC94\uC6A9 \uD655\uC7A5 3\uC885."), " \uBC95\uB960 \uC2E4\uBB34\uC758 \uBC18\uBCF5 \uB300\uC870\uB294 \uD504\uB85C\uADF8\uB7A8\uC774 \uB9E1\uACE0, \uD310\uB2E8\uC740 \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uB0A8\uAE30\uB294 \uBC29\uD5A5\uC73C\uB85C \uC5C5\uBB34 \uAD6C\uC870\uB97C \uBC14\uAFE8\uC2B5\uB2C8\uB2E4.")
-    )
+    React.createElement("h2", { id: "axc-title", className: "axc__title" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uBC18\uBCF5\uC740 \uD504\uB85C\uADF8\uB7A8\uC5D0,", /*#__PURE__*/React.createElement("br", null), "\uD310\uB2E8\uC740 \uC0AC\uB78C\uC5D0\uAC8C.")), /*#__PURE__*/
+    React.createElement("p", { className: "axc__lead font-ko" }, "\uBC95\uB960 AX 3\uC885\uC744 \uC124\uACC4\uD574 \uACF5\uC2DD \uB3C4\uC785\uD588\uC2B5\uB2C8\uB2E4. \uC804 \uAD6C\uC131\uC6D0\uC774 \uC501\uB2C8\uB2E4."), /*#__PURE__*/
+    React.createElement("p", { className: "axc__more font-ko" }, /*#__PURE__*/React.createElement("a", { href: "cases.html" }, "\uC2E4\uBB34 \uC0AC\uB840\uC9D1 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })), /*#__PURE__*/React.createElement("a", { href: "trial-brief.html" }, "Trial Brief \uACF5\uAC1C \uC2DC\uC5F0 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })))
     ),
     adminData && /*#__PURE__*/
     React.createElement("div", { className: "axc__admin-bar font-ko", role: "region", "aria-label": "\uAD00\uB9AC\uC790 \uD574\uAE08 \uC2E4\uBB34 \uB370\uC774\uD130 \uC694\uC57D" }, /*#__PURE__*/
@@ -2103,18 +2066,8 @@ function AXCommand() {
     )
     ), /*#__PURE__*/
 
-    React.createElement("div", { className: "axb", id: "trial-brief" },
-    AX_BRIEF_GROUPS.map((g) => /*#__PURE__*/
-    React.createElement("div", { key: g.k, className: "axb__col axb__col--" + g.k.toLowerCase() },
-    g.k === "C" && /*#__PURE__*/React.createElement("span", { id: "ax-c", className: "axb__anchor", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("p", { className: "axb__h font-ko" }, /*#__PURE__*/React.createElement("b", { className: "axc__st axc__st--" + g.k.toLowerCase() }, g.k), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, g.ko), /*#__PURE__*/React.createElement("em", null, g.sub))), /*#__PURE__*/
-    React.createElement("ol", null,
-    g.items().map(([n, t, en, id]) => /*#__PURE__*/
-    React.createElement("li", { key: t, id: id }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", { className: "font-ko" }, t), g.lock && /*#__PURE__*/React.createElement("i", { className: "axb__veil font-ko", "aria-label": "\uAD6C\uC870 \xB7 \uACB0\uACFC\uB294 \uBE44\uACF5\uAC1C" }, /*#__PURE__*/React.createElement("u", { "aria-hidden": "true" }, "\uAD6C\uC870 \xB7 \uACB0\uACFC \u25AE\u25AE\u25AE\u25AE\u25AE\u25AE \u25AE\u25AE\u25AE\u25AE"), /*#__PURE__*/React.createElement("small", null, "\uBA54\uC77C\uB85C \uC694\uCCAD"))))
-    )
-    )
-    )
-    )
+    React.createElement("ol", { className: "axm" },
+    AX_CORE.map(([t, id], i) => /*#__PURE__*/React.createElement("li", { key: id, id: id }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, i + 1), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, t)))
     )
     )
     ));

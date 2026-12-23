@@ -78,18 +78,18 @@ test("첫 화면 ‘주요 실무 사례’ 목록이 사례집 데이터와 같
   assert.deepEqual(rows, data);
   const app = read("app.jsx");
   /* V44: 요약 → 대표 케이스 → 사례 8선 → 법률 AX → 제품 → 정책 */
-  const order = ["CategoryHub", "Casebook", "CaseIndex", "AXCommand", "Signature", "PolicySection", "AtelierSection", "Trajectory"].map((n) => app.indexOf("<" + n + " />"));
+  const order = ["CategoryHub", "Casebook", "AXCommand", "Signature", "PolicySection", "AtelierSection", "Trajectory"].map((n) => app.indexOf("<" + n + " />"));
   assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), "순서 " + order);
   assert.ok(!/<About \/>/.test(app) && !/badge: "세부 비공개"/.test(jsx), "중복 소개 · 세부 비공개 배지");
   const pre = read("index.html");
-  assert.ok(pre.includes('id="cases"') && pre.includes("법률 실무를 이해하고,") && pre.includes('href="cases.html#bid"'));
+  assert.ok(pre.includes('id="cases"') && pre.includes('href="cases.html"') /* V49: 사례 8선은 사례집에만 */);
 });
 
 test("국문 대표 명칭 — 법률 AX 01–03 · 내비게이션", () => {
   const jsx = read("sections.jsx");
   for (const t of ["법령·규제 변화 관제 시스템", "정비사업 총회결의 위험 검토 시스템", "공사도급계약 변경 위험 분석 시스템"]) assert.ok(jsx.includes(`koreanTitle: "${t}"`), t);
   /* V44: 메뉴 다섯 개 */
-  assert.ok(jsx.includes('["요약", "#hub"], ["법률 · AX 사례", "#cases"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"],\n  ];'));
+  assert.ok(jsx.includes('["요약", "#hub"], ["법률 AX", "#ax-desk"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"],\n  ];'));
   assert.ok(!jsx.includes("the law firm AX"), "AX 머리글의 영문 법인명 병기 제거");
 });
 

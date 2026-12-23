@@ -303,3 +303,19 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
 @media (max-width:1000px){.ppl ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.ppl ol{display:flex;gap:12px;margin:0 -20px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}.ppl ol::-webkit-scrollbar{display:none}.ppl li{flex:0 0 58%;scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.ppl__img img{transition:none}}
+
+/* V49 AX 핵심만 */
+.axc--min{position:relative}.axc__anchors{position:absolute;top:0;left:0;width:0;height:0}
+.axc--min .axc__wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.axc--min .axc__mast{display:block;margin:0;padding:0;border:0}
+.axc--min .axc__lead{display:block;max-width:none;margin:var(--s4) 0 0}
+.axc--min .axc__admin-bar{grid-column:1/-1}
+.axc__more{display:flex;flex-wrap:wrap;gap:8px 24px;margin:var(--s5) 0 0}
+.axc__more a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:inherit;text-underline-offset:5px}
+.axm{margin:0;padding:0;list-style:none;border-top:1px solid currentColor}
+.axm li{display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(128,128,128,.35);scroll-margin-top:120px}
+.axm b{font-weight:400;opacity:.7}.axm span{font-size:1.2rem;font-weight:700;line-height:1.45;word-break:keep-all}
+.atl--min .atl__min{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.atl--min .atl__shot{margin:0}.atl--min .atl__shot img{display:block;width:100%;height:auto}
+.atl__names{margin:var(--s5) 0;padding:0;list-style:none;font-weight:700;line-height:2}
+@media (max-width:760px){.axc--min .axc__wrap,.atl--min .atl__min{grid-template-columns:1fr;gap:var(--s5)}}

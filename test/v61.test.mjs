@@ -44,7 +44,7 @@ test("AX 6대 시스템 — A(법무법인 실무 · 사내 구축) 3 + B(개인
   }
   for (const k of ["koreanTitle", "englishName", "problem", "solution", "interaction", "evidence", "number"]) assert.equal((block.match(new RegExp(k + ":", "g")) || []).length, 6, k);
   assert.ok(!/법무법인 전사 도입|법무법인 도입 AX 6종/.test(jsx), "B 를 법무법인 도입으로 표현");
-  assert.ok(jsx.includes("가상 사건 · 규칙 기반 공개 시연"));  // V32: B 칸은 ‘개인 구현 · 공개 시연’ 이름으로 구분(부인 문구 삭제)
+  assert.ok(jsx.includes("Trial Brief 공개 시연")); /* V49: 메인은 3종 이름과 시연 링크만 */  // V32: B 칸은 ‘개인 구현 · 공개 시연’ 이름으로 구분(부인 문구 삭제)
   /* 상세 시연의 해시 규칙(task · field)과 맞는지 */
   const lax = read("legal-ax.jsx");
   for (const t of ["evidence", "research", "matter", "contract"]) assert.ok(lax.includes(`k: "${t}"`), t);
