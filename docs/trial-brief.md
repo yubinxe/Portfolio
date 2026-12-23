@@ -1,7 +1,7 @@
-# Gyunggook Trial Brief — 제품 · 설계 · 검증 문서
+# Trial Brief — 제품 · 설계 · 검증 문서
 
 > 기일 전 1페이지 사건 브리핑 시스템 · **개인 구현 시제품**
-> 법무법인 경국(Gyunggook)이 승인 · 도입한 서비스가 아닙니다. 모든 사건 · 인물 · 문서는 가상이며, 실제 사건자료 · 의뢰인 정보 · 사내 문서를 사용하지 않았습니다.
+> 법무법인이 승인 · 도입한 서비스가 아닙니다. 모든 사건 · 인물 · 문서는 가상이며, 실제 사건자료 · 의뢰인 정보 · 사내 문서를 사용하지 않았습니다.
 > 데모: `trial-brief.html` · 코드: `trial-brief-data.js` · `trial-brief-domain.js` · `trial-brief.jsx` · `trial-brief.css` · 테스트: `test/trial-brief.test.mjs`
 
 ## 1. 문제와 목표
@@ -74,7 +74,7 @@ create table approvals (case_id uuid references cases, approved_by uuid, approve
 create table audit_log (id bigserial primary key, case_id uuid, actor uuid, role text, action text, detail text, at timestamptz default now());
 ```
 
-## 5. 정합성 검수 규칙 (Gyunggook Legal Document QA)
+## 5. 정합성 검수 규칙 (Legal Document QA)
 
 Trial Brief 와 문서 검수는 **같은 엔진**(`trial-brief-domain.js`)을 씁니다 — 별도 제품으로 중복 개발하지 않았습니다.
 
