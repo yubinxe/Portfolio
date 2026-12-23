@@ -38,6 +38,7 @@ function App() {
     React.createElement(Lectures, null), /*#__PURE__*/
     React.createElement(Contact, null)
     ), /*#__PURE__*/
+    React.createElement(ThumbBar, null), /*#__PURE__*/
 
     React.createElement(TweaksPanel, null, /*#__PURE__*/
     React.createElement(TweakSection, { label: "Palette" }), /*#__PURE__*/

@@ -37,6 +37,7 @@ function App() {
         <Lectures />
         <Contact />
       </main>
+      <ThumbBar />
 
       <TweaksPanel>
         <TweakSection label="Palette" />
