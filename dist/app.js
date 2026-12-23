@@ -20,12 +20,12 @@ function App() {
     React.createElement("main", null, /*#__PURE__*/
     React.createElement(IntroSequence, null), /*#__PURE__*/
     React.createElement(HeroClassic, null), /*#__PURE__*/
+    React.createElement(RecentReel, null), /*#__PURE__*/
     React.createElement(CategoryHub, null), /*#__PURE__*/
     React.createElement(Casebook, null), /*#__PURE__*/
     React.createElement(CaseIndex, null), /*#__PURE__*/
     React.createElement(AXCommand, null), /*#__PURE__*/
     React.createElement(Signature, null), /*#__PURE__*/
-    React.createElement(MobileReel, null), /*#__PURE__*/
     React.createElement(ArtifactsSection, null), /*#__PURE__*/
     React.createElement(PolicySection, null), /*#__PURE__*/
     React.createElement(Composite, null), /*#__PURE__*/

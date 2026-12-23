@@ -19,12 +19,12 @@ function App() {
       <main>
         <IntroSequence />
         <HeroClassic />
+        <RecentReel />
         <CategoryHub />
         <Casebook />
         <CaseIndex />
         <AXCommand />
         <Signature />
-        <MobileReel />
         <ArtifactsSection />
         <PolicySection />
         <Composite />

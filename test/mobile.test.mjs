@@ -9,9 +9,12 @@ test("PC 화면 전환 — 폰에서만, 선택은 yk.view, 화면 폭 1280 · �
   assert.match(i18n, /yk-view-back/);
   assert.match(i18n, /pointer: coarse/);
 });
-test("폰 사진 릴은 현장 기록(JOURNAL)과 같은 사진 · 캡션, 첫 화면 다음", () => {
-  assert.match(jsx, /function MobileReel\(\)[\s\S]*JOURNAL\.map/);
-  assert.match(app, /<Signature \/>\s*<MobileReel \/>/);
+test("최근 활동 사진 띠는 첫 화면 바로 다음 · 최신순", () => {
+  assert.match(jsx, /function RecentReel\(\)[\s\S]*JOURNAL\.map/);
+  assert.match(app, /<HeroClassic \/>\s*<RecentReel \/>/);
+  const dates = [...jsx.slice(jsx.indexOf("const JOURNAL = ["), jsx.indexOf("\n];", jsx.indexOf("const JOURNAL = ["))).matchAll(/date: "([\d-]+)"/g)].map((m) => m[1]);
+  assert.ok(dates.length >= 8);
+  assert.deepEqual(dates, [...dates].sort().reverse(), "새 사진은 맨 앞에");
 });
 test("폰 머리띠에 이름 글자 없음 · 사진 연출(흐림) 끔", () => {
   assert.match(css, /@media \(max-width:760px\)\{\s*\.hnav__name\{display:none!important\}/);
