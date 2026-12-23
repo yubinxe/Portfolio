@@ -1,4 +1,4 @@
-/* admin-vault.js — WebCrypto AES-256-GCM Portfolio Admin Vault (ID/PW + 4-Digit Quick PIN) */
+/* admin-vault.js — WebCrypto AES-256-GCM Portfolio Admin Vault (ID/PW + 6-Digit Quick PIN) */
 (function () {
   "use strict";
   if (window.ykAdmin) return;
@@ -157,15 +157,15 @@
             '<svg class="ykv-ring__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
           '</div>' +
           '<h2 class="ykv-auth__h">Galerie Privée · Admin 입장</h2>' +
-          '<p class="ykv-auth__sub">대외 공개 화면에서는 사내 구축 상세가 숨겨집니다.<br/>PIN 4자리 또는 ID/PW를 입력하면 전용 실무 전시관 페이지가 열립니다.</p>' +
+          '<p class="ykv-auth__sub">대외 공개 화면에서는 사내 구축 상세가 숨겨집니다.<br/>PIN 6자리 또는 ID/PW를 입력하면 전용 실무 전시관 페이지가 열립니다.</p>' +
         '</div>' +
         '<div class="ykv-mode-tabs">' +
-          '<button type="button" class="ykv-mode-tab is-on" data-m="pin">간편 PIN (4자리)</button>' +
+          '<button type="button" class="ykv-mode-tab is-on" data-m="pin">간편 PIN (6자리)</button>' +
           '<button type="button" class="ykv-mode-tab" data-m="pw">ID / PW 로그인</button>' +
         '</div>' +
         '<div id="ykv-pane-pin" class="ykv-pin-wrap">' +
           '<div class="ykv-pin-dots" id="ykv-dots">' +
-            '<div class="ykv-pin-dot is-active"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div>' +
+            '<div class="ykv-pin-dot is-active"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div>' +
           '</div>' +
           '<div class="ykv-keypad">' +
             [1,2,3,4,5,6,7,8,9,"초기화",0,"⌫"].map(function (k) {
@@ -173,7 +173,7 @@
               return '<button type="button" class="ykv-key' + util + '" data-k="' + k + '">' + k + '</button>';
             }).join("") +
           '</div>' +
-          '<div class="ykv-pin-hint">키보드 숫자 입력 또는 터치 · 4번째 숫자 입력 시 즉시 해금됩니다.</div>' +
+          '<div class="ykv-pin-hint">키보드 숫자 입력 또는 터치 · 6번째 숫자 입력 시 즉시 해금됩니다.</div>' +
         '</div>' +
         '<form id="ykv-pane-pw" class="ykv-form" hidden>' +
           '<div class="ykv-field"><label for="ykv-id">관리자 ID</label><input id="ykv-id" type="text" autocomplete="username" placeholder="Admin ID" /></div>' +
@@ -192,7 +192,7 @@
       dots.forEach(function (d, idx) {
         d.textContent = idx < pin.length ? "●" : "";
         d.classList.toggle("is-filled", idx < pin.length);
-        d.classList.toggle("is-active", idx === pin.length && pin.length < 4);
+        d.classList.toggle("is-active", idx === pin.length && pin.length < 6);
       });
     }
 
@@ -243,10 +243,10 @@
     });
 
     function pushDigit(d) {
-      if (busy || mode !== "pin" || pin.length >= 4) return;
+      if (busy || mode !== "pin" || pin.length >= 6) return;
       pin += d;
       updateDots();
-      if (pin.length === 4) attemptUnlock("pin", { pin: pin });
+      if (pin.length === 6) attemptUnlock("pin", { pin: pin });
     }
 
     stage.querySelectorAll(".ykv-key").forEach(function (btn) {

@@ -664,13 +664,13 @@ const HONORS = [
 const LAUREL = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
-  { k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
+  { k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1213-cert-600.jpg", pos: "50% 14%", href: "gallery.html#dyl-1206" },
   { k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
   { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
 ];
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
-  lead: "현장의 문제를 데이터로 구조화하고, 정책 대안으로 잇습니다.",
+  lead: ["현장의 문제를 데이터로 구조화하고,\u00a0", "정책 대안으로 잇습니다."],
   sub: "법률 · 부동산 현장 실무, AI · 데이터 자동화, 공공 · 청년 정책 트랙 — 세 축을 한 사람이 연결합니다.",
   id: "AI × 정책 전문가 · 기술과 현장 이해도를 갖춘 정책 오퍼레이터",
   kpi: [
@@ -699,7 +699,7 @@ function ExecSummary() {
   return (
     <div className="exs reveal" aria-labelledby="exs-h">
       <p className="exs__k font-ko">한눈에 보는 요약</p>
-      <h2 id="exs-h" className="exs__lead font-ko">{EXEC.lead}</h2>
+      <h2 id="exs-h" className="exs__lead font-ko">{EXEC.lead.map((x) => <span key={x}>{x}</span>)}</h2>
       <p className="exs__sub font-ko">{EXEC.sub}</p>
       <p className="exs__id font-ko">{EXEC.id}</p>
       <ol className="exs__kpi">
@@ -734,18 +734,39 @@ const CASEBOOK = [
     rows: ["청약홈 · LH 두 곳에 흩어진 청약 · 공공임대 공고를, 청년이 자기 조건과 하나씩 대조해야 했다.",
       "공고를 한 지도로 모으고 지역 · 주거비 · 가구 3단계 조건으로 지원 가능한 후보만 남기는 서비스를 직접 설계 · 배포했다. 모바일 첫 화면 5.2 → 2.0초(느린 4G 측정).",
       "공공 주거 정책의 병목은 공급만이 아니라 ‘찾는 비용’에도 있다. 기관별 공고를 하나의 조건 체계로 묶는 일이 정책 전달의 출발점이 된다."],
-    proof: ["한국경제 · 중앙일보 실명 보도", "공개 발표 · 시연 2회"], href: "#signature", go: "제품 보기" },
+    proof: ["한국경제 · 중앙일보 실명 보도", "공개 발표 · 시연 2회"], plate: "shot", cap: "집캐치 첫 화면", href: "#signature", go: "제품 보기" },
   { id: "cb-legal-ax", tag: "정비사업 · 토지보상 실무 × AX", t: "법률 AX — 반복은 프로그램에, 판단은 사람에게",
     rows: ["정비사업 · 토지보상 법률 실무에서 반복 대조와 확인을 사람이 처음부터 끝까지 맡고 있었다.",
       "현업과 역할을 나눠 함께 설계했다 — 법령 · 고시 변화 검토, 의결 서류 요건 점검, 계약 변경 조항 비교. 법률 AX 3종을 공식 도입해 전 구성원이 쓴다.",
       "인허가 · 보상 · 조합 행정처럼 서류 대조가 많은 공공 업무에도 같은 원칙을 옮길 수 있다 — 반복은 자동화하고, 판단과 책임은 담당자에게."],
-    proof: ["법률 AX 3종 공식 도입", "법무법인 전략기획실 · 2026. 6 – 12"], href: "#ax-desk", go: "AX 개요 보기" },
+    proof: ["법률 AX 3종 공식 도입", "법무법인 전략기획실 · 2026. 6 – 12"], plate: "type", href: "#ax-desk", go: "AX 개요 보기" },
   { id: "cb-policy", tag: "청년 자산 · 재정 정책 제안", t: "청년 초과세수 미래배당펀드 — 일회성 재정을 장기자산으로",
     rows: ["취업 진입 지연과 주거 · 교육 선행비용이 겹쳐 청년의 ‘첫 종잣돈’ 형성이 늦어진다. 개별 지원사업 중심 정책은 일회성 재정여력이 생겨도 장기자산으로 쌓이지 않는다.",
       "정부 합동 「청년 성장단계별 종합투자 추진전략」(2026. 8. 28)의 공식 통계 — 고령층–청년층 자산격차 3.9배 · ‘쉬었음’ 2030세대 65.1만 명 — 를 근거로 재원 · 대상 · 배당 규칙을 구조화했다.",
       "법정 절차를 마친 재정여력의 일부만 기금으로 운용하고, 운용수익만 소득수준별로 배당한다. 국가재정법 제90조의 세계잉여금 사용 순서를 전제로 설계했다."],
-    proof: ["국민 대토론회 자산분과 1위(팀)", "제안서 · 발표자료 공개"], href: "gallery.html#national-debate", go: "제안서 보기" },
+    proof: ["국민 대토론회 자산분과 1위(팀)", "제안서 · 발표자료 공개"], plate: "photo", cap: "국민 대토론회 자산분과 발표 · 2026. 9. 29", href: "gallery.html#national-debate", go: "제안서 보기" },
 ];
+/* V43 도판 — 케이스마다 실물 하나: 제품 화면 · 활자 도판(비공개 실무라 화면 대신 이름만) · 발표 현장 사진 */
+function CasePlate({ c }) {
+  if (c.plate === "type") return (
+    <div className="cbk__plate cbk__plate--type">
+      <p className="cbk__fig"><b className="font-serif">3</b><span className="font-ko">종</span></p>
+      <p className="cbk__figt font-ko">법률 AX 공식 도입</p>
+      <ul className="font-ko"><li>법령 · 고시 변화 검토</li><li>의결 서류 요건 점검</li><li>계약 변경 조항 비교</li></ul>
+    </div>
+  );
+  return (
+    <figure className={"cbk__plate cbk__plate--" + c.plate}>
+      {c.plate === "shot"
+        ? <picture>
+            <source type="image/avif" srcSet="images/product/zc-home-720.avif 720w, images/product/zc-home-1280.avif 1280w" sizes="(max-width: 960px) 92vw, 520px" />
+            <img src="images/product/zc-home-720.webp" srcSet="images/product/zc-home-720.webp 720w, images/product/zc-home-1280.webp 1280w" sizes="(max-width: 960px) 92vw, 520px" alt="집캐치 첫 화면 — 청약 · 공공임대 모집공고를 지도와 숫자로" width="1280" height="800" loading="lazy" decoding="async" />
+          </picture>
+        : <img src="images/debate-pitch-600.jpg" srcSet="images/debate-pitch-600.jpg 600w, images/debate-pitch.jpg 900w" sizes="(max-width: 960px) 92vw, 520px" alt="김유빈 — 국민 대토론회 자산분과에서 청년 초과세수 미래배당펀드를 발표하는 모습" width="900" height="1200" loading="lazy" decoding="async" />}
+      <figcaption className="font-ko">{c.cap}</figcaption>
+    </figure>
+  );
+}
 function Casebook() {
   const ref = useReveal();
   return (
@@ -759,6 +780,8 @@ function Casebook() {
         <ol className="cbk__list">
           {CASEBOOK.map((c, i) => (
             <li key={c.id} id={c.id} className="cbk__card reveal">
+              <CasePlate c={c} />
+              <div className="cbk__body">
               <p className="cbk__tag font-ko"><b className="font-serif">{pad2(i + 1)}</b>{c.tag}</p>
               <h3 className="cbk__name font-ko">{c.t}</h3>
               <dl className="cbk__steps">
@@ -771,6 +794,7 @@ function Casebook() {
               </dl>
               <p className="cbk__proof font-ko">{c.proof.map((p) => <span key={p}>{p}</span>)}</p>
               <a href={c.href} className="cbk__go font-ko">{c.go} <ArrowUpRight size={13} /></a>
+              </div>
             </li>
           ))}
         </ol>
@@ -829,6 +853,23 @@ function CategoryHub() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* V43 폰 엄지 막대 — 첫 화면을 지나면 화면 아래에 네 길. 아래로 읽는 동안(html.yk-sdown)과 연락 섹션에서는 비킨다 */
+function ThumbBar() {
+  React.useEffect(() => {
+    const top = document.getElementById("manifesto"), end = document.getElementById("contact"), H = document.documentElement;
+    if (!top || !end || !("IntersectionObserver" in window)) return;
+    const seen = new Map();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target, e.isIntersecting)); H.classList.toggle("yk-thumb", !seen.get(top) && !seen.get(end)); });
+    io.observe(top); io.observe(end);
+    return () => { io.disconnect(); H.classList.remove("yk-thumb"); };
+  }, []);
+  return (
+    <nav className="thumb font-ko" aria-label="빠른 이동">
+      <a href="#casebook">케이스</a><a href="#policy">정책</a><a href="resume.html">이력서</a><a href="#contact" className="thumb__main">연락하기</a>
+    </nav>
   );
 }
 
@@ -3050,6 +3091,10 @@ function PolicySection() {
           <h2 id="pol-title" className="pol__t font-ko">현장에서 본 문제를<br />제도의 언어로 옮겨 적었다</h2>
           <p className="pol__lead font-ko">법률과 부동산의 현장에서 마주한 문제는 끝내 제도와 이해관계의 문제로 이어졌다. 그래서 코드를 쓰는 데서 멈추지 않고,
             정책이 논의되는 자리로 나아가 듣고, 제안하고, 운영의 한 축을 맡았다.</p>
+          <figure className="pol__photo">
+            <a href="gallery.html#dyl-1206"><img src="images/dyl-1206-podium-600.jpg" srcSet="images/dyl-1206-podium-600.jpg 600w, images/dyl-1206-podium.jpg 1000w" sizes="(max-width: 960px) 92vw, 460px" alt="김유빈 — 국회의원회관 정책발표회 연단에서 정책 제안을 발표하는 모습" width="1000" height="1250" loading="lazy" decoding="async" /></a>
+            <figcaption className="font-ko">정책 제안 발표 · 국회의원회관 · 2026. 12. 6</figcaption>
+          </figure>
         </header>
         <div className="pol__grid">
           {POLICY.map((g) => (
@@ -3730,4 +3775,4 @@ function SectionHead({ no, ko, en, lead }) {
   );
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });

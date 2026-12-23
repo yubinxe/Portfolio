@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="i18n.js?v=32"></script>
+<script src="i18n.js?v=33"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Galerie Privée · Yubin Kim — Private Field Archive</title>
@@ -67,7 +67,7 @@
   }
 
   function renderGate() {
-    var mode = "pin", pin = "", busy = false;
+    var PIN_LEN = 6, mode = "pin", pin = "", busy = false;
     root.innerHTML =
       '<main class="lv-gate">' +
         '<div class="lv-gate__card">' +
@@ -78,11 +78,11 @@
           '<h1 class="lv-gate__h">Private Archive</h1>' +
           '<p class="lv-gate__lead">Strategy &amp; Planning work at a law firm, a 220,000-file data backbone and a field chronicle — kept private, encrypted end to end.</p>' +
           '<div class="ykv-mode-tabs">' +
-            '<button type="button" class="ykv-mode-tab is-on" data-m="pin">Quick PIN · 4 digits</button>' +
+            '<button type="button" class="ykv-mode-tab is-on" data-m="pin">Quick PIN · 6 digits</button>' +
             '<button type="button" class="ykv-mode-tab" data-m="pw">ID &amp; password</button>' +
           '</div>' +
           '<div id="ykv-pane-pin" class="ykv-pin-wrap">' +
-            '<div class="ykv-pin-dots"><div class="ykv-pin-dot is-active"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div><div class="ykv-pin-dot"></div></div>' +
+            '<div class="ykv-pin-dots">' + Array(PIN_LEN + 1).join('<div class="ykv-pin-dot"></div>') + '</div>' +
             '<div class="ykv-keypad">' + [1,2,3,4,5,6,7,8,9,"Clear",0,"⌫"].map(function (k) {
               return '<button type="button" class="ykv-key' + (typeof k === "string" ? " ykv-key--util" : "") + '" data-k="' + k + '">' + k + '</button>';
             }).join("") + '</div>' +
@@ -98,7 +98,7 @@
 
     var dots = root.querySelectorAll(".ykv-pin-dot"), errEl = root.querySelector("#ykv-err");
     function updateDots() {
-      dots.forEach(function (d, i) { d.textContent = i < pin.length ? "●" : ""; d.classList.toggle("is-filled", i < pin.length); d.classList.toggle("is-active", i === pin.length && pin.length < 4); });
+      dots.forEach(function (d, i) { d.textContent = i < pin.length ? "●" : ""; d.classList.toggle("is-filled", i < pin.length); d.classList.toggle("is-active", i === pin.length && pin.length < PIN_LEN); });
     }
     async function tryUnlock(method, creds) {
       if (busy) return; busy = true; errEl.textContent = "";
@@ -117,6 +117,7 @@
         if (method === "pin") { root.querySelector("#ykv-pane-pin").classList.add("is-shake"); setTimeout(function () { root.querySelector("#ykv-pane-pin").classList.remove("is-shake"); pin = ""; updateDots(); }, 400); }
       }
     }
+    updateDots();
     root.querySelectorAll(".ykv-mode-tab").forEach(function (t) {
       t.addEventListener("click", function () {
         mode = t.dataset.m; errEl.textContent = "";
@@ -125,7 +126,7 @@
         root.querySelector("#ykv-pane-pw").hidden = mode !== "pw";
       });
     });
-    function pushDigit(d) { if (busy || mode !== "pin" || pin.length >= 4) return; pin += d; updateDots(); if (pin.length === 4) tryUnlock("pin", { pin: pin }); }
+    function pushDigit(d) { if (busy || mode !== "pin" || pin.length >= PIN_LEN) return; pin += d; updateDots(); if (pin.length === PIN_LEN) tryUnlock("pin", { pin: pin }); }
     root.querySelectorAll(".ykv-key").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.k;

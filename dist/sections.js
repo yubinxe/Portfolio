@@ -665,13 +665,13 @@ const HONORS = [
 const LAUREL = /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("path", { d: "M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }));
 /* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
 const NEWS = [
-{ k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1206-podium-600.jpg", pos: "50% 45%", href: "gallery.html#dyl-1206" },
+{ k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1213-cert-600.jpg", pos: "50% 14%", href: "gallery.html#dyl-1206" },
 { k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
 { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" }];
 
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
-  lead: "현장의 문제를 데이터로 구조화하고, 정책 대안으로 잇습니다.",
+  lead: ["현장의 문제를 데이터로 구조화하고,\u00a0", "정책 대안으로 잇습니다."],
   sub: "법률 · 부동산 현장 실무, AI · 데이터 자동화, 공공 · 청년 정책 트랙 — 세 축을 한 사람이 연결합니다.",
   id: "AI × 정책 전문가 · 기술과 현장 이해도를 갖춘 정책 오퍼레이터",
   kpi: [
@@ -700,7 +700,7 @@ function ExecSummary() {
   return (/*#__PURE__*/
     React.createElement("div", { className: "exs reveal", "aria-labelledby": "exs-h" }, /*#__PURE__*/
     React.createElement("p", { className: "exs__k font-ko" }, "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC694\uC57D"), /*#__PURE__*/
-    React.createElement("h2", { id: "exs-h", className: "exs__lead font-ko" }, EXEC.lead), /*#__PURE__*/
+    React.createElement("h2", { id: "exs-h", className: "exs__lead font-ko" }, EXEC.lead.map((x) => /*#__PURE__*/React.createElement("span", { key: x }, x))), /*#__PURE__*/
     React.createElement("p", { className: "exs__sub font-ko" }, EXEC.sub), /*#__PURE__*/
     React.createElement("p", { className: "exs__id font-ko" }, EXEC.id), /*#__PURE__*/
     React.createElement("ol", { className: "exs__kpi" },
@@ -735,18 +735,39 @@ const CASEBOOK = [
   rows: ["청약홈 · LH 두 곳에 흩어진 청약 · 공공임대 공고를, 청년이 자기 조건과 하나씩 대조해야 했다.",
   "공고를 한 지도로 모으고 지역 · 주거비 · 가구 3단계 조건으로 지원 가능한 후보만 남기는 서비스를 직접 설계 · 배포했다. 모바일 첫 화면 5.2 → 2.0초(느린 4G 측정).",
   "공공 주거 정책의 병목은 공급만이 아니라 ‘찾는 비용’에도 있다. 기관별 공고를 하나의 조건 체계로 묶는 일이 정책 전달의 출발점이 된다."],
-  proof: ["한국경제 · 중앙일보 실명 보도", "공개 발표 · 시연 2회"], href: "#signature", go: "제품 보기" },
+  proof: ["한국경제 · 중앙일보 실명 보도", "공개 발표 · 시연 2회"], plate: "shot", cap: "집캐치 첫 화면", href: "#signature", go: "제품 보기" },
 { id: "cb-legal-ax", tag: "정비사업 · 토지보상 실무 × AX", t: "법률 AX — 반복은 프로그램에, 판단은 사람에게",
   rows: ["정비사업 · 토지보상 법률 실무에서 반복 대조와 확인을 사람이 처음부터 끝까지 맡고 있었다.",
   "현업과 역할을 나눠 함께 설계했다 — 법령 · 고시 변화 검토, 의결 서류 요건 점검, 계약 변경 조항 비교. 법률 AX 3종을 공식 도입해 전 구성원이 쓴다.",
   "인허가 · 보상 · 조합 행정처럼 서류 대조가 많은 공공 업무에도 같은 원칙을 옮길 수 있다 — 반복은 자동화하고, 판단과 책임은 담당자에게."],
-  proof: ["법률 AX 3종 공식 도입", "법무법인 전략기획실 · 2026. 6 – 12"], href: "#ax-desk", go: "AX 개요 보기" },
+  proof: ["법률 AX 3종 공식 도입", "법무법인 전략기획실 · 2026. 6 – 12"], plate: "type", href: "#ax-desk", go: "AX 개요 보기" },
 { id: "cb-policy", tag: "청년 자산 · 재정 정책 제안", t: "청년 초과세수 미래배당펀드 — 일회성 재정을 장기자산으로",
   rows: ["취업 진입 지연과 주거 · 교육 선행비용이 겹쳐 청년의 ‘첫 종잣돈’ 형성이 늦어진다. 개별 지원사업 중심 정책은 일회성 재정여력이 생겨도 장기자산으로 쌓이지 않는다.",
   "정부 합동 「청년 성장단계별 종합투자 추진전략」(2026. 8. 28)의 공식 통계 — 고령층–청년층 자산격차 3.9배 · ‘쉬었음’ 2030세대 65.1만 명 — 를 근거로 재원 · 대상 · 배당 규칙을 구조화했다.",
   "법정 절차를 마친 재정여력의 일부만 기금으로 운용하고, 운용수익만 소득수준별로 배당한다. 국가재정법 제90조의 세계잉여금 사용 순서를 전제로 설계했다."],
-  proof: ["국민 대토론회 자산분과 1위(팀)", "제안서 · 발표자료 공개"], href: "gallery.html#national-debate", go: "제안서 보기" }];
+  proof: ["국민 대토론회 자산분과 1위(팀)", "제안서 · 발표자료 공개"], plate: "photo", cap: "국민 대토론회 자산분과 발표 · 2026. 9. 29", href: "gallery.html#national-debate", go: "제안서 보기" }];
 
+/* V43 도판 — 케이스마다 실물 하나: 제품 화면 · 활자 도판(비공개 실무라 화면 대신 이름만) · 발표 현장 사진 */
+function CasePlate({ c }) {
+  if (c.plate === "type") return (/*#__PURE__*/
+    React.createElement("div", { className: "cbk__plate cbk__plate--type" }, /*#__PURE__*/
+    React.createElement("p", { className: "cbk__fig" }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, "3"), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uC885")), /*#__PURE__*/
+    React.createElement("p", { className: "cbk__figt font-ko" }, "\uBC95\uB960 AX \uACF5\uC2DD \uB3C4\uC785"), /*#__PURE__*/
+    React.createElement("ul", { className: "font-ko" }, /*#__PURE__*/React.createElement("li", null, "\uBC95\uB839 \xB7 \uACE0\uC2DC \uBCC0\uD654 \uAC80\uD1A0"), /*#__PURE__*/React.createElement("li", null, "\uC758\uACB0 \uC11C\uB958 \uC694\uAC74 \uC810\uAC80"), /*#__PURE__*/React.createElement("li", null, "\uACC4\uC57D \uBCC0\uACBD \uC870\uD56D \uBE44\uAD50"))
+    ));
+
+  return (/*#__PURE__*/
+    React.createElement("figure", { className: "cbk__plate cbk__plate--" + c.plate },
+    c.plate === "shot" ? /*#__PURE__*/
+    React.createElement("picture", null, /*#__PURE__*/
+    React.createElement("source", { type: "image/avif", srcSet: "images/product/zc-home-720.avif 720w, images/product/zc-home-1280.avif 1280w", sizes: "(max-width: 960px) 92vw, 520px" }), /*#__PURE__*/
+    React.createElement("img", { src: "images/product/zc-home-720.webp", srcSet: "images/product/zc-home-720.webp 720w, images/product/zc-home-1280.webp 1280w", sizes: "(max-width: 960px) 92vw, 520px", alt: "\uC9D1\uCE90\uCE58 \uCCAB \uD654\uBA74 \u2014 \uCCAD\uC57D \xB7 \uACF5\uACF5\uC784\uB300 \uBAA8\uC9D1\uACF5\uACE0\uB97C \uC9C0\uB3C4\uC640 \uC22B\uC790\uB85C", width: "1280", height: "800", loading: "lazy", decoding: "async" })
+    ) : /*#__PURE__*/
+    React.createElement("img", { src: "images/debate-pitch-600.jpg", srcSet: "images/debate-pitch-600.jpg 600w, images/debate-pitch.jpg 900w", sizes: "(max-width: 960px) 92vw, 520px", alt: "\uAE40\uC720\uBE48 \u2014 \uAD6D\uBBFC \uB300\uD1A0\uB860\uD68C \uC790\uC0B0\uBD84\uACFC\uC5D0\uC11C \uCCAD\uB144 \uCD08\uACFC\uC138\uC218 \uBBF8\uB798\uBC30\uB2F9\uD380\uB4DC\uB97C \uBC1C\uD45C\uD558\uB294 \uBAA8\uC2B5", width: "900", height: "1200", loading: "lazy", decoding: "async" }), /*#__PURE__*/
+    React.createElement("figcaption", { className: "font-ko" }, c.cap)
+    ));
+
+}
 function Casebook() {
   const ref = useReveal();
   return (/*#__PURE__*/
@@ -760,6 +781,8 @@ function Casebook() {
     React.createElement("ol", { className: "cbk__list" },
     CASEBOOK.map((c, i) => /*#__PURE__*/
     React.createElement("li", { key: c.id, id: c.id, className: "cbk__card reveal" }, /*#__PURE__*/
+    React.createElement(CasePlate, { c: c }), /*#__PURE__*/
+    React.createElement("div", { className: "cbk__body" }, /*#__PURE__*/
     React.createElement("p", { className: "cbk__tag font-ko" }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, pad2(i + 1)), c.tag), /*#__PURE__*/
     React.createElement("h3", { className: "cbk__name font-ko" }, c.t), /*#__PURE__*/
     React.createElement("dl", { className: "cbk__steps" },
@@ -772,6 +795,7 @@ function Casebook() {
     ), /*#__PURE__*/
     React.createElement("p", { className: "cbk__proof font-ko" }, c.proof.map((p) => /*#__PURE__*/React.createElement("span", { key: p }, p))), /*#__PURE__*/
     React.createElement("a", { href: c.href, className: "cbk__go font-ko" }, c.go, " ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 13 }))
+    )
     )
     )
     )
@@ -829,6 +853,23 @@ function CategoryHub() {
     )
     )
     )
+    ));
+
+}
+
+/* V43 폰 엄지 막대 — 첫 화면을 지나면 화면 아래에 네 길. 아래로 읽는 동안(html.yk-sdown)과 연락 섹션에서는 비킨다 */
+function ThumbBar() {
+  React.useEffect(() => {
+    const top = document.getElementById("manifesto"),end = document.getElementById("contact"),H = document.documentElement;
+    if (!top || !end || !("IntersectionObserver" in window)) return;
+    const seen = new Map();
+    const io = new IntersectionObserver((es) => {es.forEach((e) => seen.set(e.target, e.isIntersecting));H.classList.toggle("yk-thumb", !seen.get(top) && !seen.get(end));});
+    io.observe(top);io.observe(end);
+    return () => {io.disconnect();H.classList.remove("yk-thumb");};
+  }, []);
+  return (/*#__PURE__*/
+    React.createElement("nav", { className: "thumb font-ko", "aria-label": "\uBE60\uB978 \uC774\uB3D9" }, /*#__PURE__*/
+    React.createElement("a", { href: "#casebook" }, "\uCF00\uC774\uC2A4"), /*#__PURE__*/React.createElement("a", { href: "#policy" }, "\uC815\uCC45"), /*#__PURE__*/React.createElement("a", { href: "resume.html" }, "\uC774\uB825\uC11C"), /*#__PURE__*/React.createElement("a", { href: "#contact", className: "thumb__main" }, "\uC5F0\uB77D\uD558\uAE30")
     ));
 
 }
@@ -3050,6 +3091,10 @@ function PolicySection() {
     React.createElement("p", { className: "sh__no font-ko" }, "\uACF5\uACF5 \xB7 \uC815\uCC45 \uD2B8\uB799"), /*#__PURE__*/
     React.createElement("h2", { id: "pol-title", className: "pol__t font-ko" }, "\uD604\uC7A5\uC5D0\uC11C \uBCF8 \uBB38\uC81C\uB97C", /*#__PURE__*/React.createElement("br", null), "\uC81C\uB3C4\uC758 \uC5B8\uC5B4\uB85C \uC62E\uACA8 \uC801\uC5C8\uB2E4"), /*#__PURE__*/
     React.createElement("p", { className: "pol__lead font-ko" }, "\uBC95\uB960\uACFC \uBD80\uB3D9\uC0B0\uC758 \uD604\uC7A5\uC5D0\uC11C \uB9C8\uC8FC\uD55C \uBB38\uC81C\uB294 \uB05D\uB0B4 \uC81C\uB3C4\uC640 \uC774\uD574\uAD00\uACC4\uC758 \uBB38\uC81C\uB85C \uC774\uC5B4\uC84C\uB2E4. \uADF8\uB798\uC11C \uCF54\uB4DC\uB97C \uC4F0\uB294 \uB370\uC11C \uBA48\uCD94\uC9C0 \uC54A\uACE0, \uC815\uCC45\uC774 \uB17C\uC758\uB418\uB294 \uC790\uB9AC\uB85C \uB098\uC544\uAC00 \uB4E3\uACE0, \uC81C\uC548\uD558\uACE0, \uC6B4\uC601\uC758 \uD55C \uCD95\uC744 \uB9E1\uC558\uB2E4."
+    ), /*#__PURE__*/
+    React.createElement("figure", { className: "pol__photo" }, /*#__PURE__*/
+    React.createElement("a", { href: "gallery.html#dyl-1206" }, /*#__PURE__*/React.createElement("img", { src: "images/dyl-1206-podium-600.jpg", srcSet: "images/dyl-1206-podium-600.jpg 600w, images/dyl-1206-podium.jpg 1000w", sizes: "(max-width: 960px) 92vw, 460px", alt: "\uAE40\uC720\uBE48 \u2014 \uAD6D\uD68C\uC758\uC6D0\uD68C\uAD00 \uC815\uCC45\uBC1C\uD45C\uD68C \uC5F0\uB2E8\uC5D0\uC11C \uC815\uCC45 \uC81C\uC548\uC744 \uBC1C\uD45C\uD558\uB294 \uBAA8\uC2B5", width: "1000", height: "1250", loading: "lazy", decoding: "async" })), /*#__PURE__*/
+    React.createElement("figcaption", { className: "font-ko" }, "\uC815\uCC45 \uC81C\uC548 \uBC1C\uD45C \xB7 \uAD6D\uD68C\uC758\uC6D0\uD68C\uAD00 \xB7 2026. 12. 6")
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "pol__grid" },
@@ -3731,4 +3776,4 @@ function SectionHead({ no, ko, en, lead }) {
 
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
