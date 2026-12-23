@@ -43,6 +43,7 @@ test("첫 그리기 전 결정 — 움직임 줄이기 · 끄기 저장 · 깊�
   assert.ok(s[1].includes("prefers-reduced-motion: reduce") && s[1].includes('"yk.intro"') && s[1].includes("location.hash"));
   assert.ok(s[1].includes('sessionStorage.getItem("yk.intro.s")') && s[1].includes("ix-pref-off"), "선호와 이번 탭 건너뛰기를 나눠 읽는다");
   assert.ok(head.indexOf("ix-on") < head.indexOf('rel="stylesheet"'), "스타일보다 먼저");
+  assert.ok(s[1].includes('getItem("yk.intro")!=="on"') && jsx.includes('getItem(IX_KEY) === "on"'), "V44: 기본 꺼짐 — 켜기를 고른 방문만");
   assert.ok(head.includes('href="intro.css?v='));
 });
 

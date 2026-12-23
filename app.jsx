@@ -21,17 +21,16 @@ function App() {
         <HeroClassic />
         <CategoryHub />
         <Casebook />
-        <PolicySection />
+        <CaseIndex />
+        <AXCommand />
         <Signature />
         <MobileReel />
-        <Ledger />
-        <CaseIndex />
-        <About />
-        <Composite />
-        <AtelierSection />
-        <AXCommand />
         <ArtifactsSection />
+        <PolicySection />
+        <Composite />
+        <Ledger />
         <ResearchArchive />
+        <AtelierSection />
         <Trajectory />
         <Channels />
         <Lectures />

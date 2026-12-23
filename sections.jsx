@@ -77,8 +77,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const links = [
-    ["대표 케이스", "#casebook"], ["정책", "#policy"], ["부동산 AI", "#signature"], ["소개", "#about"], ["실무 사례", "#cases"], ["법률 AI 전환", "#ax-desk"], ["이력", "#trajectory"],
-    ["강의", "#lectures"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"],
+    ["요약", "#hub"], ["법률 · AX 사례", "#cases"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"],
   ];
   return (
     <header className={"hnav" + (solid ? " is-solid" : "")} style={{
@@ -129,13 +128,13 @@ function Nav() {
  * ‘바로 본문 보기’는 #manifesto 로 가는 평범한 링크라 React 가 실패해도 동작한다. ‘인트로 끄기’는 이 브라우저(localStorage)에만 기억 — 쿠키 · 추적 없음.
  * 슬로건 ALPHA SHEEP 은 《트렌드 코리아 2027》(김난도 외)의 2027년 슬로건 — ‘무리에서 벗어난 양이 되다’는 개인적 재해석이며 도서와 제휴 관계가 없다. */
 /* 인트로 제어 — 두 상태를 나눈다.
- *  선호(pref): localStorage yk.intro("off"면 꺼짐, 없으면 켜짐) — 다음 방문에 재생할지. 기존 방문자 값 그대로.
+ *  선호(pref): localStorage yk.intro("on"일 때만 켜짐, 없으면 꺼짐 — V44) — 다음 방문에 재생할지. 기존 방문자 값 그대로.
  *  재생(playing): 지금 화면에 인트로 장면이 있는지 — html.ix-off 가 없으면 재생 중. 이번 탭에서만 건너뛰기는 sessionStorage yk.intro.s
  * 선호를 켜는 것만으로는 스크롤하지 않는다(지금 보던 자리 유지). 맨 위로 가서 다시 재생하는 것은 replay() 뿐이다.
  * 인트로 안 스위치 · 상단 메뉴 스위치 · 모바일 메뉴 스위치는 같은 상태를 쓴다(ix:change 이벤트) */
 const IX_KEY = "yk.intro", IX_SESSION = "yk.intro.s";
 const ixCalm = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-const ixPref = () => { try { return localStorage.getItem(IX_KEY) !== "off"; } catch (e) { return true; } };
+const ixPref = () => { try { return localStorage.getItem(IX_KEY) === "on"; } catch (e) { return false; } };
 const ixPlaying = () => !document.documentElement.classList.contains("ix-off");
 const ixEmit = (msg, offerReplay) => window.dispatchEvent(new CustomEvent("ix:change", { detail: { msg: msg || "", replay: !!offerReplay } }));
 /* 인트로를 걷어 내도 지금 보던 섹션이 화면에서 튀지 않게 — 기준 섹션의 위치를 지킨다 */
@@ -159,7 +158,7 @@ function ixHide() {
 const ykIntro = {
   pref: ixPref, playing: ixPlaying,
   setPref(on) {
-    try { if (on) localStorage.removeItem(IX_KEY); else localStorage.setItem(IX_KEY, "off"); } catch (e) {}
+    try { localStorage.setItem(IX_KEY, on ? "on" : "off"); } catch (e) {}
     document.documentElement.classList.toggle("ix-pref-off", !on);
     if (!on) { if (ixPlaying()) ixHide(); ixEmit("인트로를 껐습니다. 다음 방문부터 바로 본문이 열립니다."); }
     else ixEmit("인트로를 켰습니다. 다음 방문부터 재생됩니다.", !ixPlaying());
@@ -349,7 +348,7 @@ function IntroSequence() {
   }, []);
   const word = "ALPHA SHEEP";
   return (
-    <section id="intro" ref={sec} className="ix" aria-label="인트로 — ALPHA SHEEP, 2004년생의 선두에 서다(우상향 그래프), 무리에서 벗어난 양이 되다. 김유빈">
+    <section id="intro" ref={sec} className="ix" data-nosnippet="" aria-label="인트로 — ALPHA SHEEP, 2004년생의 선두에 서다(우상향 그래프), 무리에서 벗어난 양이 되다. 김유빈">
       <div ref={stage} className="ix__stage">
         <div className="ix__bg" aria-hidden="true" />
         <div className="ix__dusk" aria-hidden="true" />
@@ -435,6 +434,7 @@ const SIGNATURE = [
   { id: "sig-fieldwork", no: "Ⅱ", kind: "감정평가 3D 실지조사", name: "Appraiser Fieldwork", ko: "감정평가사 필드워크",
     line: "교재로 외우던 실지조사 → 3D 서울을 걸으며 5단계 수행",
     proof: ["실지조사 5단계 · 조문 24 · 지목 28", "KREMA AI 전시관 시연 · 9.30", "Three.js · WebGL"],
+    note: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지는 감정평가 실무를 알아야 설계할 수 있습니다.",
     pic: "fw-gwanghwamun", go: ["체험하기", "https://appraiser-fieldwork.vercel.app/"],
     more: [["현장 기록", "gallery.html#zipconomy"], ["제품 상세", "#ed-10"]] },
 ];
@@ -446,7 +446,7 @@ function Signature() {
         <header className="sig__head reveal">
           <p className="sig__k font-sans"><b className="font-ko">부동산 × AI</b></p>
           <h2 id="sig-title" className="sig__t font-ko"><span className="sig__ta">부동산 현장의 질문에,</span> <span className="sig__tb">직접 만든 제품으로 답합니다</span></h2>
-          <p className="sig__lead font-ko">KREMA AI 전시관과 부동산산업의 날에서 직접 시연한 두 작품. 같은 판단이 컨설팅과 정책으로 이어집니다.</p>
+          <p className="sig__lead font-ko">KREMA AI 전시관과 부동산산업의 날에서 직접 시연한 두 제품입니다.</p>
         </header>
         <ol className="sig__list">
           {SIGNATURE.map((x, i) => (
@@ -461,21 +461,16 @@ function Signature() {
                 <h3 className="sig__name"><span className="font-serif" lang="en">{x.name}</span><small className="font-ko">{x.ko}</small></h3>
                 <p className="sig__line font-ko">{x.line}</p>
                 <ul className="sig__proof font-ko">{x.proof.map((p) => <li key={p}>{p}</li>)}</ul>
+                {x.note && <p className="sig__note font-ko">{x.note}</p>}
                 <p className="sig__acts font-ko">
                   <a className="sig__go" href={x.go[1]} target="_blank" rel="noreferrer">{x.go[0]} <ArrowUpRight size={15} /></a>
                   {x.more.map(([t, h]) => <a key={h} className="sig__more" href={h} {...(/^https?:/.test(h) ? { target: "_blank", rel: "noreferrer" } : {})}>{t}</a>)}
                 </p>
               </div>
+              {x.note && <FieldworkShots />}
             </li>
           ))}
         </ol>
-        <nav className="sig__flow font-ko reveal" aria-label="이어지는 흐름">
-          <span className="sig__step is-now"><b className="font-sans">01</b>부동산 AI</span>
-          <i aria-hidden="true" />
-          <a className="sig__step" href="#atelier"><b className="font-sans">02</b>컨설팅 · 아뜰리에 AX</a>
-          <i aria-hidden="true" />
-          <a className="sig__step" href="#policy"><b className="font-sans">03</b>정책 · 제도</a>
-        </nav>
       </div>
     </section>
   );
@@ -494,18 +489,16 @@ function HeroClassic() {
 
         <div className="wrap reveal hero-copy">
           <div className="menu-rule hero-rule"><i /></div>
-          <p className="eyebrow hero-eyebrow font-ko">AI × 정책 · 현장 실무</p>
+          <p className="eyebrow hero-eyebrow font-ko">법률 AX · 부동산 AI · 공공 정책</p>
           <h1 id="hero-title" className="font-serif hero-name">
-            <span className="sr-only">김유빈 Yubin Kim — AI × 정책 전문가 </span>
+            <span className="sr-only">김유빈 Yubin Kim — 법률 · 정책 AX </span>
             <span aria-hidden="true" className="hero-name__rows">
               <span className="hero-row">{"YUBIN".split("").map((c, i) => <span key={i} className="h-ltr" style={{ animationDelay: `${120 + i * 55}ms` }}>{c}</span>)}</span>
               <span className="hero-row">{"KIM".split("").map((c, i) => <span key={"k" + i} className="h-ltr" style={{ animationDelay: `${120 + (i + 6) * 55}ms` }}>{c}</span>)}</span>
             </span>
           </h1>
           <div className="hero-sub">
-            <p className="font-ko hero-role"><b>AI × 정책 전문가 — 현장의 과제를 데이터로 구조화해 실행 대안으로 잇습니다</b></p>
-            <p className="font-ko hero-biz"><a href="#atelier"><span>개인사업</span>아뜰리에 AX 대표 — 독립 AX 컨설팅 스튜디오</a></p>
-            <p className="font-ko hero-lead">청년 · 도시 · 행정의 과제를,<br />작동하는 대안으로.</p>
+            <p className="font-ko hero-role"><b>복잡한 법률 · 정책 · 현장 데이터를 구조화하고,<br />작동하는 AI 시스템으로 실행합니다.</b></p>
           </div>
           <div className="hero-cta">
             <a href="#casebook" className="btn hero-main">대표 케이스 3선 <ArrowDown size={15} /></a>
@@ -516,6 +509,11 @@ function HeroClassic() {
             <a href="brief.html" data-mode-go="brief" className="hero-brief font-ko"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="currentColor" /><rect x="7" y="1" width="4" height="4" fill="currentColor" /><rect x="1" y="7" width="4" height="4" fill="currentColor" /><rect x="7" y="7" width="4" height="4" fill="currentColor" /></svg><b>한눈에 보기</b><small>간결 모드</small></a>
             <a href="story.html" className="hero-story font-ko">✳ 3분 이야기로 보기 <span aria-hidden="true">→</span></a>
           </p>
+          <ol className="hero-kpi">
+            {EXEC.kpi.map(([n, u, t, c, href]) => (
+              <li key={t}><a href={href}><b className="font-serif">{n}<small className="font-ko">{u}</small></b><span className="font-ko">{t}</span><em className="font-ko">{c}</em></a></li>
+            ))}
+          </ol>
         </div>
 
         <button type="button" className="ix-replay font-ko" onClick={() => ykIntro.replay()}>▶ 인트로 다시 보기</button>
@@ -573,13 +571,13 @@ const GLANCE = [
  * 목록은 cases-data.js 의 CASES 와 같은 id · 이름 · 범주(test/cases.test.mjs 가 대조). 범주는 실제 수행 · 공개 시연 · 향후 확장만 */
 const CASE_KIND = { actual: "실제 수행", demo: "공개 시연", future: "향후 확장" };
 const CASE_INDEX = [
-  { id: "bid", ko: "정비사업 비용 데이터 비교 분석", en: "Redevelopment Cost Data Analysis", kind: "actual", line: "흩어진 단가 자료 → 비교 기준선으로", badge: "세부 비공개" },
-  { id: "comp-analysis", ko: "공익사업 실무 자료 구조화", en: "Public-Project Records Structuring", kind: "actual", line: "방대한 자료 → 절차 · 쟁점 구조로", badge: "세부 비공개" },
-  { id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "역할 분담 공동 설계 → 공식 도입", badge: "AX 3종 공식 도입" },
-  { id: "automation", ko: "반복 운영 업무 자동화", en: "Operations Automation", kind: "actual", line: "반복 사무 → 분류 · 발송 자동화로", badge: "세부 비공개" },
-  { id: "reg-monitor", ko: "법령 · 규제 변화 검토 체계", en: "Regulatory Change Review", kind: "actual", line: "변화 감지 → 검토 대기열로", badge: "세부 비공개" },
-  { id: "assembly", ko: "의결 서류 요건 점검 체계", en: "Resolution Document Review", kind: "actual", line: "서류 대조 → 요건 점검을 먼저", badge: "세부 비공개" },
-  { id: "contract", ko: "계약 변경 조항 비교 체계", en: "Contract Change Review", kind: "actual", line: "변경본 → 조항 단위 비교로", badge: "세부 비공개" },
+  { id: "bid", ko: "정비사업 비용 데이터 비교 분석", en: "Redevelopment Cost Data Analysis", kind: "actual", line: "흩어진 단가 자료 → 같은 기준으로 정규화 → 항목별 비교", badge: "기밀 비식별" },
+  { id: "comp-analysis", ko: "공익사업 실무 자료 구조화", en: "Public-Project Records Structuring", kind: "actual", line: "방대한 실무 자료 → 절차 · 쟁점 구조 → 쟁점부터 확인", badge: "기밀 비식별" },
+  { id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "반복 대조 업무 → 역할 분담 설계 → 3종 공식 도입", badge: "AX 3종 공식 도입" },
+  { id: "automation", ko: "반복 운영 업무 자동화", en: "Operations Automation", kind: "actual", line: "반복 사무 · 업무 메일 → 급한 순서로 1차 분류 → 담당자 확인", badge: "실무 적용" },
+  { id: "reg-monitor", ko: "법령 · 규제 변화 검토 체계", en: "Regulatory Change Review", kind: "actual", line: "법령 · 고시 변화 → 변경 조항 감지 → 담당자 검토 대기열", badge: "실무 도입" },
+  { id: "assembly", ko: "의결 서류 요건 점검 체계", en: "Resolution Document Review", kind: "actual", line: "의결 서류 대조 → 요건별 점검 → 보완할 서류부터 확인", badge: "실무 도입" },
+  { id: "contract", ko: "계약 변경 조항 비교 체계", en: "Contract Change Review", kind: "actual", line: "계약 변경본 → 조항 단위 비교 → 달라진 조항부터 검토", badge: "실무 도입" },
   { id: "quality", ko: "법률 AI 품질 검증 및 위험 관리", en: "Legal AI Quality Assurance", kind: "demo", line: "그럴듯한 답 → 근거 위치 · 정합성 규칙 R1–R8 로 검증", badge: "가상 사건 15건 전수 검출" },
 ];
 const CASE_CAPS = [
@@ -646,14 +644,6 @@ function MobileReel() {
 }
 
 /* V21 랜딩 = 카테고리만 — 첫 화면 바로 아래 여섯 분야(간결 모드 brief.html 과 같은 이름 · 같은 순서 · test/brief.test.mjs) */
-const HUB = [
-  { n: "01", t: "부동산 AI", d: "집캐치 · 감정평가사 필드워크", p: "한국경제 · 중앙일보 실명 보도", href: "#signature" },
-  { n: "02", t: "아뜰리에 AX", d: "개인사업 · 1인 AX 컨설팅 스튜디오", p: "대표 · 개인사업자", href: "#atelier" },
-  { n: "03", t: "법률 AI 전환", d: "정비사업 법률 AX 3종 · 업무 자동화", p: "실제 수행 · 공식 도입", href: "#ax-desk" },
-  { n: "04", t: "정책 참여", d: "제안 · 발표 · 위원 활동", p: "국민 대토론회 자산분과 1위(팀)", href: "#policy" },
-  { n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
-  { n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" },
-];
 /* V23 수상 · 선정 — 사이트에 이미 있는 상장 · 선정만(TRAJECTORY honor · 갤러리 상장 원본). 팀 · 분대 단위는 그대로 밝힌다 */
 const HONORS = [
   { y: "2026. 9", by: "국민통합위원회 · 국민 대토론회", t: "자산분과 참여 팀 중 1위", k: "선정 · 팀 제안 · 발표", href: "gallery.html#national-debate" },
@@ -662,19 +652,18 @@ const HONORS = [
   { y: "2022. 7", by: "육군정보통신학교장 상장", t: "학업성적 · 희생정신 우수", k: "상장 · 개인", href: "gallery.html#cred-award-2022" },
 ];
 const LAUREL = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-/* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
-const NEWS = [
-  { k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1213-cert-600.jpg", pos: "50% 14%", href: "gallery.html#dyl-1206" },
-  { k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
-  { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
+/* V44 언론 보도 · 공적 검증 — 제3자(언론 · 기관)가 확인한 것만. 개인 SNS 활동은 싣지 않는다 */
+const PRESS = [
+  { k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 제11회 부동산산업의 날", img: "images/opt/rei-day-800.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
+  { k: "선정", t: "국민통합위원회 국민 대토론회 자산분과 참여 팀 중 1위", d: "2026. 9. 29 · 팀 제안 · 발표", img: "images/debate-pitch-600.jpg", pos: "60% 72%", href: "gallery.html#national-debate" },
+  { k: "시연", t: "KREMA AI 전시관 · 부동산산업의 날에서 집캐치 공식 시연", d: "2026. 9. 30 코엑스 · 11. 11 건설회관", img: "images/zipconomy-demo-600.jpg", pos: "50% 40%", href: "gallery.html#zipconomy" },
 ];
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
-  lead: ["현장의 문제를 데이터로 구조화하고,\u00a0", "정책 대안으로 잇습니다."],
-  sub: "법률 · 부동산 현장 실무, AI · 데이터 자동화, 공공 · 청년 정책 트랙 — 세 축을 한 사람이 연결합니다.",
-  id: "AI × 정책 전문가 · 기술과 현장 이해도를 갖춘 정책 오퍼레이터",
+  lead: ["법률 실무, AI, 공공 정책을\u00a0", "한 흐름으로 다뤄 왔습니다."],
+  sub: "문제를 정의하고, 설계 기준을 세우고, 검증된 결과만 적습니다.",
   kpi: [
-    ["1", "위", "국민 대토론회 자산분과", "참여 팀 중 · 팀 제안 · 발표", "#casebook"],
+    ["1", "위", "국민 대토론회 자산분과", "참여 팀 중 · 팀 제안 · 발표", "#policy"],
     ["6", "개", "공공 · 정책 트랙", "위원 · 평가단 · 패널 · 과정", "#policy"],
     ["3", "종", "법률 AX 공식 도입", "전 구성원 사용", "#ax-desk"],
     ["16", "건", "직접 설계 · 구현", "제품 · 시스템 · 콘텐츠", "#artifacts"],
@@ -686,27 +675,27 @@ const EXEC = {
     { k: "Technical Ground", t: "기술 · 현장 이해", items: ["전기기능사 — 국가기술자격", "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십(2022)", "AI 제품 직접 설계 · 배포 — 집캐치 · 감정평가사 필드워크", "SSAFY 13기 · 서울대 AIED 4기 · 서울 핀테크 아카데미 14기"], href: "#trajectory" },
   ],
   career: [
-    ["2026 –", "아뜰리에 AX 대표", "AX 컨설팅 스튜디오 · 개인사업자", "#atelier"],
+    ["2026. 6 – 12", "법무법인 전략기획실", "법률 AI 전환 · 리서치 · 업무 자동화", "#tl-lawfirm"],
     ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스 · 운영위원회", "#tl-seocho"],
     ["2026", "민선 9기 서울시장 공약평가단", "시민의 자리에서 공약 평가", "#policy"],
-    ["2026. 10 – 12", "민주청년지도자 양성과정 7기 수료", "민주연구원 · 정책 · 리더십", "#tl-dyl"],
-    ["2026. 6 – 12", "법무법인 전략기획실 AX · PI", "정비사업 · 토지보상 법률 실무 · AI 업무 자동화", "#tl-lawfirm"],
+    ["2026", "국무조정실 온라인 청년참여단", "청년 정책 과제 의견 수렴 · 제안", "#policy"],
+    ["2026. 10 – 12", "민주청년지도자 양성과정 7기 수료", "민주연구원 · 정책 제안 〈동네문화 UP〉 발표", "#tl-dyl"],
     ["2022", "독일 Vattenfall 기술교육부서 인턴십", "Vattenfall Wärme Berlin AG · 전기공학 실습", "#tl-vattenfall"],
     ["2022 – 2026", "전문교육 7개 과정", "SSAFY · 서울대 AIED · 서울 핀테크 아카데미 외", "#trajectory"],
+    ["2026 –", "아뜰리에 AX", "독립 AX 프로젝트 랩", "#atelier"],
   ],
 };
 function ExecSummary() {
   return (
     <div className="exs reveal" aria-labelledby="exs-h">
+      <div className="exs__top">
+        <div>
       <p className="exs__k font-ko">한눈에 보는 요약</p>
       <h2 id="exs-h" className="exs__lead font-ko">{EXEC.lead.map((x) => <span key={x}>{x}</span>)}</h2>
       <p className="exs__sub font-ko">{EXEC.sub}</p>
-      <p className="exs__id font-ko">{EXEC.id}</p>
-      <ol className="exs__kpi">
-        {EXEC.kpi.map(([n, u, t, c, href]) => (
-          <li key={t}><a href={href}><b className="font-serif">{n}<small className="font-ko">{u}</small></b><span className="font-ko">{t}</span><em className="font-ko">{c}</em></a></li>
-        ))}
-      </ol>
+        </div>
+        <figure className="exs__photo"><Pic name="profile-main" fallback="images/profile-main-700.jpg" sizes="(max-width: 760px) 40vw, 300px" alt="김유빈 공식 프로필 사진" width="1086" height="1448" loading="lazy" /></figure>
+      </div>
       <div className="exs__pil">
         {EXEC.pillars.map((p) => (
           <div key={p.t} className="exs__p">
@@ -806,46 +795,34 @@ function Casebook() {
 function CategoryHub() {
   const ref = useReveal();
   return (
-    <section id="hub" ref={ref} className="hub" aria-labelledby="hub-h">
+    <section id="hub" ref={ref} className="hub" aria-labelledby="exs-h">
       <div className="wrap">
         <ExecSummary />
-        <header className="hub__head reveal">
-          <h2 id="hub-h" className="font-ko">한눈에 보는 여섯 분야</h2>
-          <a href="brief.html" data-mode-go="brief" className="hub__brief font-ko">간결 모드로 보기 <span aria-hidden="true">→</span></a>
-        </header>
-        <ol className="hub__grid reveal">
-          {HUB.map((c, i) => (
-            <li key={c.n} style={{ "--i": i }}>
-              <a href={c.href}>
-                <span className="hub__n font-serif">{c.n}</span>
-                <b className="font-ko">{c.t}</b>
-                <span className="hub__d font-ko">{c.d}</span>
-                <em className="font-ko">{c.p}</em>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <figure className="creed reveal">
+          <blockquote className="font-myeongjo"><span>AI가 답을 만드는 시대,</span> <span>무엇을 물을지 결정하는 사람이 되겠습니다.</span></blockquote>
+          <figcaption className="font-ko"><b>실행은 기술로, 방향은 판단으로.</b><a href="cases.html#quality">법률 AI 공개 시연 — 근거 위치 · 정합성 규칙 R1–R8로 검증 <ArrowUpRight size={14} /></a></figcaption>
+        </figure>
+        <div className="hub__news reveal" id="press">
+          <h2 className="hub__news-k font-ko">언론 보도 · 공적 검증</h2>
+          <ol>
+            {PRESS.map((x) => (
+              <li key={x.k}>
+                <a href={x.href}>
+                  <span className="hub__news-img"><img src={x.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: x.pos }} /></span>
+                  <span className="hub__news-txt"><small className="font-sans">{x.k} · <span className="font-ko">{x.d}</span></small><b className="font-ko">{x.t}</b></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div className="hub__honors reveal">
-          <p className="hub__news-k font-ko">수상 · 선정</p>
+          <h2 className="hub__news-k font-ko">수상 · 선정</h2>
           <ol>
             {HONORS.map((h) => (
               <li key={h.t}>
                 <a href={h.href}>
                   <i className="hub__laurel">{LAUREL}</i>
                   <span><small className="font-sans">{h.y}</small><b className="font-ko">{h.by}</b><span className="font-ko">{h.t}</span><em className="font-ko">{h.k}</em></span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="hub__news reveal">
-          <p className="hub__news-k font-ko">최근 소식</p>
-          <ol>
-            {NEWS.map((x) => (
-              <li key={x.k}>
-                <a href={x.href}>
-                  <span className="hub__news-img"><img src={x.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: x.pos }} /></span>
-                  <span className="hub__news-txt"><small className="font-sans">{x.k} · <span className="font-ko">{x.d}</span></small><b className="font-ko">{x.t}</b></span>
                 </a>
               </li>
             ))}
@@ -919,7 +896,7 @@ function Ledger() {
   /* 작업 목록(EDITIONS)에서 바로 센다 — 항목을 더하거나 빼도 숫자가 어긋나지 않게 */
   const facts = [
     [String(EDITIONS.length), "결과물"], [String(EDITIONS.filter((e) => /배포 완료|사내 운영/.test(e.status)).length), "배포 · 사내 운영"],
-    ["4", "AI · 데이터 전문교육"], ["3", "수상 · 표창"],
+    ["4", "AI · 데이터 전문교육"], [String(HONORS.length), "수상 · 선정"],
   ];
   return (
     <section id="glance" ref={ref} className="ledger glance" aria-labelledby="glance-title">
@@ -1220,26 +1197,14 @@ const CREDS = [
 ];
 
 
-const CASES = [
-  { n: "01", title: "감정평가사 필드워크", tag: "3D 실지조사 시뮬레이션", feature: true,
-    manual: "실지조사 절차와 감정평가·공간정보 관련 조문, 지목 28종을 교재로 읽고 외우던 학습.",
-    auto: "3D로 옮긴 서울을 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 직접 수행하고, 조문 카드와 지목을 장소에서 수집.",
-    judge: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지, 어느 조문을 어느 현장에 붙여야 기억되는지는 감정평가 실무를 알아야 설계할 수 있습니다." },
-  { n: "02", title: "업무 메일 우선순위 분류", tag: "업무도구 연동 · 1차 분류",
-    manual: "담당자가 메일함을 직접 확인하며 사안의 우선순위를 판단하던 업무.",
-    auto: "메일이 들어오면 자동으로 모아 급한 순서대로 1차 분류.",
-    judge: "무엇을 리스크로 볼지 정하는 건 결국 사람 몫이고, 그 기준은 법무 감각에서 나옵니다." },
-];
-
 function Composite() {
   const ref = useReveal();
-  const bandRef = useReveal();
   return (
     <React.Fragment>
     <section id="composite" ref={ref} style={{ position: "relative", padding: "clamp(80px,12vw,150px) 0 clamp(80px,10vw,120px)" }}>
       <div className="speckle" style={{ opacity: .2 }} />
       <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
-        <SectionHead no="02 역량 구조" ko="여섯 축으로 보는 역량 지도" en="Six-Axis Capability Map"
+        <SectionHead no="역량 구조" ko="여섯 축으로 보는 역량 지도" en="Six-Axis Capability Map"
           lead="꼭짓점을 고르면 핵심 한 줄 · 대표 실적 2개 · 관련 자격과 교육만 보입니다." />
         <HexMap />
 
@@ -1288,56 +1253,6 @@ function Composite() {
 
       </div>
     </section>
-
-    <section className="whyc" ref={bandRef}>
-      <div className="wrap">
-        <div className="menu-rule reveal" style={{ marginBottom: 26 }}><i /></div>
-        <p className="whyc__k font-ko reveal">전략 판단의 기록</p>
-
-        <h2 className="whyc__lead font-myeongjo reveal">
-          AI가 답을 만드는 시대,<br />
-          <em>무엇을 물을지 결정하는 사람이 되겠습니다.</em>
-        </h2>
-        <p className="whyc__en font-myeongjo reveal">실행은 기술로, 방향은 판단으로.</p>
-
-        <p className="whyc__intro font-ko reveal">
-          시스템은 분석과 실행을 돕습니다. 그러나 결과가 큰 결정 — 무엇을 문제로 삼을지, 이해관계가 부딪칠 때 무엇을 앞세울지,
-          어떤 위험을 받아들일지 — 은 그 결정에 책임지는 사람이 내립니다. 직접 만든 두 시스템에서 그 경계가 어디인지 확인했습니다.
-        </p>
-
-        <div className="wcases">
-          {CASES.map((c, i) => (
-            <article key={c.n} className={"wcase reveal" + (c.feature ? " wcase--feature" : "")} style={{ transitionDelay: `${i * 80}ms` }}>
-              <div className="wcase__head">
-                <span className="wcase__n font-serif">사례 {c.n}</span>
-                <h3 className="wcase__t font-ko">{c.title}</h3>
-                {c.feature && <span className="wcase__badge font-sans">대표 · 감정평가</span>}
-                <span className="wcase__tag font-sans">{c.tag}</span>
-              </div>
-              <div className="wcase__flow">
-                <div className="wcase__cell">
-                  <span className="wcase__lbl font-ko">기존 방식</span>
-                  <p className="font-ko">{c.manual}</p>
-                </div>
-                <div className="wcase__cell wcase__cell--auto">
-                  <span className="wcase__lbl font-ko">AI 적용</span>
-                  <p className="font-ko">{c.auto}</p>
-                </div>
-                <div className="wcase__cell wcase__cell--judge">
-                  <span className="wcase__lbl font-ko">전략 판단</span>
-                  <p className="font-ko">{c.judge}</p>
-                </div>
-              </div>
-              {c.feature && <FieldworkStrip />}
-            </article>
-          ))}
-        </div>
-
-        <p className="whyc__closesub font-ko reveal">
-          두 경우 모두 도구가 맡은 일은 빨라졌고, 기준을 정하는 일은 사람에게 남았습니다. 그 기준을 세우고 실행까지 옮기는 것이 제 일입니다.
-        </p>
-      </div>
-    </section>
   </React.Fragment>
   );
 }
@@ -1351,26 +1266,8 @@ const FIELDWORK_SHOTS = [
 ];
 const FIELDWORK_ITEMS = ["실지조사 5단계", "조문 카드 24장", "지목 도감 28종", "실무 퀴즈 · 기출"];
 
-function FieldworkStrip() {
+function FieldworkShots() {
   return (
-    <div className="fw reveal">
-      <div className="fw__head">
-        <div>
-          <p className="eyebrow fw__eyebrow font-ko">직접 만든 것을 직접 해 보기</p>
-          <h3 className="fw__title font-ko">읽는 대신 걸어서 익히는 감정평가 필드워크</h3>
-          <p className="fw__sub font-ko">
-            감정평가 실무를 그대로 옮겼습니다. 절차를 설명하는 대신 절차를 걷게 만들었습니다.
-          </p>
-        </div>
-        <a className="fw__cta font-sans" href="https://appraiser-fieldwork.vercel.app/" target="_blank" rel="noopener noreferrer">
-          지금 체험하기 <ArrowUpRight size={16} />
-        </a>
-      </div>
-
-      <div className="fw__items font-sans">
-        {FIELDWORK_ITEMS.map((t) => <span key={t}>{t}</span>)}
-      </div>
-
       <div className="fw__grid">
         {FIELDWORK_SHOTS.map((s) => (
           <a key={s.img} className="fw__shot" href="https://appraiser-fieldwork.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -1383,7 +1280,6 @@ function FieldworkStrip() {
           </a>
         ))}
       </div>
-    </div>
   );
 }
 
@@ -1661,7 +1557,7 @@ function Trajectory() {
   return (
     <section id="trajectory" ref={ref} style={{ position: "relative", padding: "clamp(80px,12vw,150px) 0" }}>
       <div className="wrap">
-        <SectionHead no="06 성장 경로" ko="어디로 성장하고 있는가" en="Development Trajectory"
+        <SectionHead no="성장 경로" ko="어디로 성장하고 있는가" en="Development Trajectory"
           lead="연대순 목록보다 먼저, 다루는 문제가 어떻게 커져 왔는지 봅니다. 시기는 서로 겹칩니다 — 아래 단계는 순서가 아니라 문제의 복잡도입니다." />
         <GrowthPath />
 
@@ -1738,7 +1634,7 @@ const EDITIONS = [
     status: "Vercel 배포 완료", cta: "필드워크 체험", url: "https://appraiser-fieldwork.vercel.app/", tags: ["Three.js · WebGL", "실지조사 5단계", "조문 24 · 지목 28"],
     point: "법조문을 글이 아니라 장소로 기억하게 만드는 것이 설계의 목표 — 서울의 실제 시간과 햇빛 아래에서 조사 절차를 몸으로 익힌다." },
   { n: "17", color: "var(--apple)", Icon: Cpu, title: "AX 컨설팅 스튜디오 · 에이전트 관제\nAtelier AX",
-    desc: "개인사업자로 운영하는 독립 AX 컨설팅 스튜디오 아뜰리에 AX의 자사 시연 제품. AI 직원에게 업무를 배정하고, 실행 과정을 실시간으로 관찰하고, 산출물을 검증·승인하는 관제 대시보드. 라이브·업무·승인·인력·성과 5개 화면에서 도구 호출(웹 검색·파일 수정·코드 실행)과 하위 에이전트 위임·업무 인계, 정책 차단, 결재 대기를 사람이 일하는 사무실처럼 보여 준다. 서버 없이 브라우저 안에서만 도는 공개 시연 모드를 함께 제공. 2.0에서는 아이디어를 설명하면 AI 팀(기획·디자인·개발·검수)이 6단계로 일하는 과정을 쉬운 말로 보여 주고 범위·설계·검토·공개 4곳에서 사용자 승인을 받는 ‘프로젝트 스튜디오’를 더했다.",
+    desc: "독립 AX 프로젝트 랩 아뜰리에 AX의 시연 제품. AI 직원에게 업무를 배정하고, 실행 과정을 실시간으로 관찰하고, 산출물을 검증·승인하는 관제 대시보드. 라이브·업무·승인·인력·성과 5개 화면에서 도구 호출(웹 검색·파일 수정·코드 실행)과 하위 에이전트 위임·업무 인계, 정책 차단, 결재 대기를 사람이 일하는 사무실처럼 보여 준다. 서버 없이 브라우저 안에서만 도는 공개 시연 모드를 함께 제공. 2.0에서는 아이디어를 설명하면 AI 팀(기획·디자인·개발·검수)이 6단계로 일하는 과정을 쉬운 말로 보여 주고 범위·설계·검토·공개 4곳에서 사용자 승인을 받는 ‘프로젝트 스튜디오’를 더했다.",
     status: "Vercel 배포 완료", cta: "관제 화면 보기", url: "https://atelier-ax.vercel.app/performance/", tags: ["AI Agent 관제", "프로젝트 스튜디오", "승인 워크플로"],
     group: "everyday-tools", origin: "independent", usage: "personal", point: "에이전트가 한 일을 사람이 검증·승인해야 끝나는 구조 — 시연 모드의 가상 활동은 실제 성과 지표에 합산하지 않는다." },
   { n: "12", color: "var(--sky)", Icon: LayoutGrid, title: "국민용 국정 브리핑\n국정 상황판",
@@ -2036,9 +1932,9 @@ function AtelierSection() {
     <section id="atelier" ref={ref} className="atl" aria-labelledby="atl-h">
       <div className="wrap">
         <header className="atl__head reveal">
-          <p className="atl__k font-ko"><span className="atl__badge">개인사업</span> 직접 운영하는 AX 컨설팅 스튜디오</p>
+          <p className="atl__k font-ko">독립 AX 프로젝트 랩</p>
           <h2 id="atl-h" className="atl__t font-ko">아뜰리에 AX — 업무를 다시 설계하고,<br />작동하는 AI까지.</h2>
-          <p className="atl__lead font-ko">2026년 서울에서 개인사업자로 출범한 1인 AX 컨설팅 스튜디오의 대표입니다. 기업의 업무를 진단하고, AI와 자동화를 결합해 실제로 운영할 수 있는 시스템으로 구현합니다.</p>
+          <p className="atl__lead font-ko">2026년 서울에서 시작한 독립 AX 프로젝트 랩입니다. 업무를 진단하고, AI와 자동화를 결합해 실제로 운영할 수 있는 시스템으로 구현합니다.</p>
           <p className="atl__motto font-myeongjo">“기획한 사람이 만들고, 만든 사람이 설명합니다.”</p>
         </header>
         <div className="atl__grid">
@@ -2106,7 +2002,7 @@ function AXCommand() {
     <section id="ax-desk" className="axc axc--brief" aria-labelledby="axc-title">
       <div className="wrap axc__wrap">
         <header className="axc__mast">
-          <p className="axc__k font-ko">03 법률 AI 전환 · AX</p>
+          <p className="axc__k font-ko">법률 AI 전환 · AX</p>
           <h2 id="axc-title" className="axc__title"><span className="font-ko">반복은 프로그램에, 판단은 사람에게 —<br />업무의 구조를 바꾸는 AX</span></h2>
           <div className="axc__lead font-ko">
             <p><b>실무 AX 3종 공식 도입 · 공개 시연 4종 · 범용 확장 3종.</b> 법률 실무의 반복 대조는 프로그램이 맡고, 판단은 담당자에게 남기는 방향으로 업무 구조를 바꿨습니다.</p>
@@ -3021,7 +2917,7 @@ function ArtifactsSection() {
   return (
     <section id="artifacts" ref={ref} className="arts" aria-labelledby="arts-title">
       <div className="wrap">
-        <SectionHead no="05 직접 만든 도구" ko="필요한 도구는 직접 만들고, 실제로 사용합니다" en="Selected Works · Four Independent Products" />
+        <SectionHead no="직접 만든 도구" ko="필요한 도구는 직접 만들고, 실제로 사용합니다" en="Selected Works · Four Independent Products" />
         <div id="tools" className="arts__intro reveal">
           <p className="arts__lead font-ko" id="arts-title">혼자 끝까지 만들어 배포한 <b>개인 제품</b> 4종 — 회사 시스템이 아닙니다.</p>
           <p className="wk__hint font-sans" aria-hidden="true">카드를 고르면 아래에 펼쳐집니다</p>
@@ -3069,8 +2965,8 @@ const POLICY = [
     { t: "성평등가족부 〈제4차 성평등 언박싱 토크〉", d: "2026. 11. 25 · 서울시립대", what: "장관과 청년이 마주 앉은 자리에서 청년 세대의 시각을 보탰다.", kind: "토크 참여", href: "career.html#cv-gender-unboxing" },
   ] },
   { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
-    { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
     { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과의 의제를 세우고 위원회 운영을 맡고 있다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
+    { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
     { t: "국토교통부 제5기 2030 청년자문위원", d: "제5기", what: "청년의 시각으로 국토 · 주거 정책 자문의 한 자리를 맡았다.", kind: "자문위원" },
     { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정의 현장과 청년 정책 과제에 의견을 모으고 제안을 보탰다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" },
   ] },
@@ -3363,141 +3259,6 @@ function Lectures() {
   );
 }
 
-/* ============================================================ ABOUT — 스크롤 스토리
- * 섹션이 화면에 고정된 동안 스크롤 진행도(0→1)에 따라 문장이 한 줄씩 켜지고,
- * 오른쪽 사진이 프로필 → 발표 → 청년의날 순으로 바뀐다. 좁은 화면·모션 최소화 환경에서는 일반 배치. */
-/* 소개 — 서술 문단 대신 [문제 → 설계] 한 줄 + 실적 배지 + 구분 라벨 */
-const ABOUT_SCAN = [
-  ["반복 송무 → 법률 AX 3종 · 업무 자동화", "공식 도입", "actual"],
-  ["필요한 도구 → 직접 만들어 배포(집캐치 · Trial Brief · 범용 AX)", "공개 배포", "demo"],
-  ["현장의 문제 → 국민 대토론회 정책 제안 · 발표", "자산분과 1위", "actual"],
-];
-const STORY_LINES = ["조직에서 반복되는 문제를 찾고,", "기술로 풀 수 있는 부분을", "시스템으로 옮깁니다."];
-const STORY_SHOTS = [
-  { name: "profile-main", src: "images/profile-main-450.jpg", srcSet: "images/profile-main-450.jpg 450w, images/profile-main-700.jpg 700w, images/profile-main.jpg 1086w",
-    alt: "김유빈 공식 프로필 사진", chip: "공식 프로필", cap: "김유빈" },
-  { name: "ssafy-presentation", src: "images/ssafy-presentation-700.jpg", srcSet: "images/ssafy-presentation-500.jpg 500w, images/ssafy-presentation-700.jpg 700w, images/ssafy-presentation.jpg 1016w",
-    alt: "김유빈 활동 기록 — 삼성청년SW·AI아카데미(SSAFY) 13기 프로젝트 발표", chip: "SSAFY 13기", cap: "프로젝트 아키텍처 발표" },
-  { name: "youth-day-selfie", src: "images/youth-day-selfie-600.jpg", pos: "30% 50%",
-    alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "청년의날 2026", cap: "청와대 청년의날 — 대통령과 함께" },
-];
-
-/* 소개 — 한 편의 다큐멘터리처럼. 진행도 --p(0~1) 하나로 세 장면이 이어진다.
- * 다음 사진은 액자 안에서 옆으로 열리며(가면을 transform 으로 — clip-path 없음) 들어오고,
- * 앞 사진은 카메라가 지나가듯 커지며 반대쪽으로 밀려난다. 글은 같은 진행도로 함께 움직인다.
- * 넓은 화면: 섹션이 고정된 동안 진행 · 좁은 화면: 액자가 화면을 지나가는 동안 진행 */
-function About() {
-  const ref = React.useRef(null);
-  const frameRef = React.useRef(null);
-  const mediaRef = React.useRef(null);
-  const [stage, setStage] = React.useState({ lines: 0, body: false });
-  /* 화면 높이가 낮으면(노트북 · 창 줄임) 고정 장면 아래가 잘린다 — 내용이 화면에 다 들어가지 않으면 고정을 풀고 보통 흐름으로 */
-  const [flow, setFlow] = React.useState(false);
-  const flowRef = React.useRef(false);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const grid = el.querySelector(".story__grid");
-      const nav = document.querySelector("header.hnav");
-      const f = !!grid && window.innerWidth > 900 && grid.offsetHeight + (nav ? nav.offsetHeight : 80) + 32 > window.innerHeight;
-      if (f !== flowRef.current) { flowRef.current = f; setFlow(f); window.dispatchEvent(new Event("scroll")); }
-    };
-    measure();
-    const t = setTimeout(measure, 1200);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    window.addEventListener("resize", measure, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
-  }, []);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const wide = window.matchMedia("(min-width: 901px)");
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-    const on = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        let p = 1;
-        if (!calm.matches && !flowRef.current) {
-          const vh = window.innerHeight;
-          if (wide.matches) {
-            const r = el.getBoundingClientRect(), span = r.height - vh;
-            p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-          } else if (frameRef.current) {
-            const f = frameRef.current.getBoundingClientRect();
-            p = Math.min(1, Math.max(0, (vh * 0.9 - f.top) / (vh * 0.9)));
-          }
-        }
-        if (mediaRef.current) mediaRef.current.style.setProperty("--p", p.toFixed(4)); /* 사진 쪽에만 — 섹션 전체 재계산을 피한다 */
-        let lines = 0;
-        for (let i = 0; i < STORY_LINES.length; i++) if (p >= 0.04 + i * 0.12) lines = i + 1;
-        const body = p >= 0.42;
-        setStage((st) => (st.lines === lines && st.body === body ? st : { lines, body }));
-      });
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, []);
-  const lineOn = (i) => i < stage.lines;
-  /* 장면 i 의 들어옴(--in)·나감(--out) — 앞 장면의 나감이 곧 다음 장면의 들어옴 */
-  const io = (i) => ({ "--in": i === 0 ? "1" : `var(--u${i})`, "--out": i === STORY_SHOTS.length - 1 ? "0" : `var(--u${i + 1})` });
-
-  return (
-    <section id="about" ref={ref} className={"story" + (flow ? " story--flow" : "")}>
-      <div className="story__sticky">
-        <div className="wrap story__grid">
-          <div className="story__copy">
-            <p className="sh__no font-ko">01 소개</p>
-            <h3 className="story__lead font-myeongjo">
-              {STORY_LINES.map((l, i) => <span key={l} className={"story__line" + (lineOn(i) ? " on" : "")}>{l}</span>)}
-            </h3>
-            <div className={"story__body" + (stage.body ? " on" : "")}>
-              <ul className="scan font-ko" aria-label="한눈에 보는 소개">
-                {ABOUT_SCAN.map(([line, badge, kind]) => (
-                  <li key={line}><b>{line}</b><span className="scan__badge">{badge}</span><i className={"cx__kind cx__kind--" + kind}>{CASE_KIND[kind]}</i></li>
-                ))}
-              </ul>
-              <p className="signature font-script" aria-hidden="true">Yubin Kim</p>
-              <p className="story__addr font-ko"><MapPin size={15} /> 서울</p>
-              <div className="story__links">
-                <a href="career.html" className="btn">경력 상세 <ArrowUpRight size={15} /></a>
-                <a href="gallery.html" className="btn btn--ghost">활동 갤러리 <ArrowUpRight size={15} /></a>
-              </div>
-            </div>
-          </div>
-
-          <div className="story__media" ref={mediaRef}>
-            <div className="story__frame" ref={frameRef}>
-              {STORY_SHOTS.map((m, i) => (
-                <div key={m.name} className="story__shot" style={io(i)}>
-                  <div className="story__shot-in">
-                    <Pic name={m.name} fallback={m.src} className="story__img"
-                      sizes="(max-width: 900px) 88vw, 34vw" alt={m.alt} loading="lazy" style={m.pos ? { objectPosition: m.pos } : undefined} />
-                  </div>
-                </div>
-              ))}
-              <span className="story__count font-sans" aria-hidden="true"><b>01</b><b>02</b><b>03</b><i>/ 03</i></span>
-            </div>
-            <div className="story__caps">
-              {STORY_SHOTS.map((m, i) => (
-                <p key={m.chip} className="story__cap" style={io(i)}>
-                  <span className="font-sans">{String(i + 1).padStart(2, "0")} · {m.chip}</span>
-                  <em className="font-ko">{m.cap}</em>
-                </p>
-              ))}
-            </div>
-            <div className="story__prog" aria-hidden="true"><i /></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ============================================================ CONTACT + FOOTER */
 function Contact() {
   const ref = useReveal();
@@ -3586,10 +3347,7 @@ const CHANNELS = [
  * 들어올 때: 큰 사진이 시야로 커지고, 나머지는 서로 다른 거리(--dz)에서 다른 속도로 떠오른다(--cp, cine.js)
  * 누르면: 그 사진이 제자리에서 떨어져 화면 가득 커지고(FLIP), 맥락과 원래 출처 링크가 아래에서 올라온다. 닫으면 제자리로 */
 const JOURNAL = [
-  { name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 — 대통령과 함께", when: "2026 청년의날 · 청와대", dz: 0.2, lead: true,
-    d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
-    links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] },
-  { name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관", dz: 0.5,
+  { name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관", dz: 0.2, lead: true,
     d: "KREMA 홍보부스에서 직접 만든 집캐치를 발표 · 시연했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#rei-day" }, { l: "한국경제 보도", h: "https://www.hankyung.com/article/202611110211i" }] },
   { name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul", dz: 1,
@@ -3610,6 +3368,9 @@ const JOURNAL = [
   { name: "fw-gwanghwamun", src: "images/fw-gwanghwamun.jpg", t: "감정평가사 필드워크 — 광화문에서 시작", when: "직접 만든 3D 실지조사 시뮬레이터", dz: 1.6,
     d: "서울을 직접 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 수행하는 3D 학습 게임의 첫 장면입니다.",
     links: [{ l: "작업 카드", h: "#ed-10" }, { l: "필드워크 체험", h: "https://appraiser-fieldwork.vercel.app/" }] },
+  { name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대", dz: 0.2,
+    d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
+    links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] },
 ];
 function PhotoJournal() {
   const [open, setOpen] = React.useState(-1);
@@ -3714,7 +3475,7 @@ function Footer() {
   return (
     <footer style={{ borderTop: "1px solid rgba(249,246,240,.18)", position: "relative", zIndex: 2 }}>
       <div className="wrap f-links font-sans" style={{ display: "flex", flexWrap: "wrap", gap: "10px 26px", paddingTop: 22 }}>
-        {[["소개", "#about"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => (
+        {[["요약", "#hub"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => (
           <a key={t} href={h}>{t}</a>
         ))}
         {OFFICIAL_CHANNELS.map(([t, h]) => (
@@ -3775,4 +3536,4 @@ function SectionHead({ no, ko, en, lead }) {
   );
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
