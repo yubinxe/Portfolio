@@ -618,21 +618,28 @@ function CaseIndex() {
 
 }
 
-/* V19 폰 첫머리 — 글 대신 사진으로: 현장 기록(JOURNAL 과 같은 사진 · 같은 캡션)을 옆으로 넘겨 본다. 폰(≤760)에서만 보이고, PC 화면 보기(html.yk-pc)면 숨김 */
-function MobileReel() {
+/* V46 최근 활동 — 첫 화면 바로 아래 사진 띠(최신순 · 옆으로 넘김). 첫 화면에서 윗부분이 이미 보인다 */
+function RecentReel() {
+  const list = React.useRef(null);
+  const move = (d) => {const n = list.current;if (n) n.scrollBy({ left: d * n.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });};
   return (/*#__PURE__*/
-    React.createElement("section", { className: "mreel", "aria-labelledby": "mreel-h" }, /*#__PURE__*/
+    React.createElement("section", { id: "recent", className: "mreel", "aria-labelledby": "mreel-h" }, /*#__PURE__*/
     React.createElement("div", { className: "mreel__head" }, /*#__PURE__*/
-    React.createElement("h2", { id: "mreel-h", className: "font-ko" }, "\uC0AC\uC9C4\uC73C\uB85C \uBCF4\uB294 \uAE30\uB85D"), /*#__PURE__*/
-    React.createElement("span", { className: "font-ko", "aria-hidden": "true" }, "\uC606\uC73C\uB85C \uB118\uAE30\uAE30 \u2192")
+    React.createElement("h2", { id: "mreel-h", className: "font-ko" }, "\uCD5C\uADFC \uD65C\uB3D9"), /*#__PURE__*/
+    React.createElement("span", { className: "font-ko" }, "\uCD5C\uC2E0\uC21C"), /*#__PURE__*/
+    React.createElement("a", { href: "gallery.html", className: "font-ko" }, "\uC804\uCCB4 \uAC24\uB7EC\uB9AC"), /*#__PURE__*/
+    React.createElement("p", { className: "mreel__nav" }, /*#__PURE__*/
+    React.createElement("button", { type: "button", onClick: () => move(-1), "aria-label": "\uC774\uC804 \uC0AC\uC9C4" }, "\u2190"), /*#__PURE__*/
+    React.createElement("button", { type: "button", onClick: () => move(1), "aria-label": "\uB2E4\uC74C \uC0AC\uC9C4" }, "\u2192")
+    )
     ), /*#__PURE__*/
-    React.createElement("ol", { className: "mreel__list" },
-    JOURNAL.map((j) => /*#__PURE__*/
+    React.createElement("ol", { className: "mreel__list", ref: list },
+    JOURNAL.map((j, i) => /*#__PURE__*/
     React.createElement("li", { key: j.t }, /*#__PURE__*/
     React.createElement("a", { href: j.links[0].h, className: "mreel__card" }, /*#__PURE__*/
     React.createElement("span", { className: "mreel__img" },
-    j.name ? /*#__PURE__*/React.createElement(Pic, { name: j.name, fallback: j.src, sizes: "82vw", alt: "", loading: "lazy" }) : /*#__PURE__*/
-    React.createElement("img", { src: j.img, alt: "", loading: "lazy", decoding: "async" })
+    j.name ? /*#__PURE__*/React.createElement(Pic, { name: j.name, fallback: j.src, sizes: "(max-width: 760px) 72vw, 24vw", alt: "", loading: i < 5 ? "eager" : "lazy" }) : /*#__PURE__*/
+    React.createElement("img", { src: j.img, alt: "", style: j.pos ? { objectPosition: j.pos } : undefined, loading: i < 5 ? "eager" : "lazy", decoding: "async" })
     ), /*#__PURE__*/
     React.createElement("span", { className: "mreel__cap" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, j.when), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, j.t))
     )
@@ -3344,91 +3351,42 @@ const CHANNELS = [
   tags: ["AI 카드뉴스", "시네마틱 영상", "브랜드 필름"],
   posts: [["6·3 지방선거 AI 카드뉴스 6종 & 내레이션 영상 — GPT Image-2 · Suno AI · ElevenLabs", "작업물", "#ed-01"]] }];
 
-/* 현장 기록(Visual Journal) — 포트폴리오에 실린 본인 사진. Instagram 게시물이라고 하지 않는다.
- * 들어올 때: 큰 사진이 시야로 커지고, 나머지는 서로 다른 거리(--dz)에서 다른 속도로 떠오른다(--cp, cine.js)
- * 누르면: 그 사진이 제자리에서 떨어져 화면 가득 커지고(FLIP), 맥락과 원래 출처 링크가 아래에서 올라온다. 닫으면 제자리로 */
+/* 현장 기록 — 본인 사진만, 최신순(새 사진은 맨 앞에). 첫 화면 바로 아래 RecentReel 이 쓴다 */
 const JOURNAL = [
-{ name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관", dz: 0.2, lead: true,
+{ date: "2026-12-13", img: "images/dyl-1213-dome.jpg", src: "images/dyl-1213-assembly.jpg", t: "2026 민주청년지도자 양성과정 — 수료", when: "2026. 12. 13 · 국회의원회관",
+  d: "민주연구원이 주최 · 주관한 8주 과정을 마치고 수료증을 받았습니다. 수료식을 마친 뒤 국회의사당 앞에서 남긴 사진입니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1213" }] },
+{ date: "2026-12-06", pos: "50% 82%", img: "images/dyl-1206-podium-600.jpg", src: "images/dyl-1206-podium.jpg", t: "정책발표회 — 〈동네문화 UP〉 제안 발표", when: "2026. 12. 6 · 국회의원회관",
+  d: "민주청년지도자 양성과정 정책발표회 연단에서 정책 제안 〈동네문화 UP〉을 발표했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1206" }] },
+{ date: "2026-12-01", pos: "50% 6%", img: "images/krema-1201-carry-600.jpg", src: "images/krema-1201-carry.jpg", t: "2026 사랑의 연탄 나눔 — 연탄 3,000장", when: "2026. 12. 1 · 서울 노원구",
+  d: "한국부동산마케팅협회(KREMA) 회원들과 함께 연탄 3,000장을 골목 가정에 직접 날랐습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#krema-coal" }] },
+{ date: "2026-11-11", name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관",
   d: "KREMA 홍보부스에서 직접 만든 집캐치를 발표 · 시연했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#rei-day" }, { l: "한국경제 보도", h: "https://www.hankyung.com/article/202611110211i" }] },
-{ name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul", dz: 1,
+{ date: "2026-10-27", name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul",
   d: "권대영 재정경제부 제1차관의 청년 현장방문 및 간담회에 참석했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#moef-youth" }, { l: "보도 · 노컷뉴스", h: "https://nocutnews.co.kr/news/6597825" }] },
-{ img: "images/debate-pitch-600.jpg", src: "images/debate-pitch.jpg", t: "국민 대토론회 — 자산분과 정책 제안 발표", when: "2026. 9. 29 · aT센터", dz: 0.6,
-  d: "청년 미래배당펀드팀으로 자산분과 본무대에서 발표했습니다 — 참여 팀 중 1위. 제안이며 정책 채택이 아닙니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#national-debate" }] },
-{ img: "images/seocho-appoint-600.jpg", src: "images/seocho-appoint.jpg", t: "제9기 서초청년네트워크 — 부위원장 위촉", when: "2026. 9. 9 · 서초구 발대식", dz: 0.9,
-  d: "제9기 서초청년네트워크 발대식에서 전성수 서초구청장에게 부위원장 위촉장을 받았습니다. 위촉 기간은 2027. 6. 30까지입니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#seocho-youth" }] },
-{ img: "images/zipconomy-demo-600.jpg", src: "images/zipconomy-demo.jpg", t: "한경 집코노미 박람회 — 집캐치 시연", when: "2026. 9. 30 · 코엑스 D홀", dz: 1.3,
+{ date: "2026-09-30", img: "images/zipconomy-demo-600.jpg", src: "images/zipconomy-demo.jpg", t: "한경 집코노미 박람회 — 집캐치 시연", when: "2026. 9. 30 · 코엑스 D홀",
   d: "KREMA AI 전시관 부스에서 직접 만든 집캐치와 감정평가사 필드워크를 시연하고 질문을 받았습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#zipconomy" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224446565096" }] },
-{ name: "ssafy-presentation", src: "images/ssafy-presentation.jpg", t: "SSAFY 13기 — 프로젝트 아키텍처 발표", when: "삼성청년SW·AI아카데미", dz: 0.8,
-  d: "삼성청년SW·AI아카데미 13기에서 프로젝트 아키텍처를 발표했습니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#g-ssafy-presentation" }] },
-{ name: "fw-gwanghwamun", src: "images/fw-gwanghwamun.jpg", t: "감정평가사 필드워크 — 광화문에서 시작", when: "직접 만든 3D 실지조사 시뮬레이터", dz: 1.6,
+{ date: "2026-09-29", img: "images/debate-pitch-600.jpg", src: "images/debate-pitch.jpg", t: "국민 대토론회 — 자산분과 정책 제안 발표", when: "2026. 9. 29 · aT센터",
+  d: "청년 미래배당펀드팀으로 자산분과 본무대에서 발표했습니다 — 참여 팀 중 1위. 제안이며 정책 채택이 아닙니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#national-debate" }] },
+{ name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대",
+  d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] },
+{ date: "2026-09-09", img: "images/seocho-appoint-600.jpg", src: "images/seocho-appoint.jpg", t: "제9기 서초청년네트워크 — 부위원장 위촉", when: "2026. 9. 9 · 서초구 발대식",
+  d: "제9기 서초청년네트워크 발대식에서 전성수 서초구청장에게 부위원장 위촉장을 받았습니다. 위촉 기간은 2027. 6. 30까지입니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#seocho-youth" }] },
+{ name: "fw-gwanghwamun", src: "images/fw-gwanghwamun.jpg", t: "감정평가사 필드워크 — 광화문에서 시작", when: "직접 만든 3D 실지조사 시뮬레이터",
   d: "서울을 직접 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 수행하는 3D 학습 게임의 첫 장면입니다.",
   links: [{ l: "작업 카드", h: "#ed-10" }, { l: "필드워크 체험", h: "https://appraiser-fieldwork.vercel.app/" }] },
-{ name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대", dz: 0.2,
-  d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] }];
+{ name: "ssafy-presentation", src: "images/ssafy-presentation.jpg", t: "SSAFY 13기 — 프로젝트 아키텍처 발표", when: "삼성청년SW·AI아카데미",
+  d: "삼성청년SW·AI아카데미 13기에서 프로젝트 아키텍처를 발표했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#g-ssafy-presentation" }] }];
 
-function PhotoJournal() {
-  const [open, setOpen] = React.useState(-1);
-  const thumbs = React.useRef([]),big = React.useRef(null),box = React.useRef(null),closing = React.useRef(false);
-  React.useEffect(() => {
-    if (open < 0) return;
-    closing.current = false;
-    flipFrom(thumbs.current[open], big.current, false);
-  }, [open]);
-  const close = () => {
-    if (closing.current) return;
-    closing.current = true;
-    const k = open;
-    flipFrom(thumbs.current[k], big.current, true).then(() => setOpen(-1));
-  };
-  useStageDialog(open >= 0, box, close);
-  const J = open >= 0 ? JOURNAL[open] : null;
-  return (/*#__PURE__*/
-    React.createElement("div", { className: "jr", "data-cine": "pass" }, /*#__PURE__*/
-    React.createElement("header", { className: "jr__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow" }, "Visual Journal \u2014 \uD604\uC7A5 \uAE30\uB85D"), /*#__PURE__*/
-    React.createElement("h3", { className: "font-myeongjo" }, "\uD604\uC7A5\uC5D0\uC11C \uB0A8\uAE34 \uC7A5\uBA74\uB4E4"), /*#__PURE__*/
-    React.createElement("p", { className: "jr__note font-ko" }, "\uD3EC\uD2B8\uD3F4\uB9AC\uC624\uC5D0 \uC2E4\uB9B0 \uBCF8\uC778 \uC0AC\uC9C4\uC785\uB2C8\uB2E4. Instagram \uAC8C\uC2DC\uBB3C\uC744 \uC62E\uACA8 \uC628 \uAC83\uC774 \uC544\uB2C8\uB77C, \uAC01 \uC0AC\uC9C4\uC758 \uC6D0\uB798 \uAE30\uB85D(\uAC24\uB7EC\uB9AC \xB7 \uBE14\uB85C\uADF8 \xB7 \uBCF4\uB3C4)\uC73C\uB85C \uC774\uC5B4\uC9D1\uB2C8\uB2E4.")
-    ), /*#__PURE__*/
-    React.createElement("ul", { className: "jr__grid" },
-    JOURNAL.map((j, i) => /*#__PURE__*/
-    React.createElement("li", { key: j.t, className: "jr__item" + (j.lead ? " jr__item--lead" : ""), style: { "--dz": j.dz, "--i": i } }, /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "jr__btn", onClick: () => setOpen(i), "aria-haspopup": "dialog", "aria-label": j.t + " 크게 보기" }, /*#__PURE__*/
-    React.createElement("span", { className: "jr__frame", ref: (n) => thumbs.current[i] = n },
-    j.name ? /*#__PURE__*/React.createElement(Pic, { name: j.name, fallback: j.src, sizes: j.lead ? "(max-width: 760px) 92vw, 52vw" : "(max-width: 760px) 46vw, 24vw", alt: "", loading: "lazy" }) : /*#__PURE__*/
-    React.createElement("img", { src: j.img, alt: "", loading: "lazy", decoding: "async" })
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "jr__cap" }, /*#__PURE__*/React.createElement("b", { className: "font-ko" }, j.t), /*#__PURE__*/React.createElement("small", { className: "font-sans" }, j.when))
-    )
-    )
-    )
-    ),
-    J && ReactDOM.createPortal(/*#__PURE__*/
-      React.createElement("div", { className: "jrv", role: "dialog", "aria-modal": "true", "aria-label": J.t, ref: box, onClick: close }, /*#__PURE__*/
-      React.createElement("figure", { className: "jrv__fig", ref: big, onClick: (ev) => ev.stopPropagation() }, /*#__PURE__*/
-      React.createElement("img", { src: J.src, alt: "김유빈 활동 기록 — " + J.t, decoding: "async" })
-      ), /*#__PURE__*/
-      React.createElement("div", { className: "jrv__info", onClick: (ev) => ev.stopPropagation() }, /*#__PURE__*/
-      React.createElement("p", { className: "jrv__when font-sans" }, J.when), /*#__PURE__*/
-      React.createElement("h4", { className: "font-ko" }, J.t), /*#__PURE__*/
-      React.createElement("p", { className: "font-ko" }, J.d), /*#__PURE__*/
-      React.createElement("div", { className: "jrv__links" },
-      J.links.map(({ l, h }) => /*#__PURE__*/React.createElement("a", _extends({ key: h, href: h, className: "font-sans" }, /^https?:/.test(h) ? { target: "_blank", rel: "noreferrer" } : {}, { onClick: () => {if (!/^https?:/.test(h)) setOpen(-1);} }), l, " ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 13 }))), /*#__PURE__*/
-      React.createElement("button", { type: "button", className: "jrv__close font-sans", onClick: close }, "\uB2EB\uAE30 \u2715")
-      )
-      )
-      ),
-      document.body
-    )
-    ));
-
-}
 
 /* Instagram 피드 미리보기 대신 — 채널 카드는 소개만, 사진은 아래 현장 기록으로 */
 function Channels() {
@@ -3457,7 +3415,6 @@ function Channels() {
     )
     )
     ), /*#__PURE__*/
-    React.createElement(PhotoJournal, null), /*#__PURE__*/
     React.createElement("p", { className: "lc-note font-sans reveal" }, "\uCD5C\uADFC \uAE00\uC740 \uAC01 \uCC44\uB110 RSS \uAE30\uC900(2026.10.23) \xB7 \uCC44\uB110 \uC774\uB984\uC744 \uB204\uB974\uBA74 \uC0C8 \uCC3D\uC5D0\uC11C \uC5F4\uB9BD\uB2C8\uB2E4.")
     )
     ));
@@ -3537,4 +3494,4 @@ function SectionHead({ no, ko, en, lead }) {
 
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
