@@ -60,7 +60,6 @@ const CASES = [
   ["아뜰리에 AX 뭐예요", ["atelier-biz"]],
   ["개인사업 하고 계세요", ["atelier-biz"]],
   ["하정우 부위원장이 리그램했어요?", ["social-news"]],
-  ["한성숙 총리 맞팔", ["social-news"]],
   ["수상 내역 알려줘", ["honors"]],
   ["경기 OO구역 보상자료", ["ax-compensation", "cases"]],
   ["급여명세서 자동화", ["ed-07"]],

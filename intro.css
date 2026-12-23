@@ -7,6 +7,7 @@
 /* ---------------------------------------------------------------- 정적 구성 (기본) */
 .ix{position:relative;z-index:3;padding:140px 20px 72px;background:#080D1A;color:#F5F2EB;text-align:center}
 html.ix-off .ix{display:none}
+html:not(.ix-on):not(.ix-still) .ix{display:none} /* V44 — 기본 꺼짐: 켜기를 고른 방문에서만 */
 .ix__stage{position:relative}
 .ix__bg,.ix__light,.ix__warm,.ix__vig,.ix__flock,.ix__cue,.ix__bar,.ix__brand,.ix__guide,.ix__alpha-rule,.ix__axis,.ix__lb,.ix__door,.ix__flash,.ix__dusk,.ix__flare,.ix__grain{display:none}
 /* 우상향 차트(정적 구성에서도 완성된 모습으로) */

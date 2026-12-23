@@ -78,8 +78,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const links = [
-  ["대표 케이스", "#casebook"], ["정책", "#policy"], ["부동산 AI", "#signature"], ["소개", "#about"], ["실무 사례", "#cases"], ["법률 AI 전환", "#ax-desk"], ["이력", "#trajectory"],
-  ["강의", "#lectures"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]];
+  ["요약", "#hub"], ["법률 · AX 사례", "#cases"], ["프로덕트", "#signature"], ["정책 · 보도", "#policy"], ["이력", "#trajectory"]];
 
   return (/*#__PURE__*/
     React.createElement("header", { className: "hnav" + (solid ? " is-solid" : ""), style: {
@@ -130,13 +129,13 @@ function Nav() {
  * ‘바로 본문 보기’는 #manifesto 로 가는 평범한 링크라 React 가 실패해도 동작한다. ‘인트로 끄기’는 이 브라우저(localStorage)에만 기억 — 쿠키 · 추적 없음.
  * 슬로건 ALPHA SHEEP 은 《트렌드 코리아 2027》(김난도 외)의 2027년 슬로건 — ‘무리에서 벗어난 양이 되다’는 개인적 재해석이며 도서와 제휴 관계가 없다. */
 /* 인트로 제어 — 두 상태를 나눈다.
- *  선호(pref): localStorage yk.intro("off"면 꺼짐, 없으면 켜짐) — 다음 방문에 재생할지. 기존 방문자 값 그대로.
+ *  선호(pref): localStorage yk.intro("on"일 때만 켜짐, 없으면 꺼짐 — V44) — 다음 방문에 재생할지. 기존 방문자 값 그대로.
  *  재생(playing): 지금 화면에 인트로 장면이 있는지 — html.ix-off 가 없으면 재생 중. 이번 탭에서만 건너뛰기는 sessionStorage yk.intro.s
  * 선호를 켜는 것만으로는 스크롤하지 않는다(지금 보던 자리 유지). 맨 위로 가서 다시 재생하는 것은 replay() 뿐이다.
  * 인트로 안 스위치 · 상단 메뉴 스위치 · 모바일 메뉴 스위치는 같은 상태를 쓴다(ix:change 이벤트) */
 const IX_KEY = "yk.intro",IX_SESSION = "yk.intro.s";
 const ixCalm = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-const ixPref = () => {try {return localStorage.getItem(IX_KEY) !== "off";} catch (e) {return true;}};
+const ixPref = () => {try {return localStorage.getItem(IX_KEY) === "on";} catch (e) {return false;}};
 const ixPlaying = () => !document.documentElement.classList.contains("ix-off");
 const ixEmit = (msg, offerReplay) => window.dispatchEvent(new CustomEvent("ix:change", { detail: { msg: msg || "", replay: !!offerReplay } }));
 /* 인트로를 걷어 내도 지금 보던 섹션이 화면에서 튀지 않게 — 기준 섹션의 위치를 지킨다 */
@@ -160,7 +159,7 @@ function ixHide() {
 const ykIntro = {
   pref: ixPref, playing: ixPlaying,
   setPref(on) {
-    try {if (on) localStorage.removeItem(IX_KEY);else localStorage.setItem(IX_KEY, "off");} catch (e) {}
+    try {localStorage.setItem(IX_KEY, on ? "on" : "off");} catch (e) {}
     document.documentElement.classList.toggle("ix-pref-off", !on);
     if (!on) {if (ixPlaying()) ixHide();ixEmit("인트로를 껐습니다. 다음 방문부터 바로 본문이 열립니다.");} else
     ixEmit("인트로를 켰습니다. 다음 방문부터 재생됩니다.", !ixPlaying());
@@ -350,7 +349,7 @@ function IntroSequence() {
   }, []);
   const word = "ALPHA SHEEP";
   return (/*#__PURE__*/
-    React.createElement("section", { id: "intro", ref: sec, className: "ix", "aria-label": "\uC778\uD2B8\uB85C \u2014 ALPHA SHEEP, 2004\uB144\uC0DD\uC758 \uC120\uB450\uC5D0 \uC11C\uB2E4(\uC6B0\uC0C1\uD5A5 \uADF8\uB798\uD504), \uBB34\uB9AC\uC5D0\uC11C \uBC97\uC5B4\uB09C \uC591\uC774 \uB418\uB2E4. \uAE40\uC720\uBE48" }, /*#__PURE__*/
+    React.createElement("section", { id: "intro", ref: sec, className: "ix", "data-nosnippet": "", "aria-label": "\uC778\uD2B8\uB85C \u2014 ALPHA SHEEP, 2004\uB144\uC0DD\uC758 \uC120\uB450\uC5D0 \uC11C\uB2E4(\uC6B0\uC0C1\uD5A5 \uADF8\uB798\uD504), \uBB34\uB9AC\uC5D0\uC11C \uBC97\uC5B4\uB09C \uC591\uC774 \uB418\uB2E4. \uAE40\uC720\uBE48" }, /*#__PURE__*/
     React.createElement("div", { ref: stage, className: "ix__stage" }, /*#__PURE__*/
     React.createElement("div", { className: "ix__bg", "aria-hidden": "true" }), /*#__PURE__*/
     React.createElement("div", { className: "ix__dusk", "aria-hidden": "true" }), /*#__PURE__*/
@@ -436,6 +435,7 @@ const SIGNATURE = [
 { id: "sig-fieldwork", no: "Ⅱ", kind: "감정평가 3D 실지조사", name: "Appraiser Fieldwork", ko: "감정평가사 필드워크",
   line: "교재로 외우던 실지조사 → 3D 서울을 걸으며 5단계 수행",
   proof: ["실지조사 5단계 · 조문 24 · 지목 28", "KREMA AI 전시관 시연 · 9.30", "Three.js · WebGL"],
+  note: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지는 감정평가 실무를 알아야 설계할 수 있습니다.",
   pic: "fw-gwanghwamun", go: ["체험하기", "https://appraiser-fieldwork.vercel.app/"],
   more: [["현장 기록", "gallery.html#zipconomy"], ["제품 상세", "#ed-10"]] }];
 
@@ -447,7 +447,7 @@ function Signature() {
     React.createElement("header", { className: "sig__head reveal" }, /*#__PURE__*/
     React.createElement("p", { className: "sig__k font-sans" }, /*#__PURE__*/React.createElement("b", { className: "font-ko" }, "\uBD80\uB3D9\uC0B0 \xD7 AI")), /*#__PURE__*/
     React.createElement("h2", { id: "sig-title", className: "sig__t font-ko" }, /*#__PURE__*/React.createElement("span", { className: "sig__ta" }, "\uBD80\uB3D9\uC0B0 \uD604\uC7A5\uC758 \uC9C8\uBB38\uC5D0,"), " ", /*#__PURE__*/React.createElement("span", { className: "sig__tb" }, "\uC9C1\uC811 \uB9CC\uB4E0 \uC81C\uD488\uC73C\uB85C \uB2F5\uD569\uB2C8\uB2E4")), /*#__PURE__*/
-    React.createElement("p", { className: "sig__lead font-ko" }, "KREMA AI \uC804\uC2DC\uAD00\uACFC \uBD80\uB3D9\uC0B0\uC0B0\uC5C5\uC758 \uB0A0\uC5D0\uC11C \uC9C1\uC811 \uC2DC\uC5F0\uD55C \uB450 \uC791\uD488. \uAC19\uC740 \uD310\uB2E8\uC774 \uCEE8\uC124\uD305\uACFC \uC815\uCC45\uC73C\uB85C \uC774\uC5B4\uC9D1\uB2C8\uB2E4.")
+    React.createElement("p", { className: "sig__lead font-ko" }, "KREMA AI \uC804\uC2DC\uAD00\uACFC \uBD80\uB3D9\uC0B0\uC0B0\uC5C5\uC758 \uB0A0\uC5D0\uC11C \uC9C1\uC811 \uC2DC\uC5F0\uD55C \uB450 \uC81C\uD488\uC785\uB2C8\uB2E4.")
     ), /*#__PURE__*/
     React.createElement("ol", { className: "sig__list" },
     SIGNATURE.map((x, i) => /*#__PURE__*/
@@ -461,21 +461,16 @@ function Signature() {
     React.createElement("p", { className: "sig__kind font-ko" }, x.kind), /*#__PURE__*/
     React.createElement("h3", { className: "sig__name" }, /*#__PURE__*/React.createElement("span", { className: "font-serif", lang: "en" }, x.name), /*#__PURE__*/React.createElement("small", { className: "font-ko" }, x.ko)), /*#__PURE__*/
     React.createElement("p", { className: "sig__line font-ko" }, x.line), /*#__PURE__*/
-    React.createElement("ul", { className: "sig__proof font-ko" }, x.proof.map((p) => /*#__PURE__*/React.createElement("li", { key: p }, p))), /*#__PURE__*/
+    React.createElement("ul", { className: "sig__proof font-ko" }, x.proof.map((p) => /*#__PURE__*/React.createElement("li", { key: p }, p))),
+    x.note && /*#__PURE__*/React.createElement("p", { className: "sig__note font-ko" }, x.note), /*#__PURE__*/
     React.createElement("p", { className: "sig__acts font-ko" }, /*#__PURE__*/
     React.createElement("a", { className: "sig__go", href: x.go[1], target: "_blank", rel: "noreferrer" }, x.go[0], " ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 15 })),
     x.more.map(([t, h]) => /*#__PURE__*/React.createElement("a", _extends({ key: h, className: "sig__more", href: h }, /^https?:/.test(h) ? { target: "_blank", rel: "noreferrer" } : {}), t))
     )
+    ),
+    x.note && /*#__PURE__*/React.createElement(FieldworkShots, null)
     )
     )
-    )
-    ), /*#__PURE__*/
-    React.createElement("nav", { className: "sig__flow font-ko reveal", "aria-label": "\uC774\uC5B4\uC9C0\uB294 \uD750\uB984" }, /*#__PURE__*/
-    React.createElement("span", { className: "sig__step is-now" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, "01"), "\uBD80\uB3D9\uC0B0 AI"), /*#__PURE__*/
-    React.createElement("i", { "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("a", { className: "sig__step", href: "#atelier" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, "02"), "\uCEE8\uC124\uD305 \xB7 \uC544\uB730\uB9AC\uC5D0 AX"), /*#__PURE__*/
-    React.createElement("i", { "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("a", { className: "sig__step", href: "#policy" }, /*#__PURE__*/React.createElement("b", { className: "font-sans" }, "03"), "\uC815\uCC45 \xB7 \uC81C\uB3C4")
     )
     )
     ));
@@ -495,18 +490,16 @@ function HeroClassic() {
 
     React.createElement("div", { className: "wrap reveal hero-copy" }, /*#__PURE__*/
     React.createElement("div", { className: "menu-rule hero-rule" }, /*#__PURE__*/React.createElement("i", null)), /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow hero-eyebrow font-ko" }, "AI \xD7 \uC815\uCC45 \xB7 \uD604\uC7A5 \uC2E4\uBB34"), /*#__PURE__*/
+    React.createElement("p", { className: "eyebrow hero-eyebrow font-ko" }, "\uBC95\uB960 AX \xB7 \uBD80\uB3D9\uC0B0 AI \xB7 \uACF5\uACF5 \uC815\uCC45"), /*#__PURE__*/
     React.createElement("h1", { id: "hero-title", className: "font-serif hero-name" }, /*#__PURE__*/
-    React.createElement("span", { className: "sr-only" }, "\uAE40\uC720\uBE48 Yubin Kim \u2014 AI \xD7 \uC815\uCC45 \uC804\uBB38\uAC00 "), /*#__PURE__*/
+    React.createElement("span", { className: "sr-only" }, "\uAE40\uC720\uBE48 Yubin Kim \u2014 \uBC95\uB960 \xB7 \uC815\uCC45 AX "), /*#__PURE__*/
     React.createElement("span", { "aria-hidden": "true", className: "hero-name__rows" }, /*#__PURE__*/
     React.createElement("span", { className: "hero-row" }, "YUBIN".split("").map((c, i) => /*#__PURE__*/React.createElement("span", { key: i, className: "h-ltr", style: { animationDelay: `${120 + i * 55}ms` } }, c))), /*#__PURE__*/
     React.createElement("span", { className: "hero-row" }, "KIM".split("").map((c, i) => /*#__PURE__*/React.createElement("span", { key: "k" + i, className: "h-ltr", style: { animationDelay: `${120 + (i + 6) * 55}ms` } }, c)))
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "hero-sub" }, /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-role" }, /*#__PURE__*/React.createElement("b", null, "AI \xD7 \uC815\uCC45 \uC804\uBB38\uAC00 \u2014 \uD604\uC7A5\uC758 \uACFC\uC81C\uB97C \uB370\uC774\uD130\uB85C \uAD6C\uC870\uD654\uD574 \uC2E4\uD589 \uB300\uC548\uC73C\uB85C \uC787\uC2B5\uB2C8\uB2E4")), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-biz" }, /*#__PURE__*/React.createElement("a", { href: "#atelier" }, /*#__PURE__*/React.createElement("span", null, "\uAC1C\uC778\uC0AC\uC5C5"), "\uC544\uB730\uB9AC\uC5D0 AX \uB300\uD45C \u2014 \uB3C5\uB9BD AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624")), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko hero-lead" }, "\uCCAD\uB144 \xB7 \uB3C4\uC2DC \xB7 \uD589\uC815\uC758 \uACFC\uC81C\uB97C,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 \uB300\uC548\uC73C\uB85C.")
+    React.createElement("p", { className: "font-ko hero-role" }, /*#__PURE__*/React.createElement("b", null, "\uBCF5\uC7A1\uD55C \uBC95\uB960 \xB7 \uC815\uCC45 \xB7 \uD604\uC7A5 \uB370\uC774\uD130\uB97C \uAD6C\uC870\uD654\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 AI \uC2DC\uC2A4\uD15C\uC73C\uB85C \uC2E4\uD589\uD569\uB2C8\uB2E4."))
     ), /*#__PURE__*/
     React.createElement("div", { className: "hero-cta" }, /*#__PURE__*/
     React.createElement("a", { href: "#casebook", className: "btn hero-main" }, "\uB300\uD45C \uCF00\uC774\uC2A4 3\uC120 ", /*#__PURE__*/React.createElement(ArrowDown, { size: 15 })), /*#__PURE__*/
@@ -516,6 +509,11 @@ function HeroClassic() {
     React.createElement("p", { className: "hero-alt" }, /*#__PURE__*/
     React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hero-brief font-ko" }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 12 12", width: "14", height: "14", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("rect", { x: "1", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "1", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "1", y: "7", width: "4", height: "4", fill: "currentColor" }), /*#__PURE__*/React.createElement("rect", { x: "7", y: "7", width: "4", height: "4", fill: "currentColor" })), /*#__PURE__*/React.createElement("b", null, "\uD55C\uB208\uC5D0 \uBCF4\uAE30"), /*#__PURE__*/React.createElement("small", null, "\uAC04\uACB0 \uBAA8\uB4DC")), /*#__PURE__*/
     React.createElement("a", { href: "story.html", className: "hero-story font-ko" }, "\u2733 3\uBD84 \uC774\uC57C\uAE30\uB85C \uBCF4\uAE30 ", /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "\u2192"))
+    ), /*#__PURE__*/
+    React.createElement("ol", { className: "hero-kpi" },
+    EXEC.kpi.map(([n, u, t, c, href]) => /*#__PURE__*/
+    React.createElement("li", { key: t }, /*#__PURE__*/React.createElement("a", { href: href }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n, /*#__PURE__*/React.createElement("small", { className: "font-ko" }, u)), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, t), /*#__PURE__*/React.createElement("em", { className: "font-ko" }, c)))
+    )
     )
     ), /*#__PURE__*/
 
@@ -574,13 +572,13 @@ const GLANCE = [
  * 목록은 cases-data.js 의 CASES 와 같은 id · 이름 · 범주(test/cases.test.mjs 가 대조). 범주는 실제 수행 · 공개 시연 · 향후 확장만 */
 const CASE_KIND = { actual: "실제 수행", demo: "공개 시연", future: "향후 확장" };
 const CASE_INDEX = [
-{ id: "bid", ko: "정비사업 비용 데이터 비교 분석", en: "Redevelopment Cost Data Analysis", kind: "actual", line: "흩어진 단가 자료 → 비교 기준선으로", badge: "세부 비공개" },
-{ id: "comp-analysis", ko: "공익사업 실무 자료 구조화", en: "Public-Project Records Structuring", kind: "actual", line: "방대한 자료 → 절차 · 쟁점 구조로", badge: "세부 비공개" },
-{ id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "역할 분담 공동 설계 → 공식 도입", badge: "AX 3종 공식 도입" },
-{ id: "automation", ko: "반복 운영 업무 자동화", en: "Operations Automation", kind: "actual", line: "반복 사무 → 분류 · 발송 자동화로", badge: "세부 비공개" },
-{ id: "reg-monitor", ko: "법령 · 규제 변화 검토 체계", en: "Regulatory Change Review", kind: "actual", line: "변화 감지 → 검토 대기열로", badge: "세부 비공개" },
-{ id: "assembly", ko: "의결 서류 요건 점검 체계", en: "Resolution Document Review", kind: "actual", line: "서류 대조 → 요건 점검을 먼저", badge: "세부 비공개" },
-{ id: "contract", ko: "계약 변경 조항 비교 체계", en: "Contract Change Review", kind: "actual", line: "변경본 → 조항 단위 비교로", badge: "세부 비공개" },
+{ id: "bid", ko: "정비사업 비용 데이터 비교 분석", en: "Redevelopment Cost Data Analysis", kind: "actual", line: "흩어진 단가 자료 → 같은 기준으로 정규화 → 항목별 비교", badge: "기밀 비식별" },
+{ id: "comp-analysis", ko: "공익사업 실무 자료 구조화", en: "Public-Project Records Structuring", kind: "actual", line: "방대한 실무 자료 → 절차 · 쟁점 구조 → 쟁점부터 확인", badge: "기밀 비식별" },
+{ id: "transformation", ko: "법률회사 AI 전환·업무혁신 사례", en: "Legal AX & Process Innovation", kind: "actual", line: "반복 대조 업무 → 역할 분담 설계 → 3종 공식 도입", badge: "AX 3종 공식 도입" },
+{ id: "automation", ko: "반복 운영 업무 자동화", en: "Operations Automation", kind: "actual", line: "반복 사무 · 업무 메일 → 급한 순서로 1차 분류 → 담당자 확인", badge: "실무 적용" },
+{ id: "reg-monitor", ko: "법령 · 규제 변화 검토 체계", en: "Regulatory Change Review", kind: "actual", line: "법령 · 고시 변화 → 변경 조항 감지 → 담당자 검토 대기열", badge: "실무 도입" },
+{ id: "assembly", ko: "의결 서류 요건 점검 체계", en: "Resolution Document Review", kind: "actual", line: "의결 서류 대조 → 요건별 점검 → 보완할 서류부터 확인", badge: "실무 도입" },
+{ id: "contract", ko: "계약 변경 조항 비교 체계", en: "Contract Change Review", kind: "actual", line: "계약 변경본 → 조항 단위 비교 → 달라진 조항부터 검토", badge: "실무 도입" },
 { id: "quality", ko: "법률 AI 품질 검증 및 위험 관리", en: "Legal AI Quality Assurance", kind: "demo", line: "그럴듯한 답 → 근거 위치 · 정합성 규칙 R1–R8 로 검증", badge: "가상 사건 15건 전수 검출" }];
 
 const CASE_CAPS = [
@@ -647,14 +645,6 @@ function MobileReel() {
 }
 
 /* V21 랜딩 = 카테고리만 — 첫 화면 바로 아래 여섯 분야(간결 모드 brief.html 과 같은 이름 · 같은 순서 · test/brief.test.mjs) */
-const HUB = [
-{ n: "01", t: "부동산 AI", d: "집캐치 · 감정평가사 필드워크", p: "한국경제 · 중앙일보 실명 보도", href: "#signature" },
-{ n: "02", t: "아뜰리에 AX", d: "개인사업 · 1인 AX 컨설팅 스튜디오", p: "대표 · 개인사업자", href: "#atelier" },
-{ n: "03", t: "법률 AI 전환", d: "정비사업 법률 AX 3종 · 업무 자동화", p: "실제 수행 · 공식 도입", href: "#ax-desk" },
-{ n: "04", t: "정책 참여", d: "제안 · 발표 · 위원 활동", p: "국민 대토론회 자산분과 1위(팀)", href: "#policy" },
-{ n: "05", t: "실무 사례", d: "문제 → 설계 → 결과 8편", p: "실제 수행 · 공개 시연 구분", href: "cases.html" },
-{ n: "06", t: "현장 기록 · 보도", d: "사진 · 지면 · 기사 원문", p: "부동산산업의 날 · 청년의날", href: "gallery.html" }];
-
 /* V23 수상 · 선정 — 사이트에 이미 있는 상장 · 선정만(TRAJECTORY honor · 갤러리 상장 원본). 팀 · 분대 단위는 그대로 밝힌다 */
 const HONORS = [
 { y: "2026. 9", by: "국민통합위원회 · 국민 대토론회", t: "자산분과 참여 팀 중 1위", k: "선정 · 팀 제안 · 발표", href: "gallery.html#national-debate" },
@@ -663,19 +653,18 @@ const HONORS = [
 { y: "2022. 7", by: "육군정보통신학교장 상장", t: "학업성적 · 희생정신 우수", k: "상장 · 개인", href: "gallery.html#cred-award-2022" }];
 
 const LAUREL = /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("path", { d: "M8 20c-3-1.5-5-5-5-9 0-2 .5-3.7 1.3-5M16 20c3-1.5 5-5 5-9 0-2-.5-3.7-1.3-5M5.2 9.5c1 .3 1.8 1 2.2 2M4.4 13.3c1.1 0 2.1.6 2.7 1.5M6.3 16.8c1-.2 2 .1 2.8.8M18.8 9.5c-1 .3-1.8 1-2.2 2M19.6 13.3c-1.1 0-2.1.6-2.7 1.5M17.7 16.8c-1-.2-2 .1-2.8.8M12 7.2l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }));
-/* V22 최근 소식 — 여섯 분야 바로 아래 세 줄(사실 · 출처는 gallery #social-news · #rei-day) */
-const NEWS = [
-{ k: "정책", t: "국회의원회관 정책발표회 연단에서 〈동네문화 UP〉 정책 제안 발표 · 12. 13 민주청년지도자 양성과정 7기 수료", d: "2026. 12. 6 · 12. 13 · 국회의원회관", img: "images/dyl-1213-cert-600.jpg", pos: "50% 14%", href: "gallery.html#dyl-1206" },
-{ k: "공유", t: "하정우 국가인공지능전략위원회 상근부위원장, 특강 후기 게시물을 인스타그램 스토리로 공유", d: "11. 14 민주청년지도자 양성과정", img: "images/news/hjw-regram-selfie.jpg", pos: "50% 18%", href: "gallery.html#social-news" },
-{ k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 부동산산업의 날", img: "images/opt/rei-day-480.webp", pos: "52% 50%", href: "gallery.html#rei-day" }];
+/* V44 언론 보도 · 공적 검증 — 제3자(언론 · 기관)가 확인한 것만. 개인 SNS 활동은 싣지 않는다 */
+const PRESS = [
+{ k: "보도", t: "한국경제 · 중앙일보, 집캐치 실명 보도", d: "2026. 11. 11 · 제11회 부동산산업의 날", img: "images/opt/rei-day-800.webp", pos: "52% 50%", href: "gallery.html#rei-day" },
+{ k: "선정", t: "국민통합위원회 국민 대토론회 자산분과 참여 팀 중 1위", d: "2026. 9. 29 · 팀 제안 · 발표", img: "images/debate-pitch-600.jpg", pos: "60% 72%", href: "gallery.html#national-debate" },
+{ k: "시연", t: "KREMA AI 전시관 · 부동산산업의 날에서 집캐치 공식 시연", d: "2026. 9. 30 코엑스 · 11. 11 건설회관", img: "images/zipconomy-demo-600.jpg", pos: "50% 40%", href: "gallery.html#zipconomy" }];
 
 /* V34 — 경영진 요약(두괄식): 결론 한 줄 → 핵심 지표 4 → 경력 요약 표. 사이트에 이미 있는 사실 · 수치만 */
 const EXEC = {
-  lead: ["현장의 문제를 데이터로 구조화하고,\u00a0", "정책 대안으로 잇습니다."],
-  sub: "법률 · 부동산 현장 실무, AI · 데이터 자동화, 공공 · 청년 정책 트랙 — 세 축을 한 사람이 연결합니다.",
-  id: "AI × 정책 전문가 · 기술과 현장 이해도를 갖춘 정책 오퍼레이터",
+  lead: ["법률 실무, AI, 공공 정책을\u00a0", "한 흐름으로 다뤄 왔습니다."],
+  sub: "문제를 정의하고, 설계 기준을 세우고, 검증된 결과만 적습니다.",
   kpi: [
-  ["1", "위", "국민 대토론회 자산분과", "참여 팀 중 · 팀 제안 · 발표", "#casebook"],
+  ["1", "위", "국민 대토론회 자산분과", "참여 팀 중 · 팀 제안 · 발표", "#policy"],
   ["6", "개", "공공 · 정책 트랙", "위원 · 평가단 · 패널 · 과정", "#policy"],
   ["3", "종", "법률 AX 공식 도입", "전 구성원 사용", "#ax-desk"],
   ["16", "건", "직접 설계 · 구현", "제품 · 시스템 · 콘텐츠", "#artifacts"]],
@@ -687,26 +676,26 @@ const EXEC = {
   { k: "Technical Ground", t: "기술 · 현장 이해", items: ["전기기능사 — 국가기술자격", "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십(2022)", "AI 제품 직접 설계 · 배포 — 집캐치 · 감정평가사 필드워크", "SSAFY 13기 · 서울대 AIED 4기 · 서울 핀테크 아카데미 14기"], href: "#trajectory" }],
 
   career: [
-  ["2026 –", "아뜰리에 AX 대표", "AX 컨설팅 스튜디오 · 개인사업자", "#atelier"],
+  ["2026. 6 – 12", "법무법인 전략기획실", "법률 AI 전환 · 리서치 · 업무 자동화", "#tl-lawfirm"],
   ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스 · 운영위원회", "#tl-seocho"],
   ["2026", "민선 9기 서울시장 공약평가단", "시민의 자리에서 공약 평가", "#policy"],
-  ["2026. 10 – 12", "민주청년지도자 양성과정 7기 수료", "민주연구원 · 정책 · 리더십", "#tl-dyl"],
-  ["2026. 6 – 12", "법무법인 전략기획실 AX · PI", "정비사업 · 토지보상 법률 실무 · AI 업무 자동화", "#tl-lawfirm"],
+  ["2026", "국무조정실 온라인 청년참여단", "청년 정책 과제 의견 수렴 · 제안", "#policy"],
+  ["2026. 10 – 12", "민주청년지도자 양성과정 7기 수료", "민주연구원 · 정책 제안 〈동네문화 UP〉 발표", "#tl-dyl"],
   ["2022", "독일 Vattenfall 기술교육부서 인턴십", "Vattenfall Wärme Berlin AG · 전기공학 실습", "#tl-vattenfall"],
-  ["2022 – 2026", "전문교육 7개 과정", "SSAFY · 서울대 AIED · 서울 핀테크 아카데미 외", "#trajectory"]]
+  ["2022 – 2026", "전문교육 7개 과정", "SSAFY · 서울대 AIED · 서울 핀테크 아카데미 외", "#trajectory"],
+  ["2026 –", "아뜰리에 AX", "독립 AX 프로젝트 랩", "#atelier"]]
 
 };
 function ExecSummary() {
   return (/*#__PURE__*/
     React.createElement("div", { className: "exs reveal", "aria-labelledby": "exs-h" }, /*#__PURE__*/
+    React.createElement("div", { className: "exs__top" }, /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
     React.createElement("p", { className: "exs__k font-ko" }, "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC694\uC57D"), /*#__PURE__*/
     React.createElement("h2", { id: "exs-h", className: "exs__lead font-ko" }, EXEC.lead.map((x) => /*#__PURE__*/React.createElement("span", { key: x }, x))), /*#__PURE__*/
-    React.createElement("p", { className: "exs__sub font-ko" }, EXEC.sub), /*#__PURE__*/
-    React.createElement("p", { className: "exs__id font-ko" }, EXEC.id), /*#__PURE__*/
-    React.createElement("ol", { className: "exs__kpi" },
-    EXEC.kpi.map(([n, u, t, c, href]) => /*#__PURE__*/
-    React.createElement("li", { key: t }, /*#__PURE__*/React.createElement("a", { href: href }, /*#__PURE__*/React.createElement("b", { className: "font-serif" }, n, /*#__PURE__*/React.createElement("small", { className: "font-ko" }, u)), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, t), /*#__PURE__*/React.createElement("em", { className: "font-ko" }, c)))
-    )
+    React.createElement("p", { className: "exs__sub font-ko" }, EXEC.sub)
+    ), /*#__PURE__*/
+    React.createElement("figure", { className: "exs__photo" }, /*#__PURE__*/React.createElement(Pic, { name: "profile-main", fallback: "images/profile-main-700.jpg", sizes: "(max-width: 760px) 40vw, 300px", alt: "\uAE40\uC720\uBE48 \uACF5\uC2DD \uD504\uB85C\uD544 \uC0AC\uC9C4", width: "1086", height: "1448", loading: "lazy" }))
     ), /*#__PURE__*/
     React.createElement("div", { className: "exs__pil" },
     EXEC.pillars.map((p) => /*#__PURE__*/
@@ -807,46 +796,34 @@ function Casebook() {
 function CategoryHub() {
   const ref = useReveal();
   return (/*#__PURE__*/
-    React.createElement("section", { id: "hub", ref: ref, className: "hub", "aria-labelledby": "hub-h" }, /*#__PURE__*/
+    React.createElement("section", { id: "hub", ref: ref, className: "hub", "aria-labelledby": "exs-h" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement(ExecSummary, null), /*#__PURE__*/
-    React.createElement("header", { className: "hub__head reveal" }, /*#__PURE__*/
-    React.createElement("h2", { id: "hub-h", className: "font-ko" }, "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC5EC\uC12F \uBD84\uC57C"), /*#__PURE__*/
-    React.createElement("a", { href: "brief.html", "data-mode-go": "brief", className: "hub__brief font-ko" }, "\uAC04\uACB0 \uBAA8\uB4DC\uB85C \uBCF4\uAE30 ", /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, "\u2192"))
+    React.createElement("figure", { className: "creed reveal" }, /*#__PURE__*/
+    React.createElement("blockquote", { className: "font-myeongjo" }, /*#__PURE__*/React.createElement("span", null, "AI\uAC00 \uB2F5\uC744 \uB9CC\uB4DC\uB294 \uC2DC\uB300,"), " ", /*#__PURE__*/React.createElement("span", null, "\uBB34\uC5C7\uC744 \uBB3C\uC744\uC9C0 \uACB0\uC815\uD558\uB294 \uC0AC\uB78C\uC774 \uB418\uACA0\uC2B5\uB2C8\uB2E4.")), /*#__PURE__*/
+    React.createElement("figcaption", { className: "font-ko" }, /*#__PURE__*/React.createElement("b", null, "\uC2E4\uD589\uC740 \uAE30\uC220\uB85C, \uBC29\uD5A5\uC740 \uD310\uB2E8\uC73C\uB85C."), /*#__PURE__*/React.createElement("a", { href: "cases.html#quality" }, "\uBC95\uB960 AI \uACF5\uAC1C \uC2DC\uC5F0 \u2014 \uADFC\uAC70 \uC704\uCE58 \xB7 \uC815\uD569\uC131 \uADDC\uCE59 R1\u2013R8\uB85C \uAC80\uC99D ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })))
     ), /*#__PURE__*/
-    React.createElement("ol", { className: "hub__grid reveal" },
-    HUB.map((c, i) => /*#__PURE__*/
-    React.createElement("li", { key: c.n, style: { "--i": i } }, /*#__PURE__*/
-    React.createElement("a", { href: c.href }, /*#__PURE__*/
-    React.createElement("span", { className: "hub__n font-serif" }, c.n), /*#__PURE__*/
-    React.createElement("b", { className: "font-ko" }, c.t), /*#__PURE__*/
-    React.createElement("span", { className: "hub__d font-ko" }, c.d), /*#__PURE__*/
-    React.createElement("em", { className: "font-ko" }, c.p)
+    React.createElement("div", { className: "hub__news reveal", id: "press" }, /*#__PURE__*/
+    React.createElement("h2", { className: "hub__news-k font-ko" }, "\uC5B8\uB860 \uBCF4\uB3C4 \xB7 \uACF5\uC801 \uAC80\uC99D"), /*#__PURE__*/
+    React.createElement("ol", null,
+    PRESS.map((x) => /*#__PURE__*/
+    React.createElement("li", { key: x.k }, /*#__PURE__*/
+    React.createElement("a", { href: x.href }, /*#__PURE__*/
+    React.createElement("span", { className: "hub__news-img" }, /*#__PURE__*/React.createElement("img", { src: x.img, alt: "", loading: "lazy", decoding: "async", style: { objectPosition: x.pos } })), /*#__PURE__*/
+    React.createElement("span", { className: "hub__news-txt" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, x.k, " \xB7 ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, x.d)), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, x.t))
+    )
     )
     )
     )
     ), /*#__PURE__*/
     React.createElement("div", { className: "hub__honors reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "hub__news-k font-ko" }, "\uC218\uC0C1 \xB7 \uC120\uC815"), /*#__PURE__*/
+    React.createElement("h2", { className: "hub__news-k font-ko" }, "\uC218\uC0C1 \xB7 \uC120\uC815"), /*#__PURE__*/
     React.createElement("ol", null,
     HONORS.map((h) => /*#__PURE__*/
     React.createElement("li", { key: h.t }, /*#__PURE__*/
     React.createElement("a", { href: h.href }, /*#__PURE__*/
     React.createElement("i", { className: "hub__laurel" }, LAUREL), /*#__PURE__*/
     React.createElement("span", null, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, h.y), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, h.by), /*#__PURE__*/React.createElement("span", { className: "font-ko" }, h.t), /*#__PURE__*/React.createElement("em", { className: "font-ko" }, h.k))
-    )
-    )
-    )
-    )
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "hub__news reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "hub__news-k font-ko" }, "\uCD5C\uADFC \uC18C\uC2DD"), /*#__PURE__*/
-    React.createElement("ol", null,
-    NEWS.map((x) => /*#__PURE__*/
-    React.createElement("li", { key: x.k }, /*#__PURE__*/
-    React.createElement("a", { href: x.href }, /*#__PURE__*/
-    React.createElement("span", { className: "hub__news-img" }, /*#__PURE__*/React.createElement("img", { src: x.img, alt: "", loading: "lazy", decoding: "async", style: { objectPosition: x.pos } })), /*#__PURE__*/
-    React.createElement("span", { className: "hub__news-txt" }, /*#__PURE__*/React.createElement("small", { className: "font-sans" }, x.k, " \xB7 ", /*#__PURE__*/React.createElement("span", { className: "font-ko" }, x.d)), /*#__PURE__*/React.createElement("b", { className: "font-ko" }, x.t))
     )
     )
     )
@@ -920,7 +897,7 @@ function Ledger() {
   /* 작업 목록(EDITIONS)에서 바로 센다 — 항목을 더하거나 빼도 숫자가 어긋나지 않게 */
   const facts = [
   [String(EDITIONS.length), "결과물"], [String(EDITIONS.filter((e) => /배포 완료|사내 운영/.test(e.status)).length), "배포 · 사내 운영"],
-  ["4", "AI · 데이터 전문교육"], ["3", "수상 · 표창"]];
+  ["4", "AI · 데이터 전문교육"], [String(HONORS.length), "수상 · 선정"]];
 
   return (/*#__PURE__*/
     React.createElement("section", { id: "glance", ref: ref, className: "ledger glance", "aria-labelledby": "glance-title" }, /*#__PURE__*/
@@ -1221,26 +1198,14 @@ const CREDS = [
 
 
 
-const CASES = [
-{ n: "01", title: "감정평가사 필드워크", tag: "3D 실지조사 시뮬레이션", feature: true,
-  manual: "실지조사 절차와 감정평가·공간정보 관련 조문, 지목 28종을 교재로 읽고 외우던 학습.",
-  auto: "3D로 옮긴 서울을 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 직접 수행하고, 조문 카드와 지목을 장소에서 수집.",
-  judge: "어떤 절차를 어떤 순서로 밟아야 평가가 성립하는지, 어느 조문을 어느 현장에 붙여야 기억되는지는 감정평가 실무를 알아야 설계할 수 있습니다." },
-{ n: "02", title: "업무 메일 우선순위 분류", tag: "업무도구 연동 · 1차 분류",
-  manual: "담당자가 메일함을 직접 확인하며 사안의 우선순위를 판단하던 업무.",
-  auto: "메일이 들어오면 자동으로 모아 급한 순서대로 1차 분류.",
-  judge: "무엇을 리스크로 볼지 정하는 건 결국 사람 몫이고, 그 기준은 법무 감각에서 나옵니다." }];
-
-
 function Composite() {
   const ref = useReveal();
-  const bandRef = useReveal();
   return (/*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
     React.createElement("section", { id: "composite", ref: ref, style: { position: "relative", padding: "clamp(80px,12vw,150px) 0 clamp(80px,10vw,120px)" } }, /*#__PURE__*/
     React.createElement("div", { className: "speckle", style: { opacity: .2 } }), /*#__PURE__*/
     React.createElement("div", { className: "wrap", style: { position: "relative", zIndex: 1 } }, /*#__PURE__*/
-    React.createElement(SectionHead, { no: "02 \uC5ED\uB7C9 \uAD6C\uC870", ko: "\uC5EC\uC12F \uCD95\uC73C\uB85C \uBCF4\uB294 \uC5ED\uB7C9 \uC9C0\uB3C4", en: "Six-Axis Capability Map",
+    React.createElement(SectionHead, { no: "\uC5ED\uB7C9 \uAD6C\uC870", ko: "\uC5EC\uC12F \uCD95\uC73C\uB85C \uBCF4\uB294 \uC5ED\uB7C9 \uC9C0\uB3C4", en: "Six-Axis Capability Map",
       lead: "\uAF2D\uC9D3\uC810\uC744 \uACE0\uB974\uBA74 \uD575\uC2EC \uD55C \uC904 \xB7 \uB300\uD45C \uC2E4\uC801 2\uAC1C \xB7 \uAD00\uB828 \uC790\uACA9\uACFC \uAD50\uC721\uB9CC \uBCF4\uC785\uB2C8\uB2E4." }), /*#__PURE__*/
     React.createElement(HexMap, null), /*#__PURE__*/
 
@@ -1288,56 +1253,6 @@ function Composite() {
     )
 
     )
-    ), /*#__PURE__*/
-
-    React.createElement("section", { className: "whyc", ref: bandRef }, /*#__PURE__*/
-    React.createElement("div", { className: "wrap" }, /*#__PURE__*/
-    React.createElement("div", { className: "menu-rule reveal", style: { marginBottom: 26 } }, /*#__PURE__*/React.createElement("i", null)), /*#__PURE__*/
-    React.createElement("p", { className: "whyc__k font-ko reveal" }, "\uC804\uB7B5 \uD310\uB2E8\uC758 \uAE30\uB85D"), /*#__PURE__*/
-
-    React.createElement("h2", { className: "whyc__lead font-myeongjo reveal" }, "AI\uAC00 \uB2F5\uC744 \uB9CC\uB4DC\uB294 \uC2DC\uB300,", /*#__PURE__*/
-    React.createElement("br", null), /*#__PURE__*/
-    React.createElement("em", null, "\uBB34\uC5C7\uC744 \uBB3C\uC744\uC9C0 \uACB0\uC815\uD558\uB294 \uC0AC\uB78C\uC774 \uB418\uACA0\uC2B5\uB2C8\uB2E4.")
-    ), /*#__PURE__*/
-    React.createElement("p", { className: "whyc__en font-myeongjo reveal" }, "\uC2E4\uD589\uC740 \uAE30\uC220\uB85C, \uBC29\uD5A5\uC740 \uD310\uB2E8\uC73C\uB85C."), /*#__PURE__*/
-
-    React.createElement("p", { className: "whyc__intro font-ko reveal" }, "\uC2DC\uC2A4\uD15C\uC740 \uBD84\uC11D\uACFC \uC2E4\uD589\uC744 \uB3D5\uC2B5\uB2C8\uB2E4. \uADF8\uB7EC\uB098 \uACB0\uACFC\uAC00 \uD070 \uACB0\uC815 \u2014 \uBB34\uC5C7\uC744 \uBB38\uC81C\uB85C \uC0BC\uC744\uC9C0, \uC774\uD574\uAD00\uACC4\uAC00 \uBD80\uB52A\uCE60 \uB54C \uBB34\uC5C7\uC744 \uC55E\uC138\uC6B8\uC9C0, \uC5B4\uB5A4 \uC704\uD5D8\uC744 \uBC1B\uC544\uB4E4\uC77C\uC9C0 \u2014 \uC740 \uADF8 \uACB0\uC815\uC5D0 \uCC45\uC784\uC9C0\uB294 \uC0AC\uB78C\uC774 \uB0B4\uB9BD\uB2C8\uB2E4. \uC9C1\uC811 \uB9CC\uB4E0 \uB450 \uC2DC\uC2A4\uD15C\uC5D0\uC11C \uADF8 \uACBD\uACC4\uAC00 \uC5B4\uB514\uC778\uC9C0 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4."
-
-
-    ), /*#__PURE__*/
-
-    React.createElement("div", { className: "wcases" },
-    CASES.map((c, i) => /*#__PURE__*/
-    React.createElement("article", { key: c.n, className: "wcase reveal" + (c.feature ? " wcase--feature" : ""), style: { transitionDelay: `${i * 80}ms` } }, /*#__PURE__*/
-    React.createElement("div", { className: "wcase__head" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__n font-serif" }, "\uC0AC\uB840 ", c.n), /*#__PURE__*/
-    React.createElement("h3", { className: "wcase__t font-ko" }, c.title),
-    c.feature && /*#__PURE__*/React.createElement("span", { className: "wcase__badge font-sans" }, "\uB300\uD45C \xB7 \uAC10\uC815\uD3C9\uAC00"), /*#__PURE__*/
-    React.createElement("span", { className: "wcase__tag font-sans" }, c.tag)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "wcase__flow" }, /*#__PURE__*/
-    React.createElement("div", { className: "wcase__cell" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-ko" }, "\uAE30\uC874 \uBC29\uC2DD"), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko" }, c.manual)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "wcase__cell wcase__cell--auto" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-ko" }, "AI \uC801\uC6A9"), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko" }, c.auto)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "wcase__cell wcase__cell--judge" }, /*#__PURE__*/
-    React.createElement("span", { className: "wcase__lbl font-ko" }, "\uC804\uB7B5 \uD310\uB2E8"), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko" }, c.judge)
-    )
-    ),
-    c.feature && /*#__PURE__*/React.createElement(FieldworkStrip, null)
-    )
-    )
-    ), /*#__PURE__*/
-
-    React.createElement("p", { className: "whyc__closesub font-ko reveal" }, "\uB450 \uACBD\uC6B0 \uBAA8\uB450 \uB3C4\uAD6C\uAC00 \uB9E1\uC740 \uC77C\uC740 \uBE68\uB77C\uC84C\uACE0, \uAE30\uC900\uC744 \uC815\uD558\uB294 \uC77C\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uB0A8\uC558\uC2B5\uB2C8\uB2E4. \uADF8 \uAE30\uC900\uC744 \uC138\uC6B0\uACE0 \uC2E4\uD589\uAE4C\uC9C0 \uC62E\uAE30\uB294 \uAC83\uC774 \uC81C \uC77C\uC785\uB2C8\uB2E4."
-
-    )
-    )
     )
     ));
 
@@ -1352,26 +1267,8 @@ const FIELDWORK_SHOTS = [
 
 const FIELDWORK_ITEMS = ["실지조사 5단계", "조문 카드 24장", "지목 도감 28종", "실무 퀴즈 · 기출"];
 
-function FieldworkStrip() {
+function FieldworkShots() {
   return (/*#__PURE__*/
-    React.createElement("div", { className: "fw reveal" }, /*#__PURE__*/
-    React.createElement("div", { className: "fw__head" }, /*#__PURE__*/
-    React.createElement("div", null, /*#__PURE__*/
-    React.createElement("p", { className: "eyebrow fw__eyebrow font-ko" }, "\uC9C1\uC811 \uB9CC\uB4E0 \uAC83\uC744 \uC9C1\uC811 \uD574 \uBCF4\uAE30"), /*#__PURE__*/
-    React.createElement("h3", { className: "fw__title font-ko" }, "\uC77D\uB294 \uB300\uC2E0 \uAC78\uC5B4\uC11C \uC775\uD788\uB294 \uAC10\uC815\uD3C9\uAC00 \uD544\uB4DC\uC6CC\uD06C"), /*#__PURE__*/
-    React.createElement("p", { className: "fw__sub font-ko" }, "\uAC10\uC815\uD3C9\uAC00 \uC2E4\uBB34\uB97C \uADF8\uB300\uB85C \uC62E\uACBC\uC2B5\uB2C8\uB2E4. \uC808\uCC28\uB97C \uC124\uBA85\uD558\uB294 \uB300\uC2E0 \uC808\uCC28\uB97C \uAC77\uAC8C \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4."
-
-    )
-    ), /*#__PURE__*/
-    React.createElement("a", { className: "fw__cta font-sans", href: "https://appraiser-fieldwork.vercel.app/", target: "_blank", rel: "noopener noreferrer" }, "\uC9C0\uAE08 \uCCB4\uD5D8\uD558\uAE30 ", /*#__PURE__*/
-    React.createElement(ArrowUpRight, { size: 16 })
-    )
-    ), /*#__PURE__*/
-
-    React.createElement("div", { className: "fw__items font-sans" },
-    FIELDWORK_ITEMS.map((t) => /*#__PURE__*/React.createElement("span", { key: t }, t))
-    ), /*#__PURE__*/
-
     React.createElement("div", { className: "fw__grid" },
     FIELDWORK_SHOTS.map((s) => /*#__PURE__*/
     React.createElement("a", { key: s.img, className: "fw__shot", href: "https://appraiser-fieldwork.vercel.app/", target: "_blank", rel: "noopener noreferrer" }, /*#__PURE__*/
@@ -1381,7 +1278,6 @@ function FieldworkStrip() {
       width: "700", height: "359", loading: "lazy" }), /*#__PURE__*/
     React.createElement("span", { className: "fw__label font-ko" }, s.label), /*#__PURE__*/
     React.createElement("span", { className: "fw__cap font-ko" }, s.cap)
-    )
     )
     )
     ));
@@ -1662,7 +1558,7 @@ function Trajectory() {
   return (/*#__PURE__*/
     React.createElement("section", { id: "trajectory", ref: ref, style: { position: "relative", padding: "clamp(80px,12vw,150px) 0" } }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
-    React.createElement(SectionHead, { no: "06 \uC131\uC7A5 \uACBD\uB85C", ko: "\uC5B4\uB514\uB85C \uC131\uC7A5\uD558\uACE0 \uC788\uB294\uAC00", en: "Development Trajectory",
+    React.createElement(SectionHead, { no: "\uC131\uC7A5 \uACBD\uB85C", ko: "\uC5B4\uB514\uB85C \uC131\uC7A5\uD558\uACE0 \uC788\uB294\uAC00", en: "Development Trajectory",
       lead: "\uC5F0\uB300\uC21C \uBAA9\uB85D\uBCF4\uB2E4 \uBA3C\uC800, \uB2E4\uB8E8\uB294 \uBB38\uC81C\uAC00 \uC5B4\uB5BB\uAC8C \uCEE4\uC838 \uC654\uB294\uC9C0 \uBD05\uB2C8\uB2E4. \uC2DC\uAE30\uB294 \uC11C\uB85C \uACB9\uCE69\uB2C8\uB2E4 \u2014 \uC544\uB798 \uB2E8\uACC4\uB294 \uC21C\uC11C\uAC00 \uC544\uB2C8\uB77C \uBB38\uC81C\uC758 \uBCF5\uC7A1\uB3C4\uC785\uB2C8\uB2E4." }), /*#__PURE__*/
     React.createElement(GrowthPath, null), /*#__PURE__*/
 
@@ -1739,7 +1635,7 @@ const EDITIONS = [
   status: "Vercel 배포 완료", cta: "필드워크 체험", url: "https://appraiser-fieldwork.vercel.app/", tags: ["Three.js · WebGL", "실지조사 5단계", "조문 24 · 지목 28"],
   point: "법조문을 글이 아니라 장소로 기억하게 만드는 것이 설계의 목표 — 서울의 실제 시간과 햇빛 아래에서 조사 절차를 몸으로 익힌다." },
 { n: "17", color: "var(--apple)", Icon: Cpu, title: "AX 컨설팅 스튜디오 · 에이전트 관제\nAtelier AX",
-  desc: "개인사업자로 운영하는 독립 AX 컨설팅 스튜디오 아뜰리에 AX의 자사 시연 제품. AI 직원에게 업무를 배정하고, 실행 과정을 실시간으로 관찰하고, 산출물을 검증·승인하는 관제 대시보드. 라이브·업무·승인·인력·성과 5개 화면에서 도구 호출(웹 검색·파일 수정·코드 실행)과 하위 에이전트 위임·업무 인계, 정책 차단, 결재 대기를 사람이 일하는 사무실처럼 보여 준다. 서버 없이 브라우저 안에서만 도는 공개 시연 모드를 함께 제공. 2.0에서는 아이디어를 설명하면 AI 팀(기획·디자인·개발·검수)이 6단계로 일하는 과정을 쉬운 말로 보여 주고 범위·설계·검토·공개 4곳에서 사용자 승인을 받는 ‘프로젝트 스튜디오’를 더했다.",
+  desc: "독립 AX 프로젝트 랩 아뜰리에 AX의 시연 제품. AI 직원에게 업무를 배정하고, 실행 과정을 실시간으로 관찰하고, 산출물을 검증·승인하는 관제 대시보드. 라이브·업무·승인·인력·성과 5개 화면에서 도구 호출(웹 검색·파일 수정·코드 실행)과 하위 에이전트 위임·업무 인계, 정책 차단, 결재 대기를 사람이 일하는 사무실처럼 보여 준다. 서버 없이 브라우저 안에서만 도는 공개 시연 모드를 함께 제공. 2.0에서는 아이디어를 설명하면 AI 팀(기획·디자인·개발·검수)이 6단계로 일하는 과정을 쉬운 말로 보여 주고 범위·설계·검토·공개 4곳에서 사용자 승인을 받는 ‘프로젝트 스튜디오’를 더했다.",
   status: "Vercel 배포 완료", cta: "관제 화면 보기", url: "https://atelier-ax.vercel.app/performance/", tags: ["AI Agent 관제", "프로젝트 스튜디오", "승인 워크플로"],
   group: "everyday-tools", origin: "independent", usage: "personal", point: "에이전트가 한 일을 사람이 검증·승인해야 끝나는 구조 — 시연 모드의 가상 활동은 실제 성과 지표에 합산하지 않는다." },
 { n: "12", color: "var(--sky)", Icon: LayoutGrid, title: "국민용 국정 브리핑\n국정 상황판",
@@ -2037,9 +1933,9 @@ function AtelierSection() {
     React.createElement("section", { id: "atelier", ref: ref, className: "atl", "aria-labelledby": "atl-h" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "atl__head reveal" }, /*#__PURE__*/
-    React.createElement("p", { className: "atl__k font-ko" }, /*#__PURE__*/React.createElement("span", { className: "atl__badge" }, "\uAC1C\uC778\uC0AC\uC5C5"), " \uC9C1\uC811 \uC6B4\uC601\uD558\uB294 AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624"), /*#__PURE__*/
+    React.createElement("p", { className: "atl__k font-ko" }, "\uB3C5\uB9BD AX \uD504\uB85C\uC81D\uD2B8 \uB7A9"), /*#__PURE__*/
     React.createElement("h2", { id: "atl-h", className: "atl__t font-ko" }, "\uC544\uB730\uB9AC\uC5D0 AX \u2014 \uC5C5\uBB34\uB97C \uB2E4\uC2DC \uC124\uACC4\uD558\uACE0,", /*#__PURE__*/React.createElement("br", null), "\uC791\uB3D9\uD558\uB294 AI\uAE4C\uC9C0."), /*#__PURE__*/
-    React.createElement("p", { className: "atl__lead font-ko" }, "2026\uB144 \uC11C\uC6B8\uC5D0\uC11C \uAC1C\uC778\uC0AC\uC5C5\uC790\uB85C \uCD9C\uBC94\uD55C 1\uC778 AX \uCEE8\uC124\uD305 \uC2A4\uD29C\uB514\uC624\uC758 \uB300\uD45C\uC785\uB2C8\uB2E4. \uAE30\uC5C5\uC758 \uC5C5\uBB34\uB97C \uC9C4\uB2E8\uD558\uACE0, AI\uC640 \uC790\uB3D9\uD654\uB97C \uACB0\uD569\uD574 \uC2E4\uC81C\uB85C \uC6B4\uC601\uD560 \uC218 \uC788\uB294 \uC2DC\uC2A4\uD15C\uC73C\uB85C \uAD6C\uD604\uD569\uB2C8\uB2E4."), /*#__PURE__*/
+    React.createElement("p", { className: "atl__lead font-ko" }, "2026\uB144 \uC11C\uC6B8\uC5D0\uC11C \uC2DC\uC791\uD55C \uB3C5\uB9BD AX \uD504\uB85C\uC81D\uD2B8 \uB7A9\uC785\uB2C8\uB2E4. \uC5C5\uBB34\uB97C \uC9C4\uB2E8\uD558\uACE0, AI\uC640 \uC790\uB3D9\uD654\uB97C \uACB0\uD569\uD574 \uC2E4\uC81C\uB85C \uC6B4\uC601\uD560 \uC218 \uC788\uB294 \uC2DC\uC2A4\uD15C\uC73C\uB85C \uAD6C\uD604\uD569\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("p", { className: "atl__motto font-myeongjo" }, "\u201C\uAE30\uD68D\uD55C \uC0AC\uB78C\uC774 \uB9CC\uB4E4\uACE0, \uB9CC\uB4E0 \uC0AC\uB78C\uC774 \uC124\uBA85\uD569\uB2C8\uB2E4.\u201D")
     ), /*#__PURE__*/
     React.createElement("div", { className: "atl__grid" }, /*#__PURE__*/
@@ -2107,7 +2003,7 @@ function AXCommand() {
     React.createElement("section", { id: "ax-desk", className: "axc axc--brief", "aria-labelledby": "axc-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap axc__wrap" }, /*#__PURE__*/
     React.createElement("header", { className: "axc__mast" }, /*#__PURE__*/
-    React.createElement("p", { className: "axc__k font-ko" }, "03 \uBC95\uB960 AI \uC804\uD658 \xB7 AX"), /*#__PURE__*/
+    React.createElement("p", { className: "axc__k font-ko" }, "\uBC95\uB960 AI \uC804\uD658 \xB7 AX"), /*#__PURE__*/
     React.createElement("h2", { id: "axc-title", className: "axc__title" }, /*#__PURE__*/React.createElement("span", { className: "font-ko" }, "\uBC18\uBCF5\uC740 \uD504\uB85C\uADF8\uB7A8\uC5D0, \uD310\uB2E8\uC740 \uC0AC\uB78C\uC5D0\uAC8C \u2014", /*#__PURE__*/React.createElement("br", null), "\uC5C5\uBB34\uC758 \uAD6C\uC870\uB97C \uBC14\uAFB8\uB294 AX")), /*#__PURE__*/
     React.createElement("div", { className: "axc__lead font-ko" }, /*#__PURE__*/
     React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "\uC2E4\uBB34 AX 3\uC885 \uACF5\uC2DD \uB3C4\uC785 \xB7 \uACF5\uAC1C \uC2DC\uC5F0 4\uC885 \xB7 \uBC94\uC6A9 \uD655\uC7A5 3\uC885."), " \uBC95\uB960 \uC2E4\uBB34\uC758 \uBC18\uBCF5 \uB300\uC870\uB294 \uD504\uB85C\uADF8\uB7A8\uC774 \uB9E1\uACE0, \uD310\uB2E8\uC740 \uB2F4\uB2F9\uC790\uC5D0\uAC8C \uB0A8\uAE30\uB294 \uBC29\uD5A5\uC73C\uB85C \uC5C5\uBB34 \uAD6C\uC870\uB97C \uBC14\uAFE8\uC2B5\uB2C8\uB2E4.")
@@ -3022,7 +2918,7 @@ function ArtifactsSection() {
   return (/*#__PURE__*/
     React.createElement("section", { id: "artifacts", ref: ref, className: "arts", "aria-labelledby": "arts-title" }, /*#__PURE__*/
     React.createElement("div", { className: "wrap" }, /*#__PURE__*/
-    React.createElement(SectionHead, { no: "05 \uC9C1\uC811 \uB9CC\uB4E0 \uB3C4\uAD6C", ko: "\uD544\uC694\uD55C \uB3C4\uAD6C\uB294 \uC9C1\uC811 \uB9CC\uB4E4\uACE0, \uC2E4\uC81C\uB85C \uC0AC\uC6A9\uD569\uB2C8\uB2E4", en: "Selected Works \xB7 Four Independent Products" }), /*#__PURE__*/
+    React.createElement(SectionHead, { no: "\uC9C1\uC811 \uB9CC\uB4E0 \uB3C4\uAD6C", ko: "\uD544\uC694\uD55C \uB3C4\uAD6C\uB294 \uC9C1\uC811 \uB9CC\uB4E4\uACE0, \uC2E4\uC81C\uB85C \uC0AC\uC6A9\uD569\uB2C8\uB2E4", en: "Selected Works \xB7 Four Independent Products" }), /*#__PURE__*/
     React.createElement("div", { id: "tools", className: "arts__intro reveal" }, /*#__PURE__*/
     React.createElement("p", { className: "arts__lead font-ko", id: "arts-title" }, "\uD63C\uC790 \uB05D\uAE4C\uC9C0 \uB9CC\uB4E4\uC5B4 \uBC30\uD3EC\uD55C ", /*#__PURE__*/React.createElement("b", null, "\uAC1C\uC778 \uC81C\uD488"), " 4\uC885 \u2014 \uD68C\uC0AC \uC2DC\uC2A4\uD15C\uC774 \uC544\uB2D9\uB2C8\uB2E4."), /*#__PURE__*/
     React.createElement("p", { className: "wk__hint font-sans", "aria-hidden": "true" }, "\uCE74\uB4DC\uB97C \uACE0\uB974\uBA74 \uC544\uB798\uC5D0 \uD3BC\uCCD0\uC9D1\uB2C8\uB2E4")
@@ -3070,8 +2966,8 @@ const POLICY = [
   { t: "성평등가족부 〈제4차 성평등 언박싱 토크〉", d: "2026. 11. 25 · 서울시립대", what: "장관과 청년이 마주 앉은 자리에서 청년 세대의 시각을 보탰다.", kind: "토크 참여", href: "career.html#cv-gender-unboxing" }]
 },
 { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
-  { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
   { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과의 의제를 세우고 위원회 운영을 맡고 있다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
+  { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
   { t: "국토교통부 제5기 2030 청년자문위원", d: "제5기", what: "청년의 시각으로 국토 · 주거 정책 자문의 한 자리를 맡았다.", kind: "자문위원" },
   { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정의 현장과 청년 정책 과제에 의견을 모으고 제안을 보탰다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" }]
 },
@@ -3364,141 +3260,6 @@ function Lectures() {
 
 }
 
-/* ============================================================ ABOUT — 스크롤 스토리
- * 섹션이 화면에 고정된 동안 스크롤 진행도(0→1)에 따라 문장이 한 줄씩 켜지고,
- * 오른쪽 사진이 프로필 → 발표 → 청년의날 순으로 바뀐다. 좁은 화면·모션 최소화 환경에서는 일반 배치. */
-/* 소개 — 서술 문단 대신 [문제 → 설계] 한 줄 + 실적 배지 + 구분 라벨 */
-const ABOUT_SCAN = [
-["반복 송무 → 법률 AX 3종 · 업무 자동화", "공식 도입", "actual"],
-["필요한 도구 → 직접 만들어 배포(집캐치 · Trial Brief · 범용 AX)", "공개 배포", "demo"],
-["현장의 문제 → 국민 대토론회 정책 제안 · 발표", "자산분과 1위", "actual"]];
-
-const STORY_LINES = ["조직에서 반복되는 문제를 찾고,", "기술로 풀 수 있는 부분을", "시스템으로 옮깁니다."];
-const STORY_SHOTS = [
-{ name: "profile-main", src: "images/profile-main-450.jpg", srcSet: "images/profile-main-450.jpg 450w, images/profile-main-700.jpg 700w, images/profile-main.jpg 1086w",
-  alt: "김유빈 공식 프로필 사진", chip: "공식 프로필", cap: "김유빈" },
-{ name: "ssafy-presentation", src: "images/ssafy-presentation-700.jpg", srcSet: "images/ssafy-presentation-500.jpg 500w, images/ssafy-presentation-700.jpg 700w, images/ssafy-presentation.jpg 1016w",
-  alt: "김유빈 활동 기록 — 삼성청년SW·AI아카데미(SSAFY) 13기 프로젝트 발표", chip: "SSAFY 13기", cap: "프로젝트 아키텍처 발표" },
-{ name: "youth-day-selfie", src: "images/youth-day-selfie-600.jpg", pos: "30% 50%",
-  alt: "김유빈 — 2026 청년의날 기념행사에서 대통령과 함께한 셀프 촬영", chip: "청년의날 2026", cap: "청와대 청년의날 — 대통령과 함께" }];
-
-
-/* 소개 — 한 편의 다큐멘터리처럼. 진행도 --p(0~1) 하나로 세 장면이 이어진다.
- * 다음 사진은 액자 안에서 옆으로 열리며(가면을 transform 으로 — clip-path 없음) 들어오고,
- * 앞 사진은 카메라가 지나가듯 커지며 반대쪽으로 밀려난다. 글은 같은 진행도로 함께 움직인다.
- * 넓은 화면: 섹션이 고정된 동안 진행 · 좁은 화면: 액자가 화면을 지나가는 동안 진행 */
-function About() {
-  const ref = React.useRef(null);
-  const frameRef = React.useRef(null);
-  const mediaRef = React.useRef(null);
-  const [stage, setStage] = React.useState({ lines: 0, body: false });
-  /* 화면 높이가 낮으면(노트북 · 창 줄임) 고정 장면 아래가 잘린다 — 내용이 화면에 다 들어가지 않으면 고정을 풀고 보통 흐름으로 */
-  const [flow, setFlow] = React.useState(false);
-  const flowRef = React.useRef(false);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const grid = el.querySelector(".story__grid");
-      const nav = document.querySelector("header.hnav");
-      const f = !!grid && window.innerWidth > 900 && grid.offsetHeight + (nav ? nav.offsetHeight : 80) + 32 > window.innerHeight;
-      if (f !== flowRef.current) {flowRef.current = f;setFlow(f);window.dispatchEvent(new Event("scroll"));}
-    };
-    measure();
-    const t = setTimeout(measure, 1200);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    window.addEventListener("resize", measure, { passive: true });
-    return () => {clearTimeout(t);window.removeEventListener("resize", measure);};
-  }, []);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const wide = window.matchMedia("(min-width: 901px)");
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-    const on = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        let p = 1;
-        if (!calm.matches && !flowRef.current) {
-          const vh = window.innerHeight;
-          if (wide.matches) {
-            const r = el.getBoundingClientRect(),span = r.height - vh;
-            p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-          } else if (frameRef.current) {
-            const f = frameRef.current.getBoundingClientRect();
-            p = Math.min(1, Math.max(0, (vh * 0.9 - f.top) / (vh * 0.9)));
-          }
-        }
-        if (mediaRef.current) mediaRef.current.style.setProperty("--p", p.toFixed(4)); /* 사진 쪽에만 — 섹션 전체 재계산을 피한다 */
-        let lines = 0;
-        for (let i = 0; i < STORY_LINES.length; i++) if (p >= 0.04 + i * 0.12) lines = i + 1;
-        const body = p >= 0.42;
-        setStage((st) => st.lines === lines && st.body === body ? st : { lines, body });
-      });
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on, { passive: true });
-    return () => {window.removeEventListener("scroll", on);window.removeEventListener("resize", on);cancelAnimationFrame(raf);};
-  }, []);
-  const lineOn = (i) => i < stage.lines;
-  /* 장면 i 의 들어옴(--in)·나감(--out) — 앞 장면의 나감이 곧 다음 장면의 들어옴 */
-  const io = (i) => ({ "--in": i === 0 ? "1" : `var(--u${i})`, "--out": i === STORY_SHOTS.length - 1 ? "0" : `var(--u${i + 1})` });
-
-  return (/*#__PURE__*/
-    React.createElement("section", { id: "about", ref: ref, className: "story" + (flow ? " story--flow" : "") }, /*#__PURE__*/
-    React.createElement("div", { className: "story__sticky" }, /*#__PURE__*/
-    React.createElement("div", { className: "wrap story__grid" }, /*#__PURE__*/
-    React.createElement("div", { className: "story__copy" }, /*#__PURE__*/
-    React.createElement("p", { className: "sh__no font-ko" }, "01 \uC18C\uAC1C"), /*#__PURE__*/
-    React.createElement("h3", { className: "story__lead font-myeongjo" },
-    STORY_LINES.map((l, i) => /*#__PURE__*/React.createElement("span", { key: l, className: "story__line" + (lineOn(i) ? " on" : "") }, l))
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "story__body" + (stage.body ? " on" : "") }, /*#__PURE__*/
-    React.createElement("ul", { className: "scan font-ko", "aria-label": "\uD55C\uB208\uC5D0 \uBCF4\uB294 \uC18C\uAC1C" },
-    ABOUT_SCAN.map(([line, badge, kind]) => /*#__PURE__*/
-    React.createElement("li", { key: line }, /*#__PURE__*/React.createElement("b", null, line), /*#__PURE__*/React.createElement("span", { className: "scan__badge" }, badge), /*#__PURE__*/React.createElement("i", { className: "cx__kind cx__kind--" + kind }, CASE_KIND[kind]))
-    )
-    ), /*#__PURE__*/
-    React.createElement("p", { className: "signature font-script", "aria-hidden": "true" }, "Yubin Kim"), /*#__PURE__*/
-    React.createElement("p", { className: "story__addr font-ko" }, /*#__PURE__*/React.createElement(MapPin, { size: 15 }), " \uC11C\uC6B8"), /*#__PURE__*/
-    React.createElement("div", { className: "story__links" }, /*#__PURE__*/
-    React.createElement("a", { href: "career.html", className: "btn" }, "\uACBD\uB825 \uC0C1\uC138 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 15 })), /*#__PURE__*/
-    React.createElement("a", { href: "gallery.html", className: "btn btn--ghost" }, "\uD65C\uB3D9 \uAC24\uB7EC\uB9AC ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 15 }))
-    )
-    )
-    ), /*#__PURE__*/
-
-    React.createElement("div", { className: "story__media", ref: mediaRef }, /*#__PURE__*/
-    React.createElement("div", { className: "story__frame", ref: frameRef },
-    STORY_SHOTS.map((m, i) => /*#__PURE__*/
-    React.createElement("div", { key: m.name, className: "story__shot", style: io(i) }, /*#__PURE__*/
-    React.createElement("div", { className: "story__shot-in" }, /*#__PURE__*/
-    React.createElement(Pic, { name: m.name, fallback: m.src, className: "story__img",
-      sizes: "(max-width: 900px) 88vw, 34vw", alt: m.alt, loading: "lazy", style: m.pos ? { objectPosition: m.pos } : undefined })
-    )
-    )
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "story__count font-sans", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("b", null, "01"), /*#__PURE__*/React.createElement("b", null, "02"), /*#__PURE__*/React.createElement("b", null, "03"), /*#__PURE__*/React.createElement("i", null, "/ 03"))
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "story__caps" },
-    STORY_SHOTS.map((m, i) => /*#__PURE__*/
-    React.createElement("p", { key: m.chip, className: "story__cap", style: io(i) }, /*#__PURE__*/
-    React.createElement("span", { className: "font-sans" }, String(i + 1).padStart(2, "0"), " \xB7 ", m.chip), /*#__PURE__*/
-    React.createElement("em", { className: "font-ko" }, m.cap)
-    )
-    )
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "story__prog", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("i", null))
-    )
-    )
-    )
-    ));
-
-}
-
 /* ============================================================ CONTACT + FOOTER */
 function Contact() {
   const ref = useReveal();
@@ -3587,10 +3348,7 @@ const CHANNELS = [
  * 들어올 때: 큰 사진이 시야로 커지고, 나머지는 서로 다른 거리(--dz)에서 다른 속도로 떠오른다(--cp, cine.js)
  * 누르면: 그 사진이 제자리에서 떨어져 화면 가득 커지고(FLIP), 맥락과 원래 출처 링크가 아래에서 올라온다. 닫으면 제자리로 */
 const JOURNAL = [
-{ name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 — 대통령과 함께", when: "2026 청년의날 · 청와대", dz: 0.2, lead: true,
-  d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
-  links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] },
-{ name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관", dz: 0.5,
+{ name: "rei-day", src: "images/rei-day.jpg", t: "제11회 부동산산업의 날 — 집캐치 발표 · 시연", when: "2026. 11. 11 · 건설회관", dz: 0.2, lead: true,
   d: "KREMA 홍보부스에서 직접 만든 집캐치를 발표 · 시연했습니다. 한국경제 · 중앙일보가 이날 집캐치를 실명으로 소개했습니다.",
   links: [{ l: "갤러리에서 보기", h: "gallery.html#rei-day" }, { l: "한국경제 보도", h: "https://www.hankyung.com/article/202611110211i" }] },
 { name: "moef-group", src: "images/moef-group.jpg", t: "재정경제부 제1차관 청년 간담회", when: "2026. 10. 27 · SVC Seoul", dz: 1,
@@ -3610,7 +3368,10 @@ const JOURNAL = [
   links: [{ l: "갤러리에서 보기", h: "gallery.html#g-ssafy-presentation" }] },
 { name: "fw-gwanghwamun", src: "images/fw-gwanghwamun.jpg", t: "감정평가사 필드워크 — 광화문에서 시작", when: "직접 만든 3D 실지조사 시뮬레이터", dz: 1.6,
   d: "서울을 직접 걸으며 의뢰 수임부터 등기촉탁까지 5단계를 수행하는 3D 학습 게임의 첫 장면입니다.",
-  links: [{ l: "작업 카드", h: "#ed-10" }, { l: "필드워크 체험", h: "https://appraiser-fieldwork.vercel.app/" }] }];
+  links: [{ l: "작업 카드", h: "#ed-10" }, { l: "필드워크 체험", h: "https://appraiser-fieldwork.vercel.app/" }] },
+{ name: "youth-day-selfie", src: "images/youth-day-selfie.jpg", t: "청와대 청년의날 기념행사 — 초청 참석", when: "2026 청년의날 · 청와대", dz: 0.2,
+  d: "대통령이 주관한 청년의날 기념행사에 청년 대표로 초청되어 참석했습니다.",
+  links: [{ l: "갤러리에서 보기", h: "gallery.html#youth-day" }, { l: "블로그 글", h: "https://blog.naver.com/yubinxe/224449296593" }] }];
 
 function PhotoJournal() {
   const [open, setOpen] = React.useState(-1);
@@ -3715,7 +3476,7 @@ function Footer() {
   return (/*#__PURE__*/
     React.createElement("footer", { style: { borderTop: "1px solid rgba(249,246,240,.18)", position: "relative", zIndex: 2 } }, /*#__PURE__*/
     React.createElement("div", { className: "wrap f-links font-sans", style: { display: "flex", flexWrap: "wrap", gap: "10px 26px", paddingTop: 22 } },
-    [["소개", "#about"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => /*#__PURE__*/
+    [["요약", "#hub"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => /*#__PURE__*/
     React.createElement("a", { key: t, href: h }, t)
     ),
     OFFICIAL_CHANNELS.map(([t, h]) => /*#__PURE__*/
@@ -3776,4 +3537,4 @@ function SectionHead({ no, ko, en, lead }) {
 
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, About, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, MobileReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
