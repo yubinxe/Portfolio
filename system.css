@@ -352,3 +352,5 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
 @media (max-width:1000px){.pdy__days{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.pdy__head,.pdy__plan{grid-template-columns:1fr}.pdy__days{grid-template-columns:1fr;margin:var(--s6) 0!important}.pdy__plan dl>div{grid-template-columns:52px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.pdy__img img{transition:none}}
+html.yk-en .pdy__plan dl>div{grid-template-columns:108px minmax(0,1fr)}
+@media (max-width:760px){html.yk-en .pdy__plan dl>div{grid-template-columns:1fr}}
