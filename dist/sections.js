@@ -745,16 +745,16 @@ const EXEC = {
 
   /* 공공 · 정책 트랙 6 = KPI ‘6개’ — 항목을 바꾸면 숫자도 */
   pillars: [
-  { k: "Public & Policy", t: "공공 · 정책 트랙", items: ["제9기 서초청년네트워크 부위원장", "민선 9기 서울시장 공약평가단", "국토교통부 제5기 2030 청년자문위원", "국무조정실 온라인 청년참여단", "국민권익위원회 청년정책 패널", "민주연구원 민주청년지도자 양성과정 수료"], href: "#policy" },
+  { k: "Public & Policy", t: "공공 · 정책 트랙", items: ["민주연구원 민주청년지도자 양성과정 수료", "제9기 서초청년네트워크 부위원장", "민선 9기 서울시장 공약평가단", "서초구 가치디자인단", "국무조정실 온라인 청년참여단", "국민권익위원회 청년정책 패널"], href: "#policy" },
   { k: "Field AX · PI", t: "현장 실무 AX · PI", items: ["법무법인 전략기획실 · 2026. 6 – 12", "정비사업 · 토지보상 법률 실무", "법률 AX 3종 공식 도입 · 전 구성원 사용", "반복 운영 업무 자동화"], href: "#tl-lawfirm" },
   { k: "Technical Ground", t: "기술 · 현장 이해", items: ["전기기능사 — 국가기술자격", "독일 Vattenfall Wärme Berlin AG 기술교육부서 인턴십(2022)", "AI 제품 직접 설계 · 배포 — 집캐치 · 감정평가사 필드워크", "SSAFY 13기 · 서울대 AIED 4기 · 서울 핀테크 아카데미 14기"], href: "#trajectory" }],
 
   career: [
   ["2026. 6 – 12", "법무법인 전략기획실", "법률 AI 전환 · 리서치 · 업무 자동화", "#tl-lawfirm"],
+  ["2026. 10 – 12", "민주청년지도자 양성과정 수료", "민주연구원 · 정책 제안 〈동네문화 UP〉 발표", "#dyl-program"],
   ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스 · 운영위원회", "#tl-seocho"],
   ["2026", "민선 9기 서울시장 공약평가단", "시민의 자리에서 공약 평가", "#policy"],
   ["2026", "국무조정실 온라인 청년참여단", "청년 정책 과제 의견 수렴 · 제안", "#policy"],
-  ["2026. 10 – 12", "민주청년지도자 양성과정 수료", "민주연구원 · 정책 제안 〈동네문화 UP〉 발표", "#tl-dyl"],
   ["2022", "독일 Vattenfall 기술교육부서 인턴십", "Vattenfall Wärme Berlin AG · 전기공학 실습", "#tl-vattenfall"],
   ["2022 – 2026", "전문교육 7개 과정", "SSAFY · 서울대 AIED · 서울 핀테크 아카데미 외", "#trajectory"],
   ["2026 –", "아뜰리에 AX", "독립 AX 프로젝트 랩", "#atelier"]]
@@ -2993,8 +2993,7 @@ function ArtifactsSection() {
 const POLICY = [
 { k: "propose", ko: "무대에 올라, 해법을 내놓았다", en: "Propose", items: [
   { t: "국민통합위원회 2026 국민 대토론회 — ‘청년 초과세수 미래배당펀드’ 정책 제안 발표", d: "2026. 9. 29 · aT센터 · 자산 분야 트랙",
-    what: "청년 미래배당펀드팀의 일원으로 제안서와 발표자료를 만들고 본무대에 섰다. 한 번 쓰고 사라지는 초과세수를 청년 세대가 함께 불려 가는 자산으로 바꾸는 구조였다. 자산분과 참여 팀 가운데 1위.", kind: "팀 제안 · 발표 · 1위", href: "gallery.html#national-debate" },
-  { t: "2026 민주청년지도자 양성과정 정책발표회 — 〈동네문화 UP〉 정책 제안 발표", d: "2026. 12. 6 · 국회의원회관", what: "새 땅을 사는 대신 낡은 동주민센터를 위로 올려, 걸어서 닿는 동네에 밤과 주말에도 불이 켜지는 문화거점을 두자고 연단에서 제안했다.", kind: "정책 제안 발표", href: "gallery.html#dyl-1206" }]
+    what: "청년 미래배당펀드팀의 일원으로 제안서와 발표자료를 만들고 본무대에 섰다. 한 번 쓰고 사라지는 초과세수를 청년 세대가 함께 불려 가는 자산으로 바꾸는 구조였다. 자산분과 참여 팀 가운데 1위.", kind: "팀 제안 · 발표 · 1위", href: "gallery.html#national-debate" }]
 },
 { k: "deliberate", ko: "현장의 목소리를 듣고 전했다", en: "Deliberate", items: [
   { t: "재정경제부 제1차관 청년 현장방문 및 간담회", d: "2026. 10. 27 · SVC Seoul", what: "주거 · 일자리 · 서민금융을 두고 청년들이 꺼낸 현장의 말을 가까이에서 들었다.", kind: "참석", href: "gallery.html#moef-youth" },
@@ -3006,13 +3005,57 @@ const POLICY = [
 { k: "participate", ko: "운영의 한 자리를 맡았다", en: "Participate", items: [
   { t: "서초청년네트워크 9기 운영위원회 부위원장", d: "2026", what: "서초구 청년 정책 거버넌스에서 분과의 의제를 세우고 위원회 운영을 맡고 있다.", kind: "위원 · 부위원장", href: "#tl-seocho" },
   { t: "민선 9기 서울시장 공약평가단", d: "2026", what: "시민의 자리에서 서울시장의 공약을 한 줄씩 짚어 보았다.", kind: "평가단 활동", href: "#tl-seoul-pledge" },
-  { t: "국토교통부 제5기 2030 청년자문위원", d: "제5기", what: "청년의 시각으로 국토 · 주거 정책 자문의 한 자리를 맡았다.", kind: "자문위원" },
   { t: "서초구 가치디자인단 · 국민권익위원회 청년정책 패널 · 국무조정실 온라인 청년참여단", d: "2026", what: "구정의 현장과 청년 정책 과제에 의견을 모으고 제안을 보탰다.", kind: "위촉 · 패널 · 참여단", href: "#tl-acrc-panel" }]
-},
-{ k: "learn", ko: "배움의 자리를 지켰다", en: "Learn", items: [
-  { t: "2026 민주청년지도자 양성과정 수료", d: "2026. 10. 24 – 12. 13 · 민주연구원", what: "정책과 리더십을 처음부터 다시 배우고, 정책발표회 연단에 선 뒤 수료증을 받았다.", kind: "수료", href: "gallery.html#dyl-1213" }]
 }];
 
+/* V50 민주연구원 과정 — #policy 의 중심. 근거: 현장 사진(gallery #dyl) · 본인 발표자료 · 최종 정책보고서 · 서울문화재단 「2024 서울시민 문화향유 실태조사」 표 2-26 */
+const DYL_DAYS = [
+{ d: "2026. 10. 24", t: "입학 첫날, 마이크를 잡았다", x: "이광재 예산결산특별위원장의 한국경제 특강에서 직접 질문했다.", img: "dyl-qa", w: 1200, h: 800, pos: "30% 50%", alt: "이광재 예산결산특별위원장의 특강에서 마이크를 잡고 질문하는 김유빈", href: "gallery.html#g-dyl-qa" },
+{ d: "2026. 11. 14", t: "AI의 과실을 누가 갖는지 물었다", x: "하정우 부위원장의 AI 특강에서, 늘어난 생산성을 국민 모두의 권리로 잇는 제도화 방안을 물었다.", img: "dyl-1114-qa", w: 1600, h: 1066, pos: "45% 40%", alt: "질의 · 발표 세션에서 발언하는 김유빈", href: "gallery.html#dyl-1114" },
+{ d: "2026. 12. 6", t: "국회의원회관 연단에 섰다", x: "정책발표회에서 직접 쓴 정책 제안 〈동네문화 UP〉을 발표했다.", img: "dyl-1206-slide", w: 1600, h: 1200, pos: "72% 60%", alt: "발표 화면 ‘동네문화 UP’과 연단에 선 김유빈", href: "gallery.html#dyl-1206" },
+{ d: "2026. 12. 13", t: "수료증을 받았다", x: "민주연구원장 명의 수료증을 받고, 최종 정책보고서까지 제출해 과정을 마무리했다.", img: "dyl-1213-dome", w: 1000, h: 667, pos: "50% 50%", alt: "국회의사당 앞에서 수료증을 든 김유빈", href: "gallery.html#dyl-1213" }];
+
+const DYL_PLAN = [
+["근거", "동네 소규모 문화행사에 가고 싶다는 시민은 49.9%, 실제로 가 본 시민은 18.1%. 장애인은 35.2%와 2.4%로 더 벌어진다."],
+["제안", "새 땅을 사지 않는다. 먼저 24개 동주민센터를 밤 10시와 주말까지 열어 수요를 확인하고, 통과한 청사만 두 개 층을 올린다."],
+["검증", "생애 첫 문화 참여 40% · 장애인 참여율 15%에 못 미치면 사업을 멈춘다. 필요한 법 개정과 예산, 시범사업까지 국회의 과제로 나눠 적었다."]];
+
+function DylFeature() {
+  return (/*#__PURE__*/
+    React.createElement("article", { id: "dyl-program", className: "pdy reveal", "aria-labelledby": "pdy-t" }, /*#__PURE__*/
+    React.createElement("header", { className: "pdy__head" }, /*#__PURE__*/
+    React.createElement("h3", { id: "pdy-t", className: "pdy__t font-ko" }, "\uBBFC\uC8FC\uC5F0\uAD6C\uC6D0", /*#__PURE__*/React.createElement("br", null), "\uBBFC\uC8FC\uCCAD\uB144\uC9C0\uB3C4\uC790 \uC591\uC131\uACFC\uC815"), /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
+    React.createElement("p", { className: "pdy__lead font-ko" }, "\uB354\uBD88\uC5B4\uBBFC\uC8FC\uB2F9 \uC815\uCC45\uC5F0\uAD6C\uC6D0\uC778 \uBBFC\uC8FC\uC5F0\uAD6C\uC6D0\uC758 8\uC8FC \uACFC\uC815\uC744 \uC218\uB8CC\uD588\uB2E4. \uAC15\uC758\uB97C \uB4E3\uB294 \uB370\uC11C \uADF8\uCE58\uC9C0 \uC54A\uACE0 \uBB3B\uACE0, \uC81C\uC548\uC11C\uB97C \uC4F0\uACE0, \uAD6D\uD68C\uC758\uC6D0\uD68C\uAD00 \uC5F0\uB2E8\uC5D0\uC11C \uBC1C\uD45C\uD588\uB2E4."), /*#__PURE__*/
+    React.createElement("p", { className: "pdy__meta font-ko" }, "2026. 10. 24 \u2013 12. 13 \xB7 \uBBFC\uC8FC\uC5F0\uAD6C\uC6D0\uC7A5 \uBA85\uC758 \uC218\uB8CC\uC99D")
+    )
+    ), /*#__PURE__*/
+    React.createElement("ol", { className: "pdy__days" },
+    DYL_DAYS.map((x) => /*#__PURE__*/
+    React.createElement("li", { key: x.d }, /*#__PURE__*/
+    React.createElement("a", { href: x.href }, /*#__PURE__*/
+    React.createElement("span", { className: "pdy__img" }, /*#__PURE__*/React.createElement("img", { src: "images/" + x.img + (x.img === "dyl-1213-dome" ? ".jpg" : "-600.jpg"), srcSet: x.img === "dyl-1213-dome" ? undefined : "images/" + x.img + "-600.jpg 600w, images/" + x.img + ".jpg " + x.w + "w", sizes: "(max-width: 760px) 92vw, (max-width: 1000px) 46vw, 300px", alt: x.alt, width: x.w, height: x.h, style: { objectPosition: x.pos }, loading: "lazy", decoding: "async" })), /*#__PURE__*/
+    React.createElement("time", { className: "font-sans" }, x.d), /*#__PURE__*/
+    React.createElement("strong", { className: "font-ko" }, x.t), /*#__PURE__*/
+    React.createElement("span", { className: "pdy__x font-ko" }, x.x)
+    )
+    )
+    )
+    ), /*#__PURE__*/
+    React.createElement("div", { className: "pdy__plan" }, /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
+    React.createElement("p", { className: "pdy__k font-ko" }, "\uC815\uCC45 \uC81C\uC548 \u3008\uB3D9\uB124\uBB38\uD654 UP\u3009"), /*#__PURE__*/
+    React.createElement("h4", { className: "pdy__slogan font-ko" }, "\uC0AC\uC9C0 \uC54A\uACE0, \uC62C\uB824\uC11C,", /*#__PURE__*/React.createElement("br", null), "\uBC24\uAE4C\uC9C0 \uC5FD\uB2C8\uB2E4"), /*#__PURE__*/
+    React.createElement("p", { className: "pdy__go font-ko" }, /*#__PURE__*/React.createElement("a", { href: "gallery.html#dyl-1206" }, "\uBC1C\uD45C \uD604\uC7A5 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })))
+    ), /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
+    React.createElement("dl", { className: "font-ko" }, DYL_PLAN.map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k }, /*#__PURE__*/React.createElement("dt", null, k), /*#__PURE__*/React.createElement("dd", null, v)))), /*#__PURE__*/
+    React.createElement("p", { className: "pdy__src font-ko" }, "\uD1B5\uACC4: \uC11C\uC6B8\uBB38\uD654\uC7AC\uB2E8 \u300C2024 \uC11C\uC6B8\uC2DC\uBBFC \uBB38\uD654\uD5A5\uC720 \uC2E4\uD0DC\uC870\uC0AC\u300D")
+    )
+    )
+    ));
+
+}
 function PolLink({ href, children }) {
   return href ? /*#__PURE__*/React.createElement("a", { href: href, className: "pol__item" }, children) : /*#__PURE__*/React.createElement("div", { className: "pol__item" }, children);
 }
@@ -3031,6 +3074,7 @@ function PolicySection() {
     React.createElement("figcaption", { className: "font-ko" }, "\uC815\uCC45 \uC81C\uC548 \uBC1C\uD45C \xB7 \uAD6D\uD68C\uC758\uC6D0\uD68C\uAD00 \xB7 2026. 12. 6")
     )
     ), /*#__PURE__*/
+    React.createElement(DylFeature, null), /*#__PURE__*/
     React.createElement("div", { className: "pol__grid" },
     POLICY.map((g) => /*#__PURE__*/
     React.createElement("div", { key: g.k, className: "pol__col pol__col--" + g.k + " reveal" }, /*#__PURE__*/

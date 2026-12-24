@@ -319,3 +319,36 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
 .atl--min .atl__shot{margin:0}.atl--min .atl__shot img{display:block;width:100%;height:auto}
 .atl__names{margin:var(--s5) 0;padding:0;list-style:none;font-weight:700;line-height:2}
 @media (max-width:760px){.axc--min .axc__wrap,.atl--min .atl__min{grid-template-columns:1fr;gap:var(--s5)}}
+
+/* ------------------------------------------------ V50 — 민주연구원 과정(#policy 의 중심) */
+.pdy{margin-top:var(--s8);padding-top:var(--s6);border-top:2px solid var(--v5-navy);scroll-margin-top:88px}
+.pdy p,.pdy dl,.pdy dd,.pdy h3,.pdy h4,.pdy ol{margin:0;padding:0}
+.pdy__head,.pdy__plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5) var(--s8)}
+.pdy__t,.pdy__slogan{font-family:var(--serif-ko);font-weight:800;letter-spacing:-.035em;line-height:1.35;word-break:keep-all;color:var(--v5-navy)}
+.pdy__t{font-size:clamp(1.5rem,2.5vw,2.1rem)}
+.pdy__slogan{font-size:clamp(1.4rem,2.2vw,1.85rem)}
+.pdy__lead{font-size:1.06rem;line-height:1.8;word-break:keep-all;color:var(--v5-ink)}
+.pdy .pdy__meta{margin-top:var(--s3);font-size:var(--t-small);color:var(--ink-soft)}
+.pdy__days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6) 20px;margin:var(--s7) 0!important;list-style:none}
+.pdy__days a{display:block;color:var(--ink);text-decoration:none}
+.pdy__img{display:block;aspect-ratio:4/3;margin-bottom:14px;overflow:hidden;background:#13284B}
+.pdy__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .24s ease-out}
+.pdy__days a:hover img{transform:scale(1.03)}
+.pdy__days time{display:block;font-size:var(--t-small);color:var(--gold-text)}
+.pdy__days strong{display:block;margin:4px 0 6px;font-size:1.06rem;font-weight:700;line-height:1.45;word-break:keep-all}
+.pdy__x{display:block;font-size:.92rem;line-height:1.65;word-break:keep-all;color:var(--ink-soft)}
+.pdy__plan{padding:var(--s6) 0 var(--s8);border-top:1px solid var(--hair-strong)}
+.pdy .pdy__k{margin-bottom:var(--s3);font-size:var(--t-small);font-weight:700;color:var(--gold-text)}
+.pdy .pdy__go{margin-top:var(--s4)}
+.pdy__go a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--v5-navy)}
+.pdy__plan dl>div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:var(--s4) 0;border-bottom:1px solid var(--hair)}
+.pdy__plan dl>div:first-child{padding-top:0}
+.pdy__plan dt{font-weight:700;line-height:1.75;color:var(--v5-navy)}
+.pdy__plan dd{font-size:1rem;line-height:1.75;word-break:keep-all;color:var(--v5-ink)}
+.pdy .pdy__src{margin-top:var(--s3);font-size:.8125rem;color:var(--ink-soft)}
+.pdy a:focus-visible{outline:2px solid var(--gold-text);outline-offset:4px}
+#pol-title{font-size:clamp(1.75rem,3.2vw,2.8rem)}
+.pdy+.pol__grid{margin-top:0}
+@media (max-width:1000px){.pdy__days{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.pdy__head,.pdy__plan{grid-template-columns:1fr}.pdy__days{grid-template-columns:1fr;margin:var(--s6) 0!important}.pdy__plan dl>div{grid-template-columns:52px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pdy__img img{transition:none}}
