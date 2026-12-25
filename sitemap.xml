@@ -7,9 +7,15 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://yubinxe.github.io/Portfolio/images/profile-yubin.jpg</image:loc>
-      <image:title>김유빈 Yubin Kim — 법무법인 전략 컨설팅</image:title>
+      <image:loc>https://yubinxe.github.io/Portfolio/images/profile-main.jpg</image:loc>
+      <image:title>김유빈 Yubin Kim</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://yubinxe.github.io/Portfolio/policy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yubinxe.github.io/Portfolio/career.html</loc>

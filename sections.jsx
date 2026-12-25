@@ -3045,6 +3045,7 @@ function DylFeature() {
         <div>
           <p className="pdy__k font-ko">정책 제안 〈동네문화 UP〉</p>
           <h4 className="pdy__slogan font-ko">사지 않고, 올려서,<br />밤까지 엽니다</h4>
+          <p className="pdy__go font-ko"><a href="policy.html">정책 한 장 보기 <ArrowUpRight size={14} /></a></p>
           <p className="pdy__go font-ko"><a href="gallery.html#dyl-1206">발표 현장 보기 <ArrowUpRight size={14} /></a></p>
         </div>
         <div>
@@ -3053,6 +3054,25 @@ function DylFeature() {
         </div>
       </div>
     </article>
+  );
+}
+/* V51 정책 도구 입구 — 사진 띠 바로 아래. 청사 한 곳을 넣어 보는 policy.html 로 */
+function PolicyTry() {
+  const row = (y) => [0, 1, 2, 3, 4, 5].map((i) => <rect key={y + "-" + i} x={24 + i * 34} y={y} width="20" height="22" />);
+  return (
+    <section id="policy-try" className="ptry" aria-labelledby="ptry-t">
+      <div className="ptry__in">
+        <div>
+          <h2 id="ptry-t" className="font-ko"><span>우리 동네 주민센터,</span> <span>밤까지 열 수 있을까</span></h2>
+          <p className="font-ko">국회의원회관에서 발표한 정책 제안의 다섯 기준에 청사 한 곳을 넣어 보세요. 정책은 A4 한 장으로 정리해 두었습니다.</p>
+          <p className="ptry__go"><a href="policy.html#try" className="font-ko">청사 한 곳 넣어 보기 <ArrowUpRight size={15} /></a><a href="policy.html#one-page" className="font-ko">정책 한 장 읽기</a></p>
+        </div>
+        <svg viewBox="0 0 252 236" aria-hidden="true">
+          <g className="ptry__up"><rect x="8" y="8" width="224" height="80" />{row(18)}{row(56)}</g>
+          <g className="ptry__low"><rect x="8" y="90" width="224" height="138" />{row(102)}{row(140)}<rect x="24" y="182" width="82" height="32" /><rect x="134" y="182" width="82" height="32" /></g>
+        </svg>
+      </div>
+    </section>
   );
 }
 function PolLink({ href, children }) {
@@ -3571,4 +3591,4 @@ function SectionHead({ no, ko, en, lead }) {
   );
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, PolicyTry, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });

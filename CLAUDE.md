@@ -56,6 +56,8 @@
 - JS: `mnav.js`(모바일 메뉴) · `kb.js`(챗봇 지식) · `chatbot.js` · Vercel 함수 `api/chat.js` · `api/lead.js`
 - 배포: main push → GitHub Pages(canonical https://yubinxe.github.io/Portfolio/) + Vercel `portfolio` 자동. `vercel.json` 의 buildCommand ""·outputDirectory "." 유지.
 
+- 정책 한 장(V51 · 2026-12-25): `policy.html`(+`policy.css` · `policy-tool.js`, 머리띠 · 단추는 brief.css) = 보좌진 · 의원 독자용 — ① 동주민센터 한 곳을 넣으면 다섯 기준으로 판정(창에 불 · 층이 올라감) ② 일몰 기준 · 예산 어림 · 검토 메모 복사 ③ 인쇄하면 A4 한 장 ④ 도울 수 있는 일 5줄. 기준 · 숫자는 본인 최종 정책보고서(2026. 12) 그대로, `policy-tool.js` RULE 한 곳에서(test/policy.test.mjs). 지원한 의원실 이름 · 당적 · 지원 사실은 쓰지 않는다. 외부에서 확인되지 않은 것(시행령 조문 번호 · 서초3동 센터 제원 · 용적률 124.5%)은 싣지 않는다. 입구 = index `PolicyTry`(#policy-try · 사진 띠 바로 아래) · #dyl-program · brief · 폰 메뉴
+
 ## 명령
 - `npm run build` — JSX 변경 후
 - `npm run seed:build` — kb.js 변경 후 필수
@@ -64,7 +66,7 @@
 - `npm test` — 148건 모두 통과해야 커밋(ax-lab 은 `cd ax-lab && npm test` 36건 별도)
 
 ## 캐시 버전 (파일 바꾸면 4페이지 모두 올리기)
-`styles.css?v=42` · `features.css?v=55` · `dist/sections.js?v=105` · `bgm.js?v=2`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=2`(index · brief) · `brief.css?v=4` · `dist/app.js?v=20` · `chatbot.js?v=21` · `mnav.js?v=19` · `dark.css?v=6`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=4` · `city.js?v=4`(지연 로드 · AX_ASSETS) · `city.css?v=11`(index 전용) · `intro.css?v=9`(index 전용) · `system.css?v=8`(index 전용) · `admin-vault.js?v=7` · `kb.js?v=20261224b` · `i18n.js?v=40`(사전 `i18n-en.js?v=38` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=4` · `story.js?v=2` · resume: `resume.css?v=4` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=6` · `polish.js?v=11`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=3` · `cases-data.js?v=5` · `cases-render.js?v=3` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=4` · `dist/legal-ax.js?v=3` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=4` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
+`styles.css?v=42` · `features.css?v=55` · `dist/sections.js?v=106` · `bgm.js?v=2`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=2`(index · brief) · `brief.css?v=5` · `dist/app.js?v=21` · `chatbot.js?v=21` · `mnav.js?v=20` · `dark.css?v=6`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=4` · `city.js?v=4`(지연 로드 · AX_ASSETS) · `city.css?v=11`(index 전용) · `intro.css?v=9`(index 전용) · `system.css?v=9`(index 전용) · `admin-vault.js?v=7` · `kb.js?v=20261225` · `i18n.js?v=41`(사전 `i18n-en.js?v=39` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=4` · `story.js?v=2` · resume: `resume.css?v=4` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=6` · `polish.js?v=11`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=3` · `cases-data.js?v=5` · `cases-render.js?v=3` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=4` · `dist/legal-ax.js?v=3` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=5` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
 
 ## 규칙
 - 요청 = 바로 병합·배포. PR 만들고 대기 금지. 답변 짧게. **병합 여부를 사용자에게 묻지 않는다** — 테스트 통과 · 충돌 해결 뒤 PR 을 초안 해제하고 즉시 병합(2026-12-03 사용자 재지시: ‘두 번 지시하게 하지 말 것’).

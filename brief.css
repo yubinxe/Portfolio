@@ -116,3 +116,5 @@ html.bf-js.bf-in .bf-two > *{transition-delay:.5s}
 @media (max-width:380px){.bf-top .yk-lang{display:none}}
 @media print{.bf-top,.bf-end,.ym-ov{display:none!important}body{background:#fff}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.bf-kpi dt b{font-variant-numeric:lining-nums}

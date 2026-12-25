@@ -21,6 +21,7 @@ function App() {
     React.createElement(IntroSequence, null), /*#__PURE__*/
     React.createElement(HeroClassic, null), /*#__PURE__*/
     React.createElement(RecentReel, null), /*#__PURE__*/
+    React.createElement(PolicyTry, null), /*#__PURE__*/
     React.createElement(CategoryHub, null), /*#__PURE__*/
     React.createElement(Casebook, null), /*#__PURE__*/
     React.createElement(AXCommand, null), /*#__PURE__*/
