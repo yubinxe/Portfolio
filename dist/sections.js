@@ -3046,11 +3046,31 @@ function DylFeature() {
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("p", { className: "pdy__k font-ko" }, "\uC815\uCC45 \uC81C\uC548 \u3008\uB3D9\uB124\uBB38\uD654 UP\u3009"), /*#__PURE__*/
     React.createElement("h4", { className: "pdy__slogan font-ko" }, "\uC0AC\uC9C0 \uC54A\uACE0, \uC62C\uB824\uC11C,", /*#__PURE__*/React.createElement("br", null), "\uBC24\uAE4C\uC9C0 \uC5FD\uB2C8\uB2E4"), /*#__PURE__*/
+    React.createElement("p", { className: "pdy__go font-ko" }, /*#__PURE__*/React.createElement("a", { href: "policy.html" }, "\uC815\uCC45 \uD55C \uC7A5 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 }))), /*#__PURE__*/
     React.createElement("p", { className: "pdy__go font-ko" }, /*#__PURE__*/React.createElement("a", { href: "gallery.html#dyl-1206" }, "\uBC1C\uD45C \uD604\uC7A5 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 14 })))
     ), /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("dl", { className: "font-ko" }, DYL_PLAN.map(([k, v]) => /*#__PURE__*/React.createElement("div", { key: k }, /*#__PURE__*/React.createElement("dt", null, k), /*#__PURE__*/React.createElement("dd", null, v)))), /*#__PURE__*/
     React.createElement("p", { className: "pdy__src font-ko" }, "\uD1B5\uACC4: \uC11C\uC6B8\uBB38\uD654\uC7AC\uB2E8 \u300C2024 \uC11C\uC6B8\uC2DC\uBBFC \uBB38\uD654\uD5A5\uC720 \uC2E4\uD0DC\uC870\uC0AC\u300D")
+    )
+    )
+    ));
+
+}
+/* V51 정책 도구 입구 — 사진 띠 바로 아래. 청사 한 곳을 넣어 보는 policy.html 로 */
+function PolicyTry() {
+  const row = (y) => [0, 1, 2, 3, 4, 5].map((i) => /*#__PURE__*/React.createElement("rect", { key: y + "-" + i, x: 24 + i * 34, y: y, width: "20", height: "22" }));
+  return (/*#__PURE__*/
+    React.createElement("section", { id: "policy-try", className: "ptry", "aria-labelledby": "ptry-t" }, /*#__PURE__*/
+    React.createElement("div", { className: "ptry__in" }, /*#__PURE__*/
+    React.createElement("div", null, /*#__PURE__*/
+    React.createElement("h2", { id: "ptry-t", className: "font-ko" }, /*#__PURE__*/React.createElement("span", null, "\uC6B0\uB9AC \uB3D9\uB124 \uC8FC\uBBFC\uC13C\uD130,"), " ", /*#__PURE__*/React.createElement("span", null, "\uBC24\uAE4C\uC9C0 \uC5F4 \uC218 \uC788\uC744\uAE4C")), /*#__PURE__*/
+    React.createElement("p", { className: "font-ko" }, "\uAD6D\uD68C\uC758\uC6D0\uD68C\uAD00\uC5D0\uC11C \uBC1C\uD45C\uD55C \uC815\uCC45 \uC81C\uC548\uC758 \uB2E4\uC12F \uAE30\uC900\uC5D0 \uCCAD\uC0AC \uD55C \uACF3\uC744 \uB123\uC5B4 \uBCF4\uC138\uC694. \uC815\uCC45\uC740 A4 \uD55C \uC7A5\uC73C\uB85C \uC815\uB9AC\uD574 \uB450\uC5C8\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/
+    React.createElement("p", { className: "ptry__go" }, /*#__PURE__*/React.createElement("a", { href: "policy.html#try", className: "font-ko" }, "\uCCAD\uC0AC \uD55C \uACF3 \uB123\uC5B4 \uBCF4\uAE30 ", /*#__PURE__*/React.createElement(ArrowUpRight, { size: 15 })), /*#__PURE__*/React.createElement("a", { href: "policy.html#one-page", className: "font-ko" }, "\uC815\uCC45 \uD55C \uC7A5 \uC77D\uAE30"))
+    ), /*#__PURE__*/
+    React.createElement("svg", { viewBox: "0 0 252 236", "aria-hidden": "true" }, /*#__PURE__*/
+    React.createElement("g", { className: "ptry__up" }, /*#__PURE__*/React.createElement("rect", { x: "8", y: "8", width: "224", height: "80" }), row(18), row(56)), /*#__PURE__*/
+    React.createElement("g", { className: "ptry__low" }, /*#__PURE__*/React.createElement("rect", { x: "8", y: "90", width: "224", height: "138" }), row(102), row(140), /*#__PURE__*/React.createElement("rect", { x: "24", y: "182", width: "82", height: "32" }), /*#__PURE__*/React.createElement("rect", { x: "134", y: "182", width: "82", height: "32" }))
     )
     )
     ));
@@ -3572,4 +3592,4 @@ function SectionHead({ no, ko, en, lead }) {
 
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, PolicyTry, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });

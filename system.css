@@ -354,3 +354,19 @@ html:not(.yk-thumb) .yk-teaser{display:none!important} /* 첫 화면 숫자를 �
 @media (prefers-reduced-motion:reduce){.pdy__img img{transition:none}}
 html.yk-en .pdy__plan dl>div{grid-template-columns:108px minmax(0,1fr)}
 @media (max-width:760px){html.yk-en .pdy__plan dl>div{grid-template-columns:1fr}}
+
+/* V51 정책 도구 입구 — 밤 바탕이 한 번 더 이어지고, 층이 켜진다 */
+.ptry{color:var(--ivory);background:var(--night)}
+.ptry__in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6) var(--s8);align-items:end;width:min(1192px,100% - 48px);margin:0 auto;padding:var(--s7) 0 0;border-top:1px solid rgba(226,196,140,.3)}
+.ptry h2{margin:0;font-family:var(--serif-ko);font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;line-height:1.32;letter-spacing:-.035em}
+.ptry h2 span{display:inline-block}.ptry h2 span+span{color:var(--champagne)}
+.ptry p{max-width:38em;margin:var(--s4) 0 0;line-height:1.75;color:rgba(247,241,228,.9)}
+.ptry .ptry__go{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5);padding-bottom:var(--s8)}
+.ptry__go a{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:700;color:var(--ivory);text-underline-offset:6px}
+.ptry__go a:first-child{padding:0 22px;color:var(--ivory);text-decoration:none;border:1px solid var(--champagne)}
+.ptry__go a:first-child:hover{color:var(--night);background:var(--champagne)}
+.ptry a:focus-visible{outline-color:var(--champagne)}
+.ptry__in>svg{display:block;width:230px;height:auto}
+.ptry__low rect,.ptry__up rect{fill:#D9B06A}.ptry__low rect:first-child{fill:#18233A}.ptry__up rect:first-child{fill:#24324F}.ptry__up rect{fill:#F0CF8E}
+.ptry__up{opacity:.34;transition:opacity .24s ease-out}.ptry:hover .ptry__up,.ptry:focus-within .ptry__up{opacity:1}
+@media (max-width:760px){.ptry__in{grid-template-columns:minmax(0,1fr);width:calc(100% - 36px);padding-top:var(--s6)}.ptry .ptry__go{padding-bottom:var(--s5)}.ptry__in>svg{width:150px}}
