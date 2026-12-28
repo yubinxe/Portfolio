@@ -20,6 +20,7 @@ function App() {
         <IntroSequence />
         <HeroClassic />
         <RecentReel />
+        <Recommend />
         <PolicyTry />
         <CategoryHub />
         <Casebook />

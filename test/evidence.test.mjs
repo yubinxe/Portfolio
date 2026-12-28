@@ -24,8 +24,8 @@ function pdfText(buf) {
   return out;
 }
 
-test("증빙 PDF 8개 · 각 3MB 이하", () => {
-  assert.equal(pdfs.length, 8, pdfs.join(","));
+test("증빙 PDF 9개 · 각 3MB 이하", () => {
+  assert.equal(pdfs.length, 9, pdfs.join(","));
   for (const f of pdfs) assert.ok(statSync(`${DIR}/${f}`).size < 3 * 1024 * 1024, f);
 });
 
@@ -61,4 +61,12 @@ test("갤러리 내려받기 링크가 모두 실제 파일", () => {
   assert.ok(hrefs.length >= 8, "링크 수 " + hrefs.length);
   for (const h of hrefs) assert.ok(existsSync(h), h);
   assert.ok(g.includes('id="evidence-pdf"'));
+});
+
+test("추천서 공개본 — 인용은 원문 그대로, PDF 안의 그림은 가린 한 장뿐", () => {
+  const pdf = readFileSync(`${DIR}/07-dyl-chucheon-2026.pdf`), jpg = readFileSync("images/dyl-chucheon-2026.jpg");
+  assert.equal((pdf.toString("latin1").match(/\/Subtype\s*\/Image/g) || []).length, 1);
+  assert.ok(pdf.includes(jpg.subarray(1000, 3000)), "가린 사본과 같은 그림이어야 한다");
+  const q = "기존 공공시설의 효율적 활용과 주민의 문화 향유 기회 확대를 위한 구체적인 정책 개발 역량을 보여주었습니다.";
+  for (const f of ["sections.jsx", "policy.html"]) assert.ok(readFileSync(f, "utf8").includes(q), f);
 });

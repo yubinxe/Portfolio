@@ -370,3 +370,15 @@ html.yk-en .pdy__plan dl>div{grid-template-columns:108px minmax(0,1fr)}
 .ptry__low rect,.ptry__up rect{fill:#D9B06A}.ptry__low rect:first-child{fill:#18233A}.ptry__up rect:first-child{fill:#24324F}.ptry__up rect{fill:#F0CF8E}
 .ptry__up{opacity:.34;transition:opacity .24s ease-out}.ptry:hover .ptry__up,.ptry:focus-within .ptry__up{opacity:1}
 @media (max-width:760px){.ptry__in{grid-template-columns:minmax(0,1fr);width:calc(100% - 36px);padding-top:var(--s6)}.ptry .ptry__go{padding-bottom:var(--s5)}.ptry__in>svg{width:150px}}
+
+/* V52 추천서 — 종이 위의 원본 한 장과 인용 */
+.rcm{background:var(--paper);color:var(--ink)}
+.rcm__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:var(--s7) clamp(40px,8vw,120px);align-items:center;width:min(1192px,100% - 48px);margin:0 auto;padding:var(--s9) 0}
+.rcm h2{margin:0;font-family:var(--serif-ko);font-size:clamp(2rem,4.4vw,3.6rem);font-weight:800;line-height:1.24;letter-spacing:-.045em;color:var(--navy)}
+.rcm blockquote{max-width:34em;margin:var(--s5) 0 0;padding:0;border:0;font-family:var(--serif-ko);font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:700;line-height:1.85}
+.rcm__by{display:flex;flex-wrap:wrap;gap:4px var(--s4);margin:var(--s6) 0 0;padding-top:var(--s4);border-top:1px solid var(--navy)}
+.rcm__by b{color:var(--navy)}
+.rcm__go{margin:var(--s2) 0 0}.rcm__go a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy);text-underline-offset:6px}
+.rcm__doc{display:block;background:#fff;box-shadow:0 0 0 1px rgba(19,40,75,.16),0 24px 60px -24px rgba(19,40,75,.4)}
+.rcm__doc img{display:block;width:100%;height:auto}
+@media (max-width:760px){.rcm__in{grid-template-columns:minmax(0,1fr);width:calc(100% - 36px);padding:var(--s8) 0}.rcm__doc{width:min(300px,82%);margin:0 auto}}
