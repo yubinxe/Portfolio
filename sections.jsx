@@ -750,7 +750,7 @@ const EXEC = {
   ],
   career: [
     ["2026. 6 – 12", "법무법인 전략기획실", "법률 AI 전환 · 리서치 · 업무 자동화", "#tl-lawfirm"],
-    ["2026. 10 – 12", "민주청년지도자 양성과정 수료", "민주연구원 · 정책 제안 〈동네문화 UP〉 발표", "#dyl-program"],
+    ["2026. 10 – 12", "민주청년지도자 양성과정 수료", "민주연구원 · 정책 제안 〈동네주민 문화UP〉 발표", "#dyl-program"],
     ["2026 –", "제9기 서초청년네트워크 부위원장", "청년 정책 거버넌스 · 운영위원회", "#tl-seocho"],
     ["2026", "민선 9기 서울시장 공약평가단", "시민의 자리에서 공약 평가", "#policy"],
     ["2026", "국무조정실 온라인 청년참여단", "청년 정책 과제 의견 수렴 · 제안", "#policy"],
@@ -1394,7 +1394,7 @@ const TRAJECTORY = [
   { id: "tl-gender-forum", group: "public", year: "2026", color: "var(--apple)", title: "성평등가족부 제2차 청년세대 성별균형 공개형 공론장 〈모두의 성평등〉 참석",
     desc: "‘청년이 생각하는 성평등정책, 어디까지?’를 주제로 연세대 백양누리 그랜드볼룸에서 열린 공개형 공론장(2026. 10. 25)에 참석해 청년 세대의 시각으로 정책 토론에 함께했고, 현장에서 성평등가족부 장관과 함께했습니다.", proof: "gallery.html#gender-forum", proofLabel: "공론장 현장 보기" },
   { id: "tl-dyl", group: "public", year: "2026", color: "var(--sky)", title: "2026 민주청년지도자 양성과정 수료",
-    desc: "민주연구원이 주최·주관하는 2026 민주청년지도자 양성과정에 입학(2026. 10. 24)해 12월 13일까지 정책·리더십 과정을 마치고 수료했습니다. 입학식에서 김민석 당대표·강득구 민주연구원장과 함께했고, 이광재 예산결산특별위원장의 특강에서 직접 질문했으며, 박홍근 기획예산처 장관과도 현장에서 함께했습니다. 11월 14일 질의 · 발표 세션에서 마이크를 잡고 발언했고, 강득구 민주연구원장 · 김경수 청와대 정무특보, 하정우 부위원장과 함께했습니다. 12월 6일 국회의원회관 정책발표회에서 정책 제안 〈동네문화 UP — 노후 동주민센터 수직 증·개축과 생활권 복합문화센터 확충〉을 발표했고, 12월 13일 수료식에서 민주연구원장 명의 수료증을 받았습니다.", proof: "gallery.html#dyl-1206", proofLabel: "정책발표회 · 수료식 현장 보기" },
+    desc: "민주연구원이 주최·주관하는 2026 민주청년지도자 양성과정에 입학(2026. 10. 24)해 12월 13일까지 정책·리더십 과정을 마치고 수료했습니다. 입학식에서 김민석 당대표·강득구 민주연구원장과 함께했고, 이광재 예산결산특별위원장의 특강에서 직접 질문했으며, 박홍근 기획예산처 장관과도 현장에서 함께했습니다. 11월 14일 질의 · 발표 세션에서 마이크를 잡고 발언했고, 강득구 민주연구원장 · 김경수 청와대 정무특보, 하정우 부위원장과 함께했습니다. 12월 6일 국회의원회관 정책발표회에서 정책 제안 〈동네주민 문화UP — 노후 동주민센터 수직 증·개축과 생활권 복합문화센터 확충〉을 발표했고, 12월 13일 수료식에서 민주연구원장 명의 수료증을 받았습니다. 12월 28일에는 민주연구원장 추천서를 받았습니다.", proof: "gallery.html#dyl-1206", proofLabel: "정책발표회 · 수료식 현장 보기" },
   { id: "tl-zipconomy", group: "public", year: "2026", color: "var(--butter)", title: "한경 집코노미 박람회 2026 — KREMA AI 전시관 서비스 시연·발표",
     desc: "코엑스 D홀 KREMA AI 전시관 C-10 부스에서 청약·공공임대 맞춤 추천 서비스 집캐치와 3D 감정평가 필드워크를 소개하고, 제작 배경과 작동 방식을 설명하며 관람객 질문에 답했습니다.", proof: "gallery.html#zipconomy", proofLabel: "박람회 현장 보기" },
   { id: "tl-national-debate", group: "public", year: "2026", color: "var(--apple)", title: "국민통합위원회 2026 국민 대토론회 — 자산분과 정책 제안 발표 · 참여 팀 중 1위",
@@ -3011,7 +3011,7 @@ const POLICY = [
 const DYL_DAYS = [
   { d: "2026. 10. 24", t: "입학 첫날, 마이크를 잡았다", x: "이광재 예산결산특별위원장의 한국경제 특강에서 직접 질문했다.", img: "dyl-qa", w: 1200, h: 800, pos: "30% 50%", alt: "이광재 예산결산특별위원장의 특강에서 마이크를 잡고 질문하는 김유빈", href: "gallery.html#g-dyl-qa" },
   { d: "2026. 11. 14", t: "AI의 과실을 누가 갖는지 물었다", x: "하정우 부위원장의 AI 특강에서, 늘어난 생산성을 국민 모두의 권리로 잇는 제도화 방안을 물었다.", img: "dyl-1114-qa", w: 1600, h: 1066, pos: "45% 40%", alt: "질의 · 발표 세션에서 발언하는 김유빈", href: "gallery.html#dyl-1114" },
-  { d: "2026. 12. 6", t: "국회의원회관 연단에 섰다", x: "정책발표회에서 직접 쓴 정책 제안 〈동네문화 UP〉을 발표했다.", img: "dyl-1206-slide", w: 1600, h: 1200, pos: "72% 60%", alt: "발표 화면 ‘동네문화 UP’과 연단에 선 김유빈", href: "gallery.html#dyl-1206" },
+  { d: "2026. 12. 6", t: "국회의원회관 연단에 섰다", x: "정책발표회에서 직접 쓴 정책 제안 〈동네주민 문화UP〉을 발표했다.", img: "dyl-1206-slide", w: 1600, h: 1200, pos: "72% 60%", alt: "발표 화면 ‘동네문화 UP’과 연단에 선 김유빈", href: "gallery.html#dyl-1206" },
   { d: "2026. 12. 13", t: "수료증을 받았다", x: "민주연구원장 명의 수료증을 받고, 최종 정책보고서까지 제출해 과정을 마무리했다.", img: "dyl-1213-dome", w: 1000, h: 667, pos: "50% 50%", alt: "국회의사당 앞에서 수료증을 든 김유빈", href: "gallery.html#dyl-1213" },
 ];
 const DYL_PLAN = [
@@ -3026,7 +3026,7 @@ function DylFeature() {
         <h3 id="pdy-t" className="pdy__t font-ko">민주연구원<br />민주청년지도자 양성과정</h3>
         <div>
           <p className="pdy__lead font-ko">더불어민주당 정책연구원인 민주연구원의 8주 과정을 수료했다. 강의를 듣는 데서 그치지 않고 묻고, 제안서를 쓰고, 국회의원회관 연단에서 발표했다.</p>
-          <p className="pdy__meta font-ko">2026. 10. 24 – 12. 13 · 민주연구원장 명의 수료증</p>
+          <p className="pdy__meta font-ko">2026. 10. 24 – 12. 13 · 민주연구원장 명의 수료증 · <a href="assets/evidence/07-dyl-chucheon-2026.pdf" target="_blank" rel="noreferrer">추천서</a></p>
         </div>
       </header>
       <ol className="pdy__days">
@@ -3043,7 +3043,7 @@ function DylFeature() {
       </ol>
       <div className="pdy__plan">
         <div>
-          <p className="pdy__k font-ko">정책 제안 〈동네문화 UP〉</p>
+          <p className="pdy__k font-ko">정책 제안 〈동네주민 문화UP〉</p>
           <h4 className="pdy__slogan font-ko">사지 않고, 올려서,<br />밤까지 엽니다</h4>
           <p className="pdy__go font-ko"><a href="policy.html">정책 한 장 보기 <ArrowUpRight size={14} /></a></p>
           <p className="pdy__go font-ko"><a href="gallery.html#dyl-1206">발표 현장 보기 <ArrowUpRight size={14} /></a></p>
@@ -3054,6 +3054,22 @@ function DylFeature() {
         </div>
       </div>
     </article>
+  );
+}
+/* V52 추천서 — 원문 그대로 인용(고치지 않는다). 생년월일만 가린 사본 */
+function Recommend() {
+  return (
+    <section id="recommend" className="rcm" aria-labelledby="rcm-t">
+      <div className="rcm__in">
+        <div>
+          <h2 id="rcm-t" className="font-ko">“김유빈님을 추천합니다.”</h2>
+          <blockquote className="font-ko">“노후 동주민센터를 생활문화 거점으로 전환하기 위한 청사 유형별 표준 매뉴얼과 야간·주말 개방, 자치구 시범사업 운영 방안을 제안하며, 기존 공공시설의 효율적 활용과 주민의 문화 향유 기회 확대를 위한 구체적인 정책 개발 역량을 보여주었습니다.”</blockquote>
+          <p className="rcm__by font-ko"><b>강득구 민주연구원장</b><span>추천서 · 2026. 12. 28 · 민주연 26-017호</span></p>
+          <p className="rcm__go font-ko"><a href="assets/evidence/07-dyl-chucheon-2026.pdf" download="김유빈_민주연구원장_추천서.pdf">추천서 PDF 받기</a></p>
+        </div>
+        <a className="rcm__doc" href="images/dyl-chucheon-2026.jpg" target="_blank" rel="noreferrer"><img src="images/dyl-chucheon-2026-600.jpg" srcSet="images/dyl-chucheon-2026-600.jpg 600w, images/dyl-chucheon-2026.jpg 1188w" sizes="(max-width: 760px) 80vw, 380px" alt="민주연구원장 강득구 명의 추천서 — 김유빈, 2026년 12월 28일, 생년월일 비공개" width="1188" height="1674" loading="lazy" decoding="async" /></a>
+      </div>
+    </section>
   );
 }
 /* V51 정책 도구 입구 — 사진 띠 바로 아래. 청사 한 곳을 넣어 보는 policy.html 로 */
@@ -3450,8 +3466,8 @@ const JOURNAL = [
   { date: "2026-12-13", img: "images/reel/2026-12-13-dome.jpg", src: "images/dyl-1213-assembly.jpg", t: "2026 민주청년지도자 양성과정 — 수료", when: "2026. 12. 13 · 국회의원회관",
     d: "민주연구원이 주최 · 주관한 8주 과정을 마치고 수료증을 받았습니다. 수료식을 마친 뒤 국회의사당 앞에서 남긴 사진입니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1213" }] },
-  { date: "2026-12-06", img: "images/reel/2026-12-06-podium.jpg", src: "images/dyl-1206-podium.jpg", t: "정책발표회 — 〈동네문화 UP〉 제안 발표", when: "2026. 12. 6 · 국회의원회관",
-    d: "민주청년지도자 양성과정 정책발표회 연단에서 정책 제안 〈동네문화 UP〉을 발표했습니다.",
+  { date: "2026-12-06", img: "images/reel/2026-12-06-podium.jpg", src: "images/dyl-1206-podium.jpg", t: "정책발표회 — 〈동네주민 문화UP〉 제안 발표", when: "2026. 12. 6 · 국회의원회관",
+    d: "민주청년지도자 양성과정 정책발표회 연단에서 정책 제안 〈동네주민 문화UP〉을 발표했습니다.",
     links: [{ l: "갤러리에서 보기", h: "gallery.html#dyl-1206" }] },
   { date: "2026-12-01", img: "images/reel/2026-12-01-coal.jpg", src: "images/krema-1201-yubin.jpg", press: "조선비즈 · 중앙일보 실명 보도", t: "2026 사랑의 연탄 나눔 — 연탄 3,000장", when: "2026. 12. 1 · 서울 노원구",
     d: "한국부동산마케팅협회(KREMA) · 한국부동산분석학회가 마련한 연탄 3,000장 나눔에 참여해, 골목 가정에 연탄을 직접 배달했습니다(1,000장 배달 · 2,000장 분량 기부).",
@@ -3591,4 +3607,4 @@ function SectionHead({ no, ko, en, lead }) {
   );
 }
 
-Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, PolicyTry, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });
+Object.assign(window, { Nav, IntroSequence, HeroClassic, CategoryHub, Casebook, ThumbBar, Signature, RecentReel, Recommend, PolicyTry, AtelierSection, EntryTracks, CaseIndex, AXCommand, ArtifactsSection, PolicySection, ResearchArchive, Marquee, Composite, Ledger, Trajectory, Lectures, Channels, Contact, Footer, SectionHead });

@@ -206,6 +206,7 @@
   /* 제목을 단어 단위로 — 글자는 그대로 두고 감싸기만(화면 낭독기는 같은 문장을 읽는다) */
   var SPLIT = ".sh__ko, .cx__t, .pol__t, .contact-title, .g-sec h2.font-serif, .cases-hero h1, .cv-hero h1, .lec-hero h1";
   function split(el) {
+    if (H.lang === "en" && /[가-힣]/.test(el.textContent)) return; /* 번역 전에 단어로 쪼개면 사전에서 찾지 못한다 */
     if (el.classList.contains("pl-split") || el.closest(".ix")) return;
     var n = 0;
     (function walk(node) {

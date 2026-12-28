@@ -1,4 +1,4 @@
-/* policy-tool.js — 정책 제안 〈동네문화 UP〉 최종 정책보고서의 기준을 그대로 옮긴 판정 도구(policy.html).
+/* policy-tool.js — 정책 제안 〈동네주민 문화UP〉 최종 정책보고서의 기준을 그대로 옮긴 판정 도구(policy.html).
  * 계산은 모두 화면 안에서만 한다(저장 · 전송 없음). 숫자의 근거는 docs/content-matrix.md V51 */
 (function (root, make) {
   var api = make();
@@ -64,7 +64,7 @@
       now.r.items.forEach(function (x, i) { L.push("- " + t(CRIT[i]) + ": " + t(WORD[x]) + (i === 0 ? " (" + now.v.built + ")" : i === 1 ? " (" + now.r.spare + "%p)" : "")); });
       L.push(t("시범 규모") + ": " + g.c.runs + t("회 개방") + " · " + t("약") + " " + g.m[0] + t(g.m[1]));
       L.push(t("평가 결과") + ": " + t("생애 첫 문화 참여") + " " + g.a + "% · " + t("장애인 문화참여율") + " " + g.b + "% → " + t(GATE[g.ok ? "yes" : "no"][0]));
-      L.push(t("근거: 김유빈 정책 제안 〈동네문화 UP〉 · 입력값은 가정") + " · https://yubinkim-portfolio.vercel.app/policy");
+      L.push(t("근거: 김유빈 정책 제안 〈동네주민 문화UP〉 · 입력값은 가정") + " · https://yubinkim-portfolio.vercel.app/policy");
       return L.join("\n");
     }
     tool.addEventListener("input", site); $("pg-form").addEventListener("input", sim);
