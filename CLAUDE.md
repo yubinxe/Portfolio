@@ -60,15 +60,17 @@
 
 - 추천서 · OG v8(V52 · 2026-12-28): 강득구 민주연구원장 명의 추천서(민주연 26-017호 · 2026. 12. 28) = index `Recommend`(#recommend · 사진 띠와 정책 도구 사이) · policy · brief · career · resume · gallery 증빙 · kb. 인용은 추천서 문장 그대로(고치거나 줄여 잇지 않는다), 공개본은 생년월일만 ‘비공개’로 덮음(images/dyl-chucheon-2026.jpg · assets/evidence/07-…pdf) — 가리지 않은 원본은 저장소에 넣지 않는다. OG = 민주당 계열 파랑 바탕 + 큰 명조 이름 뒤에 profile-main 인물(누끼) · ‘실행은 기술로, 방향은 판단으로.’ · 정당 로고는 쓰지 않음(V44 OG 대체). 제안 제목은 보고서 · 추천서대로 〈동네주민 문화UP〉, 발표 화면 설명만 ‘동네문화 UP’. 과기정통부 자문위원은 미확정 — 쓰지 않는다
 
+- 화이트 · 네이비(V53 · 2026-12-29 사용자 지시 ‘골드는 왜 넣은 거야’): 사이트 전체에서 골드 · 크림 · 갈색을 뺐다 — **다시 넣지 않는다**(test/palette.test.mjs). 첫 화면 = 흰 하늘 + 네이비 능선(사진 grayscale + screen), 이름 · 숫자 · 단추는 네이비 · 사진 띠는 흰 바탕 · 어두운 띠는 검정이 아니라 `--night` #0B1F42 · 밝은 구역은 #F7F9FC / #F2F5FA · 연락 야경은 네이비 단색 · 종이 질감 필터(.pl-grain) 삭제 · 인트로 · 챗봇 · 금고 · ax 앱도 같은 색. 변수 이름 `--gold` · `--gold-text` · `--champagne` 은 남아 있지만 값은 네이비 계열(강조 글자 #365FA1). V43 의 ‘해 진 서울 · 금빛 노을’ 은 이 항목이 대체. 색 규칙은 DESIGN_SYSTEM.md
+
 ## 명령
 - `npm run build` — JSX 변경 후
 - `npm run seed:build` — kb.js 변경 후 필수
 - `npm run build:images` — 사진 추가 시(AVIF/WebP → images/opt/, sections.jsx `OPT` 맵)
 - `npm run build:resume-pdf` — resume.html · resume.css 를 고친 뒤 필수(로컬은 NODE_PATH=gamgak/node_modules CHROME_PATH=설치된 chrome.exe)(A4 1쪽 resume.pdf · 지문 docs/resume-pdf.json, 테스트가 대조)
-- `npm test` — 148건 모두 통과해야 커밋(ax-lab 은 `cd ax-lab && npm test` 36건 별도)
+- `npm test` — 153건 모두 통과해야 커밋(ax-lab 은 `cd ax-lab && npm test` 36건 별도)
 
 ## 캐시 버전 (파일 바꾸면 4페이지 모두 올리기)
-`styles.css?v=42` · `features.css?v=55` · `dist/sections.js?v=107` · `bgm.js?v=2`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=2`(index · brief) · `brief.css?v=5` · `dist/app.js?v=22` · `chatbot.js?v=21` · `mnav.js?v=20` · `dark.css?v=6`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=4` · `city.js?v=4`(지연 로드 · AX_ASSETS) · `city.css?v=11`(index 전용) · `intro.css?v=9`(index 전용) · `system.css?v=10`(index 전용) · `admin-vault.js?v=7` · `kb.js?v=20261228` · `i18n.js?v=42`(사전 `i18n-en.js?v=40` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=4` · `story.js?v=2` · resume: `resume.css?v=4` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=6` · `polish.js?v=12`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=3` · `cases-data.js?v=5` · `cases-render.js?v=3` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=4` · `dist/legal-ax.js?v=3` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=5` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
+`styles.css?v=43` · `features.css?v=56` · `dist/sections.js?v=108` · `bgm.js?v=3`(index · gallery · career · lecture · cases · resume · story) · `mode.js?v=3`(index · brief) · `brief.css?v=6` · `policy.css?v=3` · `dist/app.js?v=23` · `chatbot.js?v=22` · `mnav.js?v=20` · `dark.css?v=7`(i18n.js 안에서 지정) · `cine.js?v=3` · `cine.css?v=5` · `city.js?v=5`(지연 로드 · AX_ASSETS) · `city.css?v=12`(index 전용) · `intro.css?v=10`(index 전용) · `system.css?v=11`(index 전용) · `admin-vault.js?v=8` · `kb.js?v=20261228` · `i18n.js?v=43`(사전 `i18n-en.js?v=40` 은 i18n.js 안에서 지정 — 사전 바꾸면 둘 다) · story: `story.css?v=5` · `story.js?v=3` · resume: `resume.css?v=5` · `resume.js?v=2` · 공통 손길 층: `polish.css?v=7` · `polish.js?v=13`(index · gallery · career · lecture · cases · resume) · cases: `cases.css?v=4` · `cases-data.js?v=5` · `cases-render.js?v=3` · `cases.js?v=1` · legal-ax: `legal-ax.css?v=5` · `dist/legal-ax.js?v=3` · `legal-ax-data.js?v=1` · `legal-ax-domain.js?v=1` · trial-brief: `trial-brief.css?v=6` · `dist/trial-brief.js?v=1` · `trial-brief-data.js?v=1` · `trial-brief-domain.js?v=1`
 
 ## 규칙
 - 요청 = 바로 병합·배포. PR 만들고 대기 금지. 답변 짧게. **병합 여부를 사용자에게 묻지 않는다** — 테스트 통과 · 충돌 해결 뒤 PR 을 초안 해제하고 즉시 병합(2026-12-03 사용자 재지시: ‘두 번 지시하게 하지 말 것’).
@@ -76,7 +78,7 @@
 - API 키 커밋 금지. kb.js 는 사이트 본문에 있는 사실만.
 - 실적·직함·수치 지어내지 않기. 강의는 "제안 커리큘럼"(출강 이력 없음).
 - 강의 문의 = 개인 메일 yubin120866@gmail.com (회사 메일 아님).
-- 작은 골드 글자는 `var(--gold-text)`(#735C30) 사용 — `--gold` 는 밝은 배경에서 WCAG AA 미달.
+- 작은 강조 글자는 `var(--gold-text)`(#365FA1 네이비 계열) 사용 — `--gold`(#5883C7)는 밝은 배경에서 WCAG AA 미달.
 - `.story__line`·`.comp-row`(미활성) 흐림은 스크롤 연출 의도. 대비 경고 무시.
 - GitHub Pages 는 `.nojekyll` 로 Jekyll 을 건너뛴다(2026-11-10 Jekyll 빌드 실패로 인트로가 canonical 에 안 올라갔던 일) — 지우지 말 것.
 - Berlin 2022(OSZ TIEM 교육 · Vattenfall Wärme Berlin AG 인턴십): Vattenfall 추천서는 회사 내부 등급 문서 — 원문 · 사본 · 변형본을 저장소에 넣지 않는다(test/germany.test.mjs 가 검사). 사진은 참가자 얼굴 비식별, OSZ 증명서는 교장 서명 가림. 학위 · 자격 · 정규직으로 쓰지 않기

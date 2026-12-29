@@ -80,15 +80,15 @@
     ivory: {
       ground: [240, 235, 225], parcel: [250, 247, 240], pLine: "rgba(19,40,75,.34)", road: [224, 218, 206], roadMark: "rgba(255,255,255,.85)", curb: "rgba(19,40,75,.20)",
       wall: [212, 206, 195], wallLit: [242, 238, 230], roof: [248, 245, 239], edge: "rgba(19,40,75,.30)",
-      navy: [27, 44, 76], navyLit: [70, 90, 128], glass: [33, 50, 80], glassLit: [128, 150, 182], mull: "rgba(238,232,220,.55)",
-      shadow: [92, 84, 70], gold: [170, 132, 66], gLine: "rgba(150,112,52,.95)", text: "rgba(14,26,46,.94)", soft: "rgba(14,26,46,.62)",
-      alert: [168, 72, 48], plane: [27, 44, 76], labelBg: "rgba(250,247,240,.92)", zoneA: [214, 226, 214], zoneB: [236, 222, 200], tree: [120, 138, 108], treeLit: [168, 182, 148],
+      navy: [27, 44, 76], navyLit: [70, 90, 128], glass: [33, 50, 80], glassLit: [128, 150, 182], mull: "rgba(226,233,245,.55)",
+      shadow: [92, 84, 70], gold: [170, 132, 66], gLine: "rgba(72,118,194,.95)", text: "rgba(14,26,46,.94)", soft: "rgba(14,26,46,.62)",
+      alert: [168, 72, 48], plane: [27, 44, 76], labelBg: "rgba(245,247,252,.92)", zoneA: [214, 226, 214], zoneB: [236, 222, 200], tree: [120, 138, 108], treeLit: [168, 182, 148],
     },
     dark: {
-      ground: [16, 26, 56], parcel: [28, 42, 86], pLine: "rgba(233,220,192,.30)", road: [22, 34, 70], roadMark: "rgba(233,220,192,.2)", curb: "rgba(233,220,192,.10)",
-      wall: [46, 62, 110], wallLit: [82, 100, 152], roof: [92, 110, 160], edge: "rgba(233,220,192,.20)",
-      navy: [233, 220, 192], navyLit: [233, 220, 192], glass: [40, 56, 100], glassLit: [90, 110, 160], mull: "rgba(233,220,192,.3)",
-      shadow: [6, 12, 34], gold: [206, 172, 108], gLine: "rgba(222,188,120,.96)", text: "rgba(246,241,231,.95)", soft: "rgba(246,241,231,.62)",
+      ground: [16, 26, 56], parcel: [28, 42, 86], pLine: "rgba(208,222,244,.30)", road: [22, 34, 70], roadMark: "rgba(208,222,244,.2)", curb: "rgba(208,222,244,.10)",
+      wall: [46, 62, 110], wallLit: [82, 100, 152], roof: [92, 110, 160], edge: "rgba(208,222,244,.20)",
+      navy: [233, 220, 192], navyLit: [233, 220, 192], glass: [40, 56, 100], glassLit: [90, 110, 160], mull: "rgba(208,222,244,.3)",
+      shadow: [6, 12, 34], gold: [206, 172, 108], gLine: "rgba(173,194,228,.96)", text: "rgba(237,242,249,.95)", soft: "rgba(237,242,249,.62)",
       alert: [226, 128, 92], plane: [233, 220, 192], labelBg: "rgba(10,21,48,.8)", zoneA: [40, 60, 90], zoneB: [60, 56, 80], tree: [60, 80, 70], treeLit: [90, 110, 90],
     },
   };
@@ -236,7 +236,7 @@
       if (it.k === "r") {
         var P = [self.p(s2[0][0], s2[0][1], h), self.p(s2[1][0], s2[1][1], h), self.p(s2[2][0], s2[2][1], h + rh), self.p(s2[3][0], s2[3][1], h + rh)];
         var e = s2[0], f = s2[1], nx = f[1] - e[1], ny = -(f[0] - e[0]), L = Math.hypot(nx, ny) || 1, li = clamp(((nx * LX + ny * LY) / L) * 0.5 + 0.55, 0, 1);
-        self.quad(P[0], P[1], P[2], P[3], rgba(mix(roofC, roofL, li), 1), "rgba(60,40,30,.35)", 0.5);
+        self.quad(P[0], P[1], P[2], P[3], rgba(mix(roofC, roofL, li), 1), "rgba(25,45,76,.35)", 0.5);
       } else {
         var Q = [self.p(s2[0][0], s2[0][1], h), self.p(s2[1][0], s2[1][1], h), self.p(s2[2][0], s2[2][1], h + rh)], x = self.x;
         x.beginPath(); x.moveTo(Q[0][0], Q[0][1]); x.lineTo(Q[1][0], Q[1][1]); x.lineTo(Q[2][0], Q[2][1]); x.closePath();
@@ -256,7 +256,7 @@
     var T = this.T, b = this.p(x0, y0, 0), c = this.p(x0, y0, r * 1.6), x = this.x, rad = Math.abs(this.p(x0 + r, y0, r * 1.6)[0] - c[0]) + 1.5;
     this.shadow(ngon(x0, y0, r * 0.8, 8, 0), r * 1.6, a * 0.8);
     x.globalAlpha = a;
-    x.beginPath(); x.moveTo(b[0], b[1]); x.lineTo(c[0], c[1]); x.strokeStyle = "rgba(90,74,56,.7)"; x.lineWidth = 1; x.stroke();
+    x.beginPath(); x.moveTo(b[0], b[1]); x.lineTo(c[0], c[1]); x.strokeStyle = "rgba(43,76,130,.7)"; x.lineWidth = 1; x.stroke();
     var g = x.createRadialGradient(c[0] - rad * 0.35, c[1] - rad * 0.45, rad * 0.1, c[0], c[1], rad);
     g.addColorStop(0, rgba(T.treeLit, 1)); g.addColorStop(1, rgba(T.tree, 1));
     x.beginPath(); x.ellipse(c[0], c[1], rad, rad * 0.9, 0, 0, 6.283); x.fillStyle = g; x.fill();
@@ -498,11 +498,11 @@
       r.label(T2[0], T2[1], topZ, sv > 0.5 ? "변경 후 · 지상 15층 (가상)" : "변경 전 · 지상 12층 (가상)", { k: "VERSION · 층수", dx: mob ? 14 : 30, dy: mob ? -26 : -34, size: mob ? 11 : 12.5, w: 750 });
       if ((hl === "scope" || hl === "design" || !hl) && sv > 0.02) {
         var zm = PZ + 12 + (floors - 12) / 2;
-        r.label(T0[0], T0[1], zm, hl === "design" ? "설계 변경분 — 비용 부담 주체 변경" : "증가 범위 — 13~15층", { k: hl === "design" ? "제8조 책임" : "제2조 공사 범위", kc: rgba(T.gold, 1), dx: mob ? -12 : -40, dy: mob ? -6 : -8, align: "right", size: mobS, col: "rgba(120,86,30,1)", lc: T.gLine, bd: "rgba(150,112,52,.5)" });
+        r.label(T0[0], T0[1], zm, hl === "design" ? "설계 변경분 — 비용 부담 주체 변경" : "증가 범위 — 13~15층", { k: hl === "design" ? "제8조 책임" : "제2조 공사 범위", kc: rgba(T.gold, 1), dx: mob ? -12 : -40, dy: mob ? -6 : -8, align: "right", size: mobS, col: "rgba(52,92,156,1)", lc: T.gLine, bd: "rgba(72,118,194,.5)" });
       }
-      if (hl === "cost") r.label(M.podium[0][0], M.podium[0][1], PZ, "건물 전체 — 도급금액 조정 가능 조항", { k: "제4조 공사비 · 금액 산정 안 함", kc: rgba(T.gold, 1), dx: mob ? -6 : -30, dy: mob ? 34 : 44, align: "right", size: mobS, lc: T.gLine, bd: "rgba(150,112,52,.5)" });
+      if (hl === "cost") r.label(M.podium[0][0], M.podium[0][1], PZ, "건물 전체 — 도급금액 조정 가능 조항", { k: "제4조 공사비 · 금액 산정 안 함", kc: rgba(T.gold, 1), dx: mob ? -6 : -30, dy: mob ? 34 : 44, align: "right", size: mobS, lc: T.gLine, bd: "rgba(72,118,194,.5)" });
       if (hl === "progress") r.label(M.podium[0][0], M.podium[0][1], 1.5, "기성 지급 — 변경 없음(매월 정산)", { k: "제6조 기성 지급", dx: mob ? -6 : -30, dy: mob ? 30 : 40, align: "right", size: mobS });
-      if (dly) { r.pin(M.flag[0], M.flag[1], 0.1, 3.4, T.gold, 1); r.label(M.flag[0], M.flag[1], 3.5, "준공기한 — 지체상금 요율 · 상한 변경", { k: "제10조 지체상금", kc: rgba(T.gold, 1), dx: mob ? -10 : -36, dy: -20, align: "right", size: mobS, lc: T.gLine, bd: "rgba(150,112,52,.5)" }); }
+      if (dly) { r.pin(M.flag[0], M.flag[1], 0.1, 3.4, T.gold, 1); r.label(M.flag[0], M.flag[1], 3.5, "준공기한 — 지체상금 요율 · 상한 변경", { k: "제10조 지체상금", kc: rgba(T.gold, 1), dx: mob ? -10 : -36, dy: -20, align: "right", size: mobS, lc: T.gLine, bd: "rgba(72,118,194,.5)" }); }
     },
   };
 
@@ -520,7 +520,7 @@
       var T = r.T, W = r.w, H = r.h, k = s.k, F = Math.max(W, H) * 1.3, px = Math.min(W * 0.95, H * 1.35);
       r.cam(W < 520 ? 6 : 6, -1, 1, -30 + 8 * seg(k, 2, 4), 48, fitDist(32, F, px) / 1.05, F, W * 0.5, H * 0.52);
       r.begin();
-      r.prism(grow(M.base, 3), -2, 0, { wall: T.ground, wallLit: mix(T.ground, T.parcel, 0.4), roofC: [22, 34, 72], line: "rgba(233,220,192,.10)", ao: false });
+      r.prism(grow(M.base, 3), -2, 0, { wall: T.ground, wallLit: mix(T.ground, T.parcel, 0.4), roofC: [22, 34, 72], line: "rgba(208,222,244,.10)", ao: false });
       M.parcels.forEach(function (q, i) {
         var on = q.tg ? seg(k, (i % 5) * 0.12, 0.5 + (i % 5) * 0.12) : 0;
         r.flat(q.P, 0.02, rgba(mix(T.parcel, T.gold, on * 0.45), 1), on > 0.3 ? T.gLine : T.pLine, on > 0.3 ? 1.4 : 0.6);
@@ -533,7 +533,7 @@
         var a = seg(docA, i * 0.1, 0.5 + i * 0.1);
         var X = lerp(q.c[0], i === 0 ? dc[0] : tc[0], i === 0 ? up : mv), Y = lerp(q.c[1], i === 0 ? dc[1] : tc[1], i === 0 ? up : mv);
         var Z = lerp(3 + i * 0.4, i === 0 ? 4.2 : 1.5 + i * 0.3, i === 0 ? up : mv);
-        r.flat(rect(X, Y, 2.4, 3, 0.4), Z, "rgba(250,247,240," + (0.95 * a).toFixed(2) + ")", "rgba(222,188,120," + a.toFixed(2) + ")", 0.8);
+        r.flat(rect(X, Y, 2.4, 3, 0.4), Z, "rgba(245,247,252," + (0.95 * a).toFixed(2) + ")", "rgba(173,194,228," + a.toFixed(2) + ")", 0.8);
       });
       r.label(M.tg[0].c[0], M.tg[0].c[1], 0.1, "대상 필지 확인", { k: "PARCEL", dx: -10, dy: -36, align: "right", a: seg(k, 0.2, 0.8), size: 11 });
       r.label(tc[0], tc[1], 1.2, "보상협의", { k: "CONSULTATION", dx: M.mob ? -6 : 6, dy: 30, align: M.mob ? "right" : "left", a: seg(k, 2, 2.6), size: 11 });

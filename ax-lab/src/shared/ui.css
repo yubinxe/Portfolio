@@ -1,7 +1,7 @@
 /* ax-lab 공통 — 포트폴리오(Trial Brief)와 같은 시각 언어: 아이보리 · 남색 · 절제된 금색, 모서리 0, 선 1px.
  * B2B 운영 콘솔 · 에디토리얼 리포트 톤. 그라데이션 · 글로우 · 말풍선 없음, 움직임은 상태 전환에만 */
-:root{--ink:#0E1A2E;--navy:#13284B;--paper:#FFFDF9;--ecru:#F7F4EE;--ecru2:#EFE9DE;--gold:#9C7E48;--gold-t:#735C30;--soft:#4A5365;--hair:rgba(14,26,46,.14);--hair2:rgba(14,26,46,.3);
-  --red:#A23B2A;--red-bg:rgba(162,59,42,.08);--amber:#8A5A00;--amber-bg:rgba(176,122,16,.11);--green:#2F6B4F;--green-bg:rgba(47,107,79,.09);--blue:#2D5BA8;--blue-bg:rgba(45,91,168,.08);--violet:#5B4B8A;--violet-bg:rgba(91,75,138,.09);
+:root{--ink:#0E1A2E;--navy:#13284B;--paper:#FFFFFF;--ecru:#F1F5FA;--ecru2:#E3EAF6;--gold:#5883C7;--gold-t:#365FA1;--soft:#4A5365;--hair:rgba(14,26,46,.14);--hair2:rgba(14,26,46,.3);
+  --red:#A23B2A;--red-bg:rgba(162,59,42,.08);--amber:#24508F;--amber-bg:rgba(54,95,161,.11);--green:#2F6B4F;--green-bg:rgba(47,107,79,.09);--blue:#2D5BA8;--blue-bg:rgba(45,91,168,.08);--violet:#5B4B8A;--violet-bg:rgba(91,75,138,.09);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -42,7 +42,7 @@ a{color:var(--navy)}
 .btn:hover:not(:disabled){background:var(--navy);color:#fff}
 .btn--solid{background:var(--navy);color:#fff}
 .btn--solid:hover:not(:disabled){background:#0B1A33}
-.btn:disabled{cursor:not-allowed;color:#8A8F99;border-color:#C9C6BE;background:#F1EFEA}
+.btn:disabled{cursor:not-allowed;color:#8A8F99;border-color:#BFC7D4;background:#EAF0F8}
 .btn--sm{min-height:34px;padding:0 10px;font-size:.78rem}
 .field{display:grid;gap:4px;font-size:.8rem;font-weight:700}
 .field input,.field select,.field textarea{min-height:40px;padding:6px 10px;font-weight:500;background:#fff;border:1px solid var(--hair2)}

@@ -1,7 +1,7 @@
 /* trial-brief.css — Trial Brief. 시각 언어: 실무 문서 · 기일 · 검토 책임. 아이보리 · 남색 · 절제된 금색, 모서리 0, 선 1px.
  * 화면 = 작업 도구(정보 밀도 높게), 브리핑 = 종이 한 장(A4 · 장식 없음). 인쇄하면 브리핑 종이만 나온다 */
-:root{--ink:#0E1A2E;--navy:#13284B;--paper:#FFFDF9;--ecru:#F7F4EE;--ecru2:#EFE9DE;--gold:#9C7E48;--gold-t:#735C30;--soft:#4A5365;--hair:rgba(14,26,46,.14);--hair2:rgba(14,26,46,.3);
-  --red:#A23B2A;--red-bg:rgba(162,59,42,.08);--amber:#8A5A00;--amber-bg:rgba(176,122,16,.1);--green:#2F6B4F;--green-bg:rgba(47,107,79,.09);--blue:#2D5BA8}
+:root{--ink:#0E1A2E;--navy:#13284B;--paper:#FFFFFF;--ecru:#F7F9FC;--ecru2:#EDF1F8;--gold:#5883C7;--gold-t:#365FA1;--soft:#4A5365;--hair:rgba(14,26,46,.14);--hair2:rgba(14,26,46,.3);
+  --red:#A23B2A;--red-bg:rgba(162,59,42,.08);--amber:#24508F;--amber-bg:rgba(54,95,161,.1);--green:#2F6B4F;--green-bg:rgba(47,107,79,.09);--blue:#2D5BA8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ecru);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
@@ -9,7 +9,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 a{color:var(--navy)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tb{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px) 48px}
-.tb-top{position:sticky;top:0;z-index:40;background:rgba(247,244,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px 0 12px;border-bottom:1px solid var(--hair)}
+.tb-top{position:sticky;top:0;z-index:40;background:rgba(247,249,252,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px 0 12px;border-bottom:1px solid var(--hair)}
 .tb-back{font-size:.84rem;font-weight:600;text-decoration:none}
 .tb-brand{display:grid;margin:0 auto 0 0}
 .tb-brand b{font:700 1.02rem/1.2 "Inter",sans-serif;letter-spacing:.02em;color:var(--navy)}
@@ -95,12 +95,12 @@ a{color:var(--navy)}
 .tb-qa{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .tb-qa>li{padding:10px 12px;border:1px solid var(--hair);border-left-width:4px}
 .tb-qa>li.is-open.is-high{border-left-color:var(--red)}
-.tb-qa>li.is-open.is-medium{border-left-color:#C08A1E}
+.tb-qa>li.is-open.is-medium{border-left-color:#7195D0}
 .tb-qa>li.is-ok{border-left-color:var(--green);background:var(--green-bg)}
 .tb-qa__t{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:.9rem}
 .tb-qa__t code{font:700 .72rem "Inter",monospace;color:var(--gold-t)}
 .tb-sev{padding:1px 6px;font-size:.7rem;font-weight:800;color:#fff}
-.tb-sev--high{background:var(--red)}.tb-sev--medium{background:#9A6A10}
+.tb-sev--high{background:var(--red)}.tb-sev--medium{background:#4373C0}
 .tb-qa__v{display:grid;gap:4px;margin:8px 0 0;padding:0;list-style:none}
 .tb-qa__v li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.84rem}
 .tb-qa__v span{color:var(--soft);font-size:.78rem}
@@ -156,7 +156,7 @@ a{color:var(--navy)}
 .tb-pg{margin:10px 0 4px;font:600 .72rem "Inter";color:var(--soft)}
 .tb-para{position:relative;margin:0 0 6px;padding:6px 8px 6px 40px;font-size:.88rem;line-height:1.7;border:1px solid transparent}
 .tb-para i{position:absolute;left:6px;top:7px;font:600 .68rem "Inter";font-style:normal;color:var(--soft)}
-.tb-para.is-sel{background:#FBF1DA;border-color:rgba(156,126,72,.7)}
+.tb-para.is-sel{background:#EDF2FB;border-color:rgba(88,131,199,.7)}
 
 /* ================================================================ B — 브리핑 종이 */
 .tb-brief__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:.84rem;color:var(--soft)}
@@ -170,7 +170,7 @@ a{color:var(--navy)}
 .tb-sheet section,.tb-sheet footer{padding:6px 0;border-top:1px solid var(--hair)}
 .tb-sheet table{width:100%;border-collapse:collapse}
 .tb-sheet th,.tb-sheet td{padding:3px 5px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair)}
-.tb-sheet thead th{font-size:11px;color:var(--soft);background:#F4F1EA}
+.tb-sheet thead th{font-size:11px;color:var(--soft);background:#EDF2F9}
 .tb-sheet td small,.tb-sheet li small{display:block;font-size:11px;color:var(--soft)}
 .tb-sheet .tb-mk{padding:0 3px;margin-right:4px;font-size:10px}
 .tb-sheet .tb-cite{min-height:0;padding:0 3px;font-size:10px}
@@ -223,7 +223,7 @@ a{color:var(--navy)}
   .tb-flow li:nth-child(3){border-right:0}.tb-flow li:nth-child(-n+3){border-bottom:1px solid var(--hair)}
   .tb-steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tb-panel{padding:14px 12px}
-  .tb-add--row{grid-template-columns:1fr 1fr}.tb-add--row input:first-child{grid-column:1/-1}
+  .tb-add--row{grid-template-columns:repeat(2,minmax(0,1fr))}.tb-add--row input:first-child{grid-column:1/-1}
   .tb-audit li{grid-template-columns:1fr}
   .tb-sheet{padding:14px 12px;font-size:13px}
   .sh-grid,.sh-dl,.sh-7 ul{grid-template-columns:1fr}
@@ -275,3 +275,5 @@ a{color:var(--navy)}
   .tb-back{display:inline-flex;align-items:center;min-height:40px}
   .tb input:not([type=checkbox]):not([type=radio]),.tb select,.tb textarea,.tb-top select{font-size:16px}
 }
+@media (max-width:760px){.tb table{display:block;max-width:100%;overflow-x:auto}}
+@media (max-width:480px){.tb-add{grid-template-columns:minmax(0,1fr)}.tb-add input,.tb-add select,.tb-add textarea{min-width:0;max-width:100%}}

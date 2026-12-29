@@ -11,7 +11,7 @@
 .ot-l2{font-size:.86rem;font-weight:700}
 .ot-l3{font-size:.74rem;color:var(--soft)}
 .ot-int{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:.8rem;font-weight:700}
-.ot-body{margin:0;padding:12px 14px;font-size:.95rem;line-height:1.75;background:#FBFAF6;border-left:3px solid var(--hair2)}
+.ot-body{margin:0;padding:12px 14px;font-size:.95rem;line-height:1.75;background:#F8FAFD;border-left:3px solid var(--hair2)}
 .ot-m{padding:0 2px;background:none}
 .ot-m--risk{background:var(--red-bg);box-shadow:inset 0 -2px 0 var(--red);color:inherit}
 .ot-m--intent{background:var(--blue-bg);box-shadow:inset 0 -2px 0 var(--blue);color:inherit}

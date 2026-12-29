@@ -9,10 +9,10 @@
 .rg-doc__h span{display:grid}.rg-doc__h strong{font-size:.88rem}.rg-doc__h em{font-style:normal;font-size:.76rem;color:var(--soft)}
 .rg-side{display:inline-grid;place-items:center;width:26px;height:26px;font:800 .8rem "Inter",sans-serif;color:#fff;background:var(--navy)}
 .rg-warn{margin:0 0 6px;padding:6px 8px;font-size:.76rem;color:var(--amber);background:var(--amber-bg)}
-.rg-raw{margin:0;max-height:220px;overflow:auto;padding:6px 0;font:500 .74rem/1.65 var(--mono);background:#FBFAF6;border:1px solid var(--hair);white-space:pre}
+.rg-raw{margin:0;max-height:220px;overflow:auto;padding:6px 0;font:500 .74rem/1.65 var(--mono);background:#F8FAFD;border:1px solid var(--hair);white-space:pre}
 .rg-raw span{display:block;padding:0 8px 0 0}
 .rg-raw i{display:inline-block;width:30px;margin-right:8px;padding-right:6px;font-style:normal;text-align:right;color:#8A8F99;border-right:1px solid var(--hair)}
-.rg-raw .is-hl{background:#FFF1C9;box-shadow:inset 3px 0 0 var(--gold)}
+.rg-raw .is-hl{background:#EDF2FB;box-shadow:inset 3px 0 0 var(--gold)}
 .rg-up{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:.78rem;font-weight:700}
 .rg-up input{font-size:.76rem;max-width:100%}
 .rg-src .note{padding:0 14px 12px}

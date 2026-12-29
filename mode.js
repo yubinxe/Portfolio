@@ -13,13 +13,13 @@
   /* ---------- 막(두 페이지 공통 모양 — brief 는 HTML 에 이미 있고, index 에는 여기서 만든다) ---------- */
   var css = D.createElement("style");
   css.textContent =
-    ".ym-ov{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;pointer-events:none;background:#13284B;color:#F7F4EE;clip-path:inset(100% 0 0 0);visibility:hidden}" +
+    ".ym-ov{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;pointer-events:none;background:#13284B;color:#F1F5FA;clip-path:inset(100% 0 0 0);visibility:hidden}" +
     ".ym-ov__in{display:grid;justify-items:center;gap:14px;text-align:center;opacity:0;transform:translateY(18px)}" +
-    ".ym-ov__in b{font:500 italic clamp(1.8rem,4.4vw,3rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#EFE3C8}" +
-    ".ym-ov__in em{font:700 .8rem/1 'Pretendard Variable',system-ui,sans-serif;font-style:normal;letter-spacing:.3em;color:#C9AE7A}" +
+    ".ym-ov__in b{font:500 italic clamp(1.8rem,4.4vw,3rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#DAE5F6}" +
+    ".ym-ov__in em{font:700 .8rem/1 'Pretendard Variable',system-ui,sans-serif;font-style:normal;letter-spacing:.3em;color:#99B3DD}" +
     ".ym-ov__grid{display:grid;grid-template-columns:repeat(3,18px);gap:6px;margin-bottom:6px}" +
-    ".ym-ov__grid i{width:18px;height:18px;border:1.5px solid #C9AE7A;opacity:0;transform:scale(.4) rotate(-45deg)}" +
-    ".ym-ov__line{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#C9AE7A,transparent);transform:scaleX(0)}" +
+    ".ym-ov__grid i{width:18px;height:18px;border:1.5px solid #99B3DD;opacity:0;transform:scale(.4) rotate(-45deg)}" +
+    ".ym-ov__line{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#99B3DD,transparent);transform:scaleX(0)}" +
     /* 나가기: 화면이 물러나고 막이 올라온다 */
     "html.ym-out body>*:not(.ym-ov){transition:transform .7s cubic-bezier(.65,0,.35,1),filter .7s,opacity .7s;transform:scale(.94);filter:blur(5px);opacity:.55;transform-origin:50% 40vh}" +
     "html.ym-out .ym-ov,html.ym-enter .ym-ov{visibility:visible}" +
@@ -34,9 +34,9 @@
     "html.ym-lift .ym-ov__in{opacity:0!important;transform:translateY(-16px)!important;transition:opacity .3s,transform .5s!important}" +
     /* 메인 머리띠 단추 · 첫 화면 단추 */
     ".ym-btn{display:inline-flex;align-items:center;gap:5px;flex:none;height:28px;padding:0 10px 0 8px;margin:0 2px;border:1px solid rgba(19,40,75,.28);border-radius:999px;background:rgba(255,255,255,.7);color:#13284B;font:700 11px/1 'Pretendard Variable',system-ui,sans-serif;cursor:pointer;vertical-align:middle;text-decoration:none;position:relative}" +
-    ".ym-btn:hover{border-color:#9C7E48}.ym-btn svg{width:12px;height:12px}" +
+    ".ym-btn:hover{border-color:#5883C7}.ym-btn svg{width:12px;height:12px}" +
     "@media (pointer:coarse){.ym-btn::after{content:'';position:absolute;inset:-8px -2px}}" +
-    "html.yk-dark .ym-btn{background:rgba(255,255,255,.06);border-color:rgba(236,230,218,.24);color:#ECE6DA}" +
+    "html.yk-dark .ym-btn{background:rgba(255,255,255,.06);border-color:rgba(223,231,244,.24);color:#DFE7F4}" +
     "header.hnav .ym-btn span{display:none}header.hnav .ym-btn{padding:0 8px}" +
     "@media (max-width:400px){header.hnav .ym-btn{display:none}}" +
     "@media print{.ym-ov,.ym-btn{display:none!important}}";
