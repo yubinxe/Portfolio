@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="i18n.js?v=42"></script>
+<script src="i18n.js?v=43"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Galerie Privée · Yubin Kim — Private Field Archive</title>
@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
-<link rel="stylesheet" href="admin-vault.css?v=4" />
-<link rel="stylesheet" href="vault.css?v=3" />
+<link rel="stylesheet" href="admin-vault.css?v=5" />
+<link rel="stylesheet" href="vault.css?v=4" />
 </head>
 <body>
 <div class="lv-curtain" id="lv-curtain" aria-hidden="true">
@@ -72,7 +72,7 @@
       '<main class="lv-gate">' +
         '<div class="lv-gate__card">' +
           '<div class="lv-gate__frame"></div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#735C30">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#365FA1">' +
             '<span>MUSÉE PRIVÉ</span><a href="index.html" class="lv-back">← Public portfolio</a>' +
           '</div>' +
           '<h1 class="lv-gate__h">Private Archive</h1>' +
@@ -177,7 +177,7 @@
 
       '<section id="salon-1" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon I · La Grande Galerie des Systèmes</p><h2 class="lv-h2">Five systems, built inside a law firm.</h2><p class="lv-salon__sub">Not prompts — real systems that won over field resistance, passed senior review and became part of everyone’s day.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#365FA1">Salon I · La Grande Galerie des Systèmes</p><h2 class="lv-h2">Five systems, built inside a law firm.</h2><p class="lv-salon__sub">Not prompts — real systems that won over field resistance, passed senior review and became part of everyone’s day.</p></header>' +
           '<div class="lv-gal-nav" id="lv-gal-nav"></div>' +
           '<div class="lv-exhibit" id="lv-exhibit"></div>' +
         '</div>' +
@@ -199,7 +199,7 @@
 
       '<section id="salon-3" class="lv-salon lv-salon--marble">' +
         '<div class="lv-wrap">' +
-          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#735C30">Salon III · Salle de Terrain</p><h2 class="lv-h2">June to November, 2026 — it started in the field.</h2><p class="lv-salon__sub">From court and registry errands and brief editing, to the Gyeonggi OO-district compensation analysis, the ZipCatch expo demos and firm-wide legal AX.</p></header>' +
+          '<header class="lv-salon__head"><p class="lv-eyebrow" style="color:#365FA1">Salon III · Salle de Terrain</p><h2 class="lv-h2">June to November, 2026 — it started in the field.</h2><p class="lv-salon__sub">From court and registry errands and brief editing, to the Gyeonggi OO-district compensation analysis, the ZipCatch expo demos and firm-wide legal AX.</p></header>' +
           '<div class="lv-chronicles">' +
             data.chronicles.map(function (c, i) {
               return '<article class="lv-act"><div class="lv-act__period">' + esc(E("chronicles", i, "period", c)) + '</div><div class="lv-act__act">' + esc(E("chronicles", i, "act", c)) + '</div><h3 class="lv-h3">' + esc(E("chronicles", i, "headline", c)) + '</h3><p>' + esc(E("chronicles", i, "story", c)) + '</p><div class="lv-badges">' + E("chronicles", i, "artifacts", c).map(function (a) { return '<span class="lv-badge">' + esc(a) + '</span>'; }).join("") + '</div>' + ko(c.headline) + '</article>';
@@ -256,10 +256,10 @@
           '<div class="lv-astrolabe">' +
             '<div class="lv-donut" style="position:relative;display:grid;place-items:center">' +
               '<svg viewBox="0 0 120 120"><circle class="lv-donut__bg" cx="60" cy="60" r="52"/><circle class="lv-donut__fg" cx="60" cy="60" r="52" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/></svg>' +
-              '<div style="position:absolute;text-align:center"><b class="font-serif" style="font-size:28px;color:#E8CA82">' + fmt.coveragePct + '%</b><div style="font-size:10px;letter-spacing:.1em;opacity:.75">' + esc(fmt.ext) + '</div></div>' +
+              '<div style="position:absolute;text-align:center"><b class="font-serif" style="font-size:28px;color:#BDCEE9">' + fmt.coveragePct + '%</b><div style="font-size:10px;letter-spacing:.1em;opacity:.75">' + esc(fmt.ext) + '</div></div>' +
             '</div>' +
             '<div>' + data.formatBottlenecks.map(function (f, i) {
-              return '<div class="lv-row' + (i === fmtIdx ? " is-on" : "") + '" data-f="' + i + '"><span><strong>' + esc(f.ext) + '</strong> <small style="opacity:.7">(' + f.total.toLocaleString() + ' files)</small></span><span style="color:#E8CA82;font-weight:700">' + f.coveragePct + '%</span><div class="lv-row__bar"><i style="width:' + Math.max(4, f.coveragePct) + '%"></i></div></div>';
+              return '<div class="lv-row' + (i === fmtIdx ? " is-on" : "") + '" data-f="' + i + '"><span><strong>' + esc(f.ext) + '</strong> <small style="opacity:.7">(' + f.total.toLocaleString() + ' files)</small></span><span style="color:#BDCEE9;font-weight:700">' + f.coveragePct + '%</span><div class="lv-row__bar"><i style="width:' + Math.max(4, f.coveragePct) + '%"></i></div></div>';
             }).join("") + '</div>' +
           '</div>' +
           '<div class="lv-placard"><strong>' + esc(E("formatBottlenecks", fmtIdx, "label", fmt)) + ' · ' + fmt.gb + ' GB</strong><br/>' + esc(E("formatBottlenecks", fmtIdx, "insight", fmt)) + '</div>' +
@@ -268,7 +268,7 @@
           '<h3>Workflow demand spectrum</h3><p class="lv-panel__sub">Measured frequency across 220k NAS files (metadata · FTS5) · tap a row for the engineering note</p>' +
           data.workflowSignals.map(function (w, i) {
             var pct = Math.round((w.hits / maxWf) * 100);
-            return '<div class="lv-row' + (i === wfIdx ? " is-on" : "") + '" data-w="' + i + '"><span><strong>' + esc(E("workflowSignals", i, "label", w)) + '</strong></span><span style="color:#E8CA82;font-weight:800">' + w.hits.toLocaleString() + '</span><div class="lv-row__bar"><i style="width:' + pct + '%"></i></div></div>';
+            return '<div class="lv-row' + (i === wfIdx ? " is-on" : "") + '" data-w="' + i + '"><span><strong>' + esc(E("workflowSignals", i, "label", w)) + '</strong></span><span style="color:#BDCEE9;font-weight:800">' + w.hits.toLocaleString() + '</span><div class="lv-row__bar"><i style="width:' + pct + '%"></i></div></div>';
           }).join("") +
           '<div class="lv-placard"><strong>' + esc(E("workflowSignals", wfIdx, "label", wf)) + '</strong><br/>' + esc(E("workflowSignals", wfIdx, "engineeringNote", wf)) + '</div>' +
         '</div>';
@@ -288,7 +288,7 @@
         '<input class="lv-search" id="lv-q" type="search" placeholder="Search — e.g. 신통기획, 기본법, 집캐치, 서초" aria-label="Search the knowledge base" value="' + esc(qText) + '" />' +
         '<div class="lv-chips">' + doms.map(function (dm) { return '<button type="button" class="lv-chip' + (dm === domFilter ? " is-on" : "") + '" data-dm="' + dm + '">' + dm.replace(/_/g, " ") + '</button>'; }).join("") + '</div>' +
         '<div class="lv-rag-grid">' + filtered.slice(0, 10).map(function (it) {
-          return '<article class="lv-rag-card"><div style="font-size:11px;color:#C8A253;font-weight:700">' + esc(it.domain) + ' · ' + esc(it.platform) + '</div><h4>' + esc(it.title) + '</h4><p>' + esc(it.excerpt) + '…</p></article>';
+          return '<article class="lv-rag-card"><div style="font-size:11px;color:#8BA9D8;font-weight:700">' + esc(it.domain) + ' · ' + esc(it.platform) + '</div><h4>' + esc(it.title) + '</h4><p>' + esc(it.excerpt) + '…</p></article>';
         }).join("") + '</div>';
       rp.querySelector("#lv-q").addEventListener("input", function (e) { qText = e.target.value; drawSalon4(); setTimeout(function () { var i = rp.querySelector("#lv-q"); if (i) { i.focus(); i.setSelectionRange(qText.length, qText.length); } }, 0); });
       rp.querySelectorAll("[data-dm]").forEach(function (b) { b.addEventListener("click", function () { domFilter = b.dataset.dm; drawSalon4(); }); });

@@ -182,9 +182,6 @@
   if (calm) return;
   H.classList.add("pl");
 
-  /* ---------- 2) 필름 낟알 ---------- */
-  if (fine) { var g = D.createElement("div"); g.className = "pl-grain"; g.setAttribute("aria-hidden", "true"); D.body.appendChild(g); }
-
   /* ---------- 3) 등장 관찰(제목 단어 · 사진 걷힘) ---------- */
   var io = "IntersectionObserver" in W ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pl-in"); io.unobserve(e.target); } });

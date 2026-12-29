@@ -5,7 +5,7 @@
 
   var SESS_KEY = "yk.admin.v2";
   var VAULT_URL = "vault-data.enc.json?v=5";
-  var CSS_URL = "admin-vault.css?v=4";
+  var CSS_URL = "admin-vault.css?v=5";
   var unlockedData = null;
   var encBundle = null;
   var rootEl = null;
@@ -148,7 +148,7 @@
       '<div class="ykv-auth">' +
         '<div class="ykv-curtain" id="ykv-curtain">' +
           '<div class="ykv-ring is-unlocking"><svg viewBox="0 0 68 68"><circle class="ykv-ring__track" cx="34" cy="34" r="30"/><circle class="ykv-ring__prog" cx="34" cy="34" r="30"/></svg><span class="ykv-ring__icon">✓</span></div>' +
-          '<div style="font-size:15px;font-weight:700;letter-spacing:.12em;color:#E8CA82">GALERIE PRIVÉE</div>' +
+          '<div style="font-size:15px;font-weight:700;letter-spacing:.12em;color:#BDCEE9">GALERIE PRIVÉE</div>' +
           '<div style="font-size:13px;opacity:.88">전시관 아카이브로 입장합니다...</div>' +
           '<div class="ykv-curtain__bar"><div class="ykv-curtain__fill"></div></div>' +
         '</div>' +
@@ -424,7 +424,7 @@
             '</div>' +
             '<div>' +
               filtered.slice(0, 12).map(function (it) {
-                return '<div class="ykv-rag-item"><h4>[' + esc(it.domain) + '] ' + esc(it.title) + ' <small style="color:#735C30">(' + esc(it.platform) + ')</small></h4><p>' + esc(it.excerpt) + '…</p></div>';
+                return '<div class="ykv-rag-item"><h4>[' + esc(it.domain) + '] ' + esc(it.title) + ' <small style="color:#365FA1">(' + esc(it.platform) + ')</small></h4><p>' + esc(it.excerpt) + '…</p></div>';
               }).join("") +
             '</div>' +
           '</div>';

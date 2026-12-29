@@ -104,15 +104,15 @@
 
   /* ---------- 모양(페이지마다 CSS 를 따로 두지 않도록 여기서) ---------- */
   var st = D.createElement("style");
-  st.textContent = ".yk-bgm{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 11px 0 9px;margin:0 2px;border:1px solid rgba(19,40,75,.28);border-radius:999px;background:rgba(255,255,255,.7);color:#735C30;font:700 11px/1 Inter,'Pretendard Variable',system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;vertical-align:middle;transition:border-color .3s,background .3s}" +
-    ".yk-bgm:hover{border-color:#9C7E48}.yk-bgm svg{width:14px;height:14px;fill:currentColor;transform-box:fill-box}.yk-bgm__q{display:none}" +
-    ".yk-bgm.is-on .yk-bgm__p{display:none}.yk-bgm.is-on .yk-bgm__q{display:block}.yk-bgm.is-on{border-color:#9C7E48;background:rgba(201,174,122,.16)}" +
+  st.textContent = ".yk-bgm{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 11px 0 9px;margin:0 2px;border:1px solid rgba(19,40,75,.28);border-radius:999px;background:rgba(255,255,255,.7);color:#365FA1;font:700 11px/1 Inter,'Pretendard Variable',system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;vertical-align:middle;transition:border-color .3s,background .3s}" +
+    ".yk-bgm:hover{border-color:#5883C7}.yk-bgm svg{width:14px;height:14px;fill:currentColor;transform-box:fill-box}.yk-bgm__q{display:none}" +
+    ".yk-bgm.is-on .yk-bgm__p{display:none}.yk-bgm.is-on .yk-bgm__q{display:block}.yk-bgm.is-on{border-color:#5883C7;background:rgba(153,179,221,.16)}" +
     ".yk-bgm.is-on rect{transform-origin:center;transform-box:fill-box;animation:ykEq .9s ease-in-out infinite}.yk-bgm.is-on rect:nth-child(2){animation-delay:.2s}.yk-bgm.is-on rect:nth-child(3){animation-delay:.45s}" +
     ".yk-bgm.is-wait{animation:ykWait 1.6s ease-in-out infinite}" +
-    "@keyframes ykEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}@keyframes ykWait{50%{border-color:#C9AE7A}}" +
+    "@keyframes ykEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}@keyframes ykWait{50%{border-color:#99B3DD}}" +
     ".yk-bgm--float{position:fixed;left:16px;bottom:16px;z-index:60}" +
-    "html.yk-dark .yk-bgm{background:rgba(255,255,255,.06);border-color:rgba(236,230,218,.24);color:#D9C08F}" +
-    ".st-top .yk-bgm{background:rgba(244,238,226,.06);border-color:rgba(201,174,122,.28);color:#E9DCC0}" +
+    "html.yk-dark .yk-bgm{background:rgba(255,255,255,.06);border-color:rgba(223,231,244,.24);color:#B0C4E5}" +
+    ".st-top .yk-bgm{background:rgba(233,239,248,.06);border-color:rgba(153,179,221,.28);color:#D0DEF4}" +
     ".yk-wave{position:absolute;left:0;right:0;bottom:8px;width:100%;height:72px;pointer-events:none;z-index:1;opacity:.85}" +
     "@media (max-width:760px){.yk-bgm__t{display:none}.yk-bgm{padding:0 8px}.yk-wave{bottom:4px;height:56px}}" +
     "@media (prefers-reduced-motion:reduce){.yk-bgm.is-on rect,.yk-bgm.is-wait{animation:none}}@media print{.yk-bgm,.yk-wave{display:none!important}}";
@@ -179,7 +179,7 @@
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       an.getByteTimeDomainData(buf);
       cx2.clearRect(0, 0, w, h);
-      cx2.lineWidth = 1.5 * dpr; cx2.strokeStyle = "rgba(156,126,72,.75)";
+      cx2.lineWidth = 1.5 * dpr; cx2.strokeStyle = "rgba(88,131,199,.75)";
       cx2.beginPath();
       var n = buf.length, mid = h / 2;
       for (var i = 0; i < n; i += 4) {

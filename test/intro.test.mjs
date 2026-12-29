@@ -68,7 +68,7 @@ test("다크 모드 — KO/EN 왼쪽 같은 모양 · 첫 그리기 전 적용 �
   assert.ok(i.includes('dark.css?v=') && i.includes('setAttribute("blocking", "render")'), "다크일 때 색 파일을 기다린다(번쩍임 없음)");
   assert.ok(i.includes('setAttribute("aria-pressed"') && i.includes("W.ykTheme"), "상태 알림 · 외부 접근");
   assert.ok(!/yk-hc|data-contrast-toggle/.test(i), "밝기 대비 제거");
-  assert.ok(/^html\.yk-dark\{/m.test(d) && /--ecru:#0A0F1A/.test(d) && /--navy:#E6DECD/.test(d), "토큰 반전");
+  assert.ok(/^html\.yk-dark\{/m.test(d) && /--ecru:#0A0F1A/.test(d) && /--navy:#D5DFF1/.test(d), "토큰 반전");
   assert.ok(/\.axc__demo-box\{color-scheme:light/.test(d), "시연 보드는 켜 둔 종이");
   for (const m of d.matchAll(/^([^@/\s}][^{}]*)\{/gm)) for (const sel of m[1].split(",")) assert.ok(/^\s*html\.yk-(dark|theme-swap)/.test(sel), "선택자는 html.yk-dark 로 시작: " + sel);
 });

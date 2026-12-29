@@ -120,7 +120,7 @@
     for (var k = 0; k < stars.length; k++) {
       var s = stars[k];
       ctx.globalAlpha = 0.18 + 0.3 * (still ? 0.5 : (0.5 + 0.5 * Math.sin(sec * 1.3 + s.ph)));
-      ctx.fillStyle = "#F4EEE2"; ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
+      ctx.fillStyle = "#E9EFF8"; ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
     }
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     for (var i = 0; i < N; i++) {
@@ -135,9 +135,9 @@
         p.x += p.vx * dt; p.y += p.vy * dt;
       }
       var tw = still ? 0.92 : 0.8 + 0.2 * Math.sin(sec * 2 + p.ph);
-      if (p.r > 1.5) { ctx.globalAlpha = 0.16 * alphaK; ctx.fillStyle = "#E8CF98"; ctx.fillRect(p.x - 2, p.y - 2, p.r * 1.5 + 4, p.r * 1.5 + 4); }
+      if (p.r > 1.5) { ctx.globalAlpha = 0.16 * alphaK; ctx.fillStyle = "#C3D3EB"; ctx.fillRect(p.x - 2, p.y - 2, p.r * 1.5 + 4, p.r * 1.5 + 4); }
       ctx.globalAlpha = tw * alphaK * (p.gold ? 1 : 0.82);
-      ctx.fillStyle = p.gold ? "#E6CB92" : "#FAF5EA";
+      ctx.fillStyle = p.gold ? "#BFCFEA" : "#F2F6FB";
       ctx.fillRect(p.x, p.y, p.r * 1.5, p.r * 1.5);
     }
     ctx.globalAlpha = 1;

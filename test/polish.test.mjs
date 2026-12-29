@@ -19,6 +19,6 @@ test("움직임 줄이기면 손길 층을 켜지 않고, 숨김은 html.pl 아�
   assert.ok(js.includes('data-app") !== "ready"'), "hydrate 끝난 뒤에 DOM 수정");
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage/.test(js), "외부 전송 · 저장 없음");
   for (const m of css.matchAll(/^([^@{}\n]+)\{[^}]*(clip-path:inset\(0 0 100% 0\)|translateY\(105%\))/gm)) assert.ok(/html\.pl /.test(m[1]), "숨김은 html.pl 아래: " + m[1]);
-  assert.ok(/@media \(prefers-reduced-motion:reduce\)\{[^}]*\.pl-curtain/.test(css) && /@media print\{[^}]*\.pl-grain/.test(css));
+  assert.ok(/@media \(prefers-reduced-motion:reduce\)\{[^}]*\.pl-curtain/.test(css) && /@media print\{[^}]*\.pl-curtain/.test(css));
   assert.ok(js.includes("catchUp"), "빨리 내려도 사진이 가려진 채 남지 않게");
 });

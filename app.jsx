@@ -45,7 +45,7 @@ function App() {
           options={Object.keys(PALETTES)}
           onChange={(v) => setTweak("pastels", PALETTES[v])} />
         <TweakColor label="Accent" value={t.accent}
-          options={["#1F2D6B", "#111111", "#3A3631", "#7A5230", "#6A4E8C"]}
+          options={["#1F2D6B", "#111111", "#1F375D", "#335A99", "#6A4E8C"]}
           onChange={(v) => setTweak("accent", v)} />
         <TweakSection label="Motion" />
         <TweakRadio label="Interaction" value={t.motion}

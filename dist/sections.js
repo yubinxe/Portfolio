@@ -239,7 +239,7 @@ function IxChart() {
   return (/*#__PURE__*/
     React.createElement("svg", { className: "ix__chart", viewBox: "0 0 1000 400", preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/
     React.createElement("defs", null, /*#__PURE__*/
-    React.createElement("linearGradient", { id: "ixArea", x1: "0", y1: "0", x2: "0", y2: "1" }, /*#__PURE__*/React.createElement("stop", { offset: "0", stopColor: "#EBB774", stopOpacity: ".34" }), /*#__PURE__*/React.createElement("stop", { offset: "1", stopColor: "#EBB774", stopOpacity: "0" }))
+    React.createElement("linearGradient", { id: "ixArea", x1: "0", y1: "0", x2: "0", y2: "1" }, /*#__PURE__*/React.createElement("stop", { offset: "0", stopColor: "#ACC2E3", stopOpacity: ".34" }), /*#__PURE__*/React.createElement("stop", { offset: "1", stopColor: "#ACC2E3", stopOpacity: "0" }))
     ), /*#__PURE__*/
     React.createElement("g", { className: "ix__grid" }, [96, 188, 280].map((y) => /*#__PURE__*/React.createElement("line", { key: y, x1: "0", x2: "1000", y1: y, y2: y })), /*#__PURE__*/React.createElement("line", { className: "ix__base", x1: "0", x2: "1000", y1: "372", y2: "372" })), /*#__PURE__*/
     React.createElement("path", { className: "ix__area", d: line + " L " + L.x + " 372 L " + C[0].x + " 372 Z", fill: "url(#ixArea)" }),
@@ -1940,7 +1940,7 @@ function useOnce(ref, fn, thr) {
 }
 
 /* ---------------------------------------------------------------- 지연 로드 — 건축 엔진 · 법률 AX 데이터는 법률 AX 섹션 가까이에서만 */
-const AX_ASSETS = { city: "city.js?v=4", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
+const AX_ASSETS = { city: "city.js?v=5", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
 const axLoading = {};
 function loadScript(src) {
   if (!axLoading[src]) axLoading[src] = new Promise((ok, no) => {
@@ -3404,7 +3404,7 @@ function Contact() {
     React.createElement("h2", { className: "contact-title contact-title--ko font-myeongjo" }, "\uB2E4\uC74C\uC5D0 \uD480 \uBB38\uC81C\uB97C", /*#__PURE__*/
     React.createElement("br", null), /*#__PURE__*/React.createElement("em", null, "\uD568\uAED8 \uC815\uC758\uD558\uACE0 \uC2F6\uC2B5\uB2C8\uB2E4.")
     ), /*#__PURE__*/
-    React.createElement("p", { className: "font-ko", style: { color: "rgba(249,246,240,.78)", maxWidth: 600, margin: "26px auto 40px", lineHeight: 1.75, fontSize: "1.05rem" } }, "AI \uC804\uB7B5 \xB7 \uC5C5\uBB34 \uC790\uB3D9\uD654, \uBC95\uB960 \xB7 \uBD80\uB3D9\uC0B0\uC758 \uB514\uC9C0\uD138 \uC804\uD658, \uC815\uCC45\uACFC \uAE30\uC220\uC774 \uB9CC\uB098\uB294 \uACFC\uC81C\uC5D0 \uAD00\uD574 \uD568\uAED8 \uC774\uC57C\uAE30\uD558\uACE0 \uC2F6\uC2B5\uB2C8\uB2E4.", /*#__PURE__*/
+    React.createElement("p", { className: "font-ko", style: { color: "rgba(255,255,255,.78)", maxWidth: 600, margin: "26px auto 40px", lineHeight: 1.75, fontSize: "1.05rem" } }, "AI \uC804\uB7B5 \xB7 \uC5C5\uBB34 \uC790\uB3D9\uD654, \uBC95\uB960 \xB7 \uBD80\uB3D9\uC0B0\uC758 \uB514\uC9C0\uD138 \uC804\uD658, \uC815\uCC45\uACFC \uAE30\uC220\uC774 \uB9CC\uB098\uB294 \uACFC\uC81C\uC5D0 \uAD00\uD574 \uD568\uAED8 \uC774\uC57C\uAE30\uD558\uACE0 \uC2F6\uC2B5\uB2C8\uB2E4.", /*#__PURE__*/
     React.createElement("br", null), "\uAC1C\uC778 \uBA54\uC77C\uB85C \uC5F0\uB77D \uC8FC\uC2DC\uBA74 \uC131\uC2E4\uD788 \uD68C\uC2E0\uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
     ), /*#__PURE__*/
     React.createElement("p", { className: "ct-roles font-ko" }, /*#__PURE__*/
@@ -3545,7 +3545,7 @@ const OFFICIAL_CHANNELS = [
 
 function Footer() {
   return (/*#__PURE__*/
-    React.createElement("footer", { style: { borderTop: "1px solid rgba(249,246,240,.18)", position: "relative", zIndex: 2 } }, /*#__PURE__*/
+    React.createElement("footer", { style: { borderTop: "1px solid rgba(255,255,255,.18)", position: "relative", zIndex: 2 } }, /*#__PURE__*/
     React.createElement("div", { className: "wrap f-links font-sans", style: { display: "flex", flexWrap: "wrap", gap: "10px 26px", paddingTop: 22 } },
     [["요약", "#hub"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => /*#__PURE__*/
     React.createElement("a", { key: t, href: h }, t)
@@ -3558,9 +3558,9 @@ function Footer() {
     React.createElement("div", { className: "wrap footer-grid", style: { paddingTop: 26, paddingBottom: 26 } }, /*#__PURE__*/
     React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12, justifySelf: "start" }, className: "font-serif" }, /*#__PURE__*/
     React.createElement("span", { style: { fontWeight: 900, fontSize: 22 } }, "YK"), /*#__PURE__*/
-    React.createElement("span", { className: "font-ko", style: { fontSize: ".82rem", color: "rgba(249,246,240,.6)", fontFamily: '"Pretendard", sans-serif', fontWeight: 400 } }, "\uAE40\uC720\uBE48 \xB7 Yubin Kim \u2014 AI Strategy & Consulting")
+    React.createElement("span", { className: "font-ko", style: { fontSize: ".82rem", color: "rgba(255,255,255,.6)", fontFamily: '"Pretendard", sans-serif', fontWeight: 400 } }, "\uAE40\uC720\uBE48 \xB7 Yubin Kim \u2014 AI Strategy & Consulting")
     ), /*#__PURE__*/
-    React.createElement("div", { className: "font-sans", style: { fontSize: ".78rem", color: "rgba(249,246,240,.5)", justifySelf: "center", textAlign: "center" } }, "\xA9 2026 Yubin Kim. All rights reserved."), /*#__PURE__*/
+    React.createElement("div", { className: "font-sans", style: { fontSize: ".78rem", color: "rgba(255,255,255,.5)", justifySelf: "center", textAlign: "center" } }, "\xA9 2026 Yubin Kim. All rights reserved."), /*#__PURE__*/
     React.createElement("a", { href: "#top", className: "font-sans", style: { fontSize: ".8rem", color: "var(--ecru)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, justifySelf: "end" } }, "\uB9E8 \uC704\uB85C ", /*#__PURE__*/
     React.createElement("span", { style: { display: "inline-block", transform: "rotate(-45deg)" } }, /*#__PURE__*/React.createElement(ArrowUpRight, { size: 15 }))
     )

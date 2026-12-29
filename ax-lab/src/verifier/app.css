@@ -19,7 +19,7 @@
 .cv-lines li{display:grid;grid-template-columns:24px 1fr;gap:6px;padding:3px 6px;border-left:3px solid transparent;transition:background .2s}
 .cv-lines i{font:500 .72rem var(--mono);font-style:normal;color:#8A8F99;text-align:right}
 .cv-lines li:first-child span{color:var(--soft)}
-.cv-lines li.is-cited{background:#FFF1C9;border-left-color:var(--gold)}
+.cv-lines li.is-cited{background:#EDF2FB;border-left-color:var(--gold)}
 .cv-lines li.is-bad{background:var(--red-bg);border-left-color:var(--red)}
 .cv-sec h3{margin:14px 0 6px;font-size:.8rem;font-weight:800;color:var(--gold-t);letter-spacing:.02em}
 .cv-sec:first-child h3{margin-top:0}
@@ -27,7 +27,7 @@
 .cv-s.is-sel{border-color:var(--navy);border-left-color:var(--navy)}
 .cv-s--VERIFIED{border-left-color:var(--green)}
 .cv-s--MISMATCH{border-left-color:var(--red);background:#FFF9F7}
-.cv-s--UNVERIFIED{border-left-color:var(--amber);background:#FFFBF2}
+.cv-s--UNVERIFIED{border-left-color:var(--amber);background:#FAFBFD}
 .cv-s.is-del{opacity:.5}
 .cv-s.is-del textarea{text-decoration:line-through}
 .cv-s__top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}

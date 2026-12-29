@@ -27,7 +27,7 @@
   if (/\/ax(-lab\/web)?\/[^\/]+\/(index\.html)?$/.test(location.pathname)) dark = false;
   if (dark) H.classList.add("yk-dark");
   (function () {
-    var lk = D.createElement("link"); lk.rel = "stylesheet"; lk.href = base + "dark.css?v=6"; lk.setAttribute("data-yk-dark", "");
+    var lk = D.createElement("link"); lk.rel = "stylesheet"; lk.href = base + "dark.css?v=7"; lk.setAttribute("data-yk-dark", "");
     if (dark) lk.setAttribute("blocking", "render");
     (D.head || H).appendChild(lk);
   })();
@@ -54,13 +54,13 @@
     "html.yk-en:not(.yk-en-done) body{opacity:0}html.yk-en.yk-en-done body{transition:opacity .35s ease}" +
     ".yk-lang{display:inline-flex;align-items:center;flex:none;height:28px;padding:2px;margin:0 2px;border:1px solid rgba(19,40,75,.28);border-radius:999px;background:rgba(255,255,255,.7);cursor:pointer;font:600 11px/1 Inter,'Pretendard Variable',system-ui,sans-serif;letter-spacing:.08em;color:#13284B;vertical-align:middle}" +
     ".yk-lang span{display:grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border-radius:999px;transition:background .3s,color .3s}" +
-    ".yk-lang span.is-on{background:#13284B;color:#F7F4EE}.yk-lang:hover{border-color:#13284B}.yk-lang:focus-visible{outline:3px solid #8FB8F2;outline-offset:2px}" +
+    ".yk-lang span.is-on{background:#13284B;color:#F1F5FA}.yk-lang:hover{border-color:#13284B}.yk-lang:focus-visible{outline:3px solid #8FB8F2;outline-offset:2px}" +
     ".yk-lang--float{position:fixed;top:12px;right:12px;z-index:9000}" +
     /* PC 화면 단추(폰 · 좁은 화면에서만) · PC 화면일 때 돌아오기 단추(축소된 화면에서도 손가락 크기) */
     ".yk-view,.yk-view-back{display:none}" +
     "@media (max-width:760px){html.yk-phone:not(.yk-pc) .yk-view{display:inline-flex;align-items:center;gap:4px;flex:none;height:28px;padding:0 9px;margin:0 2px;border:1px solid rgba(19,40,75,.28);border-radius:999px;background:rgba(255,255,255,.7);color:#13284B;font:700 10px/1 Inter,'Pretendard Variable',system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;vertical-align:middle;position:relative}html.yk-phone:not(.yk-pc) .yk-view svg{width:13px;height:13px}html.yk-phone:not(.yk-pc) .yk-view::after{content:'';position:absolute;inset:-8px -2px}}" +
-    "html.yk-pc .yk-view-back{display:inline-flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:28px;z-index:9500;transform:translateX(-50%);padding:22px 40px;border:0;border-radius:999px;background:#13284B;color:#F7F4EE;font:700 34px/1 'Pretendard Variable',system-ui,sans-serif;box-shadow:0 18px 44px -14px rgba(11,26,51,.6);cursor:pointer}html.yk-pc .yk-view-back svg{width:36px;height:36px}" +
-    "html.yk-dark .yk-view{background:rgba(255,255,255,.06)!important;border-color:rgba(236,230,218,.24)!important;color:#ECE6DA!important}.st-top .yk-view{background:rgba(244,238,226,.06)!important;border-color:rgba(201,174,122,.28)!important;color:#E9DCC0!important}" +
+    "html.yk-pc .yk-view-back{display:inline-flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:28px;z-index:9500;transform:translateX(-50%);padding:22px 40px;border:0;border-radius:999px;background:#13284B;color:#F1F5FA;font:700 34px/1 'Pretendard Variable',system-ui,sans-serif;box-shadow:0 18px 44px -14px rgba(11,26,51,.6);cursor:pointer}html.yk-pc .yk-view-back svg{width:36px;height:36px}" +
+    "html.yk-dark .yk-view{background:rgba(255,255,255,.06)!important;border-color:rgba(223,231,244,.24)!important;color:#DFE7F4!important}.st-top .yk-view{background:rgba(233,239,248,.06)!important;border-color:rgba(153,179,221,.28)!important;color:#D0DEF4!important}" +
     ".mnav__view{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:inherit;font-size:.9rem;font-weight:700;border:1px solid #13284B;color:#13284B;background:transparent;cursor:pointer}.mnav__view svg{width:15px;height:15px}" +
     "@media print{.yk-view,.yk-view-back{display:none!important}}" +
     /* 폰: 떠 있는 KO/EN 이 표 · 제목 위를 덮지 않게 왼쪽 아래로 · 28px 알약은 보이는 크기 그대로 두고 누르는 범위만 44px 로 */
@@ -79,11 +79,11 @@
     ".yk-theme svg{width:14px;height:14px}.yk-lang:hover{box-shadow:0 4px 14px -8px rgba(19,40,75,.55)}" +
     "@supports selector(:has(a)){.yk-lang::before{content:'';position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#13284B;box-shadow:0 2px 8px -2px rgba(19,40,75,.5);transition:transform .55s cubic-bezier(.65,0,.35,1),background .4s}" +
     ".yk-lang:has(span:last-child.is-on)::before{transform:translateX(100%)}.yk-lang span.is-on{background:transparent}" +
-    "html.yk-dark .yk-lang::before{background:#E6DECD}html.yk-dark .yk-lang:has(span) span.is-on{background:transparent}}" +
+    "html.yk-dark .yk-lang::before{background:#D5DFF1}html.yk-dark .yk-lang:has(span) span.is-on{background:transparent}}" +
     "@media (prefers-reduced-motion:reduce){.yk-lang::before,.yk-lang span{transition:none}}" +
     /* dark.css 가 오기 전 한순간도 흰 바탕이 보이지 않게 — 바탕 · 글자만 먼저 */
-    "html.yk-dark,html.yk-dark body{background:#0A0F1A;color:#E8E2D6;color-scheme:dark}" +
-    ".mnav__theme{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:inherit;font-size:.9rem;font-weight:700;border:1px solid #13284B;color:#13284B;background:transparent;cursor:pointer}.mnav__theme svg{width:14px;height:14px}.mnav__theme[aria-pressed=true]{background:#13284B;color:#F7F4EE}" +
+    "html.yk-dark,html.yk-dark body{background:#0A0F1A;color:#DAE3F3;color-scheme:dark}" +
+    ".mnav__theme{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:inherit;font-size:.9rem;font-weight:700;border:1px solid #13284B;color:#13284B;background:transparent;cursor:pointer}.mnav__theme svg{width:14px;height:14px}.mnav__theme[aria-pressed=true]{background:#13284B;color:#F1F5FA}" +
     "@media print{.yk-lang{display:none!important}}";
   (D.head || H).appendChild(css);
 

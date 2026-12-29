@@ -238,7 +238,7 @@ function IxChart() {
   return (
     <svg className="ix__chart" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="ixArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EBB774" stopOpacity=".34" /><stop offset="1" stopColor="#EBB774" stopOpacity="0" /></linearGradient>
+        <linearGradient id="ixArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ACC2E3" stopOpacity=".34" /><stop offset="1" stopColor="#ACC2E3" stopOpacity="0" /></linearGradient>
       </defs>
       <g className="ix__grid">{[96, 188, 280].map((y) => <line key={y} x1="0" x2="1000" y1={y} y2={y} />)}<line className="ix__base" x1="0" x2="1000" y1="372" y2="372" /></g>
       <path className="ix__area" d={line + " L " + L.x + " 372 L " + C[0].x + " 372 Z"} fill="url(#ixArea)" />
@@ -1939,7 +1939,7 @@ function useOnce(ref, fn, thr) {
 }
 
 /* ---------------------------------------------------------------- 지연 로드 — 건축 엔진 · 법률 AX 데이터는 법률 AX 섹션 가까이에서만 */
-const AX_ASSETS = { city: "city.js?v=4", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
+const AX_ASSETS = { city: "city.js?v=5", data: "legal-ax-data.js?v=1", domain: "legal-ax-domain.js?v=1" };
 const axLoading = {};
 function loadScript(src) {
   if (!axLoading[src]) axLoading[src] = new Promise((ok, no) => {
@@ -3403,7 +3403,7 @@ function Contact() {
         <h2 className="contact-title contact-title--ko font-myeongjo">
           다음에 풀 문제를<br /><em>함께 정의하고 싶습니다.</em>
         </h2>
-        <p className="font-ko" style={{ color: "rgba(249,246,240,.78)", maxWidth: 600, margin: "26px auto 40px", lineHeight: 1.75, fontSize: "1.05rem" }}>
+        <p className="font-ko" style={{ color: "rgba(255,255,255,.78)", maxWidth: 600, margin: "26px auto 40px", lineHeight: 1.75, fontSize: "1.05rem" }}>
           AI 전략 · 업무 자동화, 법률 · 부동산의 디지털 전환, 정책과 기술이 만나는 과제에 관해 함께 이야기하고 싶습니다.<br />개인 메일로 연락 주시면 성실히 회신드리겠습니다.
         </p>
         <p className="ct-roles font-ko">
@@ -3544,7 +3544,7 @@ const OFFICIAL_CHANNELS = [
 
 function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid rgba(249,246,240,.18)", position: "relative", zIndex: 2 }}>
+    <footer style={{ borderTop: "1px solid rgba(255,255,255,.18)", position: "relative", zIndex: 2 }}>
       <div className="wrap f-links font-sans" style={{ display: "flex", flexWrap: "wrap", gap: "10px 26px", paddingTop: 22 }}>
         {[["요약", "#hub"], ["역량", "#composite"], ["프로젝트", "#artifacts"], ["이력", "#trajectory"], ["강의", "#lectures"], ["채널", "#channels"], ["갤러리", "gallery.html"], ["경력 상세", "career.html"]].map(([t, h]) => (
           <a key={t} href={h}>{t}</a>
@@ -3557,9 +3557,9 @@ function Footer() {
       <div className="wrap footer-grid" style={{ paddingTop: 26, paddingBottom: 26 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, justifySelf: "start" }} className="font-serif">
           <span style={{ fontWeight: 900, fontSize: 22 }}>YK</span>
-          <span className="font-ko" style={{ fontSize: ".82rem", color: "rgba(249,246,240,.6)", fontFamily: '"Pretendard", sans-serif', fontWeight: 400 }}>김유빈 · Yubin Kim — AI Strategy &amp; Consulting</span>
+          <span className="font-ko" style={{ fontSize: ".82rem", color: "rgba(255,255,255,.6)", fontFamily: '"Pretendard", sans-serif', fontWeight: 400 }}>김유빈 · Yubin Kim — AI Strategy &amp; Consulting</span>
         </div>
-        <div className="font-sans" style={{ fontSize: ".78rem", color: "rgba(249,246,240,.5)", justifySelf: "center", textAlign: "center" }}>© 2026 Yubin Kim. All rights reserved.</div>
+        <div className="font-sans" style={{ fontSize: ".78rem", color: "rgba(255,255,255,.5)", justifySelf: "center", textAlign: "center" }}>© 2026 Yubin Kim. All rights reserved.</div>
         <a href="#top" className="font-sans" style={{ fontSize: ".8rem", color: "var(--ecru)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, justifySelf: "end" }}>
           맨 위로 <span style={{ display: "inline-block", transform: "rotate(-45deg)" }}><ArrowUpRight size={15} /></span>
         </a>
